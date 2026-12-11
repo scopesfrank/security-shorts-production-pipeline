@@ -50,11 +50,11 @@ only the final render on a metered pod. Details: [docs/BLENDER-RUNPOD.md](docs/B
 
 ### Real output from the pipeline
 
-![Blender render loop](assets/renders/blender-shot.gif)
-![Mouth shape key driven by audio](assets/renders/mouth-keyshapes.png)
+![Blender render loop](assets/renders/blender-pod-render.gif)
+![Blender character close-up](assets/renders/blender-closeup.png)
 
-*Left: a real 720×1280 Blender render loop from the pipeline (gold key + petrol/cyan rim).*
-*Right: the mouth shape key, driven from the voice-over's loudness envelope — closed, closed, open.*
+*Left: a real 720×1280 Blender render loop returned by the pod runner (warm key + petrol/cyan rim).*
+*Right: a close-up of the stylized cast — subsurface skin, 4K base/normal maps.*
 
 ## Automation level — bounded authority
 
@@ -126,7 +126,9 @@ Stated next to what works, because a case study that hides its gaps is not evide
 - The 3D line's **per-episode automation is not complete** — the single-shot builder is done, the
   episode-level driver is in progress.
 - **In-content autoplay disclosure** is recommended but not yet shipped (platform-level label is).
-- **Cinematic lip-sync** needs a real mouth rig; the current jaw shape key is deliberately subtle.
+- **Lip-sync does not work yet.** The audio-driven mouth shape key still produces artefacts (a
+  dark spot on the chin), so no lip-synced shot is shown as a finished example; the target is a
+  real mouth rig. The 3D shots stay narration-driven until then.
 - This repo is a **sanitized snapshot** — it does not contain the original private commit history.
 
 ## Development & provenance

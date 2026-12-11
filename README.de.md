@@ -52,11 +52,11 @@ nur der finale Render auf einem abgerechneten Pod. Details:
 
 ### Echtes Ergebnis aus der Pipeline
 
-![Blender-Render-Schleife](assets/renders/blender-shot.gif)
-![Mund-Formschlüssel aus dem Ton](assets/renders/mouth-keyshapes.png)
+![Blender-Render-Schleife](assets/renders/blender-pod-render.gif)
+![Blender-Charakter-Nahaufnahme](assets/renders/blender-closeup.png)
 
-*Links: echte 720×1280-Blender-Render-Schleife aus der Pipeline (Gold-Key + Petrol/Cyan-Rim).*
-*Rechts: der Mund-Formschlüssel, getrieben aus der Lautstärke-Hüllkurve des Voiceovers — zu, zu, offen.*
+*Links: echte 720×1280-Blender-Render-Schleife vom Pod-Runner (warmer Key + Petrol/Cyan-Rim).*
+*Rechts: Nahaufnahme des stilisierten Casts — Subsurface-Haut, 4K Base-/Normal-Maps.*
 
 ## Automatisierungsgrad — begrenzte Vollmacht
 
@@ -131,8 +131,9 @@ Neben dem, was funktioniert, damit eine Fallstudie ihre Lücken nicht versteckt:
   der Treiber auf Folgen-Ebene ist in Arbeit.
 - **Autoplay-Disclosure im Inhalt** ist empfohlen, aber noch nicht ausgeliefert (die
   plattformseitige Kennzeichnung ist es).
-- **Kino-nahes Lippensync** braucht ein echtes Mund-Rig; der aktuelle Kiefer-Formschlüssel ist
-  bewusst dezent.
+- **Lippensync funktioniert noch nicht.** Der audiogetriebene Mund-Formschlüssel erzeugt weiter
+  Artefakte (ein dunkler Fleck am Kinn); daher wird kein lippensynchroner Shot als fertiges Beispiel
+  gezeigt. Ziel ist ein echtes Mund-Rig. Bis dahin bleiben die 3D-Shots erzählgetrieben.
 - Dieses Repo ist ein **sanitisierter Snapshot** — die ursprüngliche private Commit-Historie ist
   nicht enthalten.
 

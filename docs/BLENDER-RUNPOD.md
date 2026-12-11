@@ -7,10 +7,10 @@ with an image model, animate with a video model" route was **abandoned** (2026-1
 figures drifted and colours shifted between shots. A deterministic Blender scene does not
 invent anything.
 
-![Blender render — protagonist, medium shot](<../assets/renders/blender-shot.gif>)
+![Blender character close-up](<../assets/renders/blender-closeup.png>)
 
-*Loop of a real Blender render (720×1280, 9:16) from the pipeline — the protagonist, warm
-gold key light + petrol/cyan rim.*
+*A real Blender render of the stylized cast (720×1280) — subsurface skin, 4K base/normal maps,
+warm key light + petrol/cyan rim.*
 
 ## Four build phases — never one-shot
 
@@ -48,17 +48,18 @@ These are the failure modes that cost real time, recorded so they are not repeat
 - **Face detail is texture-painted** in the raw assets — facial animation needs texture variants
   or real geometry (eyeballs, eyelids, a jaw segment). This is an open item.
 
-## The mouth / lip-sync approach
+## Mouth / lip-sync — NOT solved yet (open, stated honestly)
 
-Variant 2: only the "solution" shot and the "payoff" shot speak visibly; the other two run as
-narration with voice-over. The jaw shape key is driven from the audio envelope — deliberately
-*subtle* (matches the narrator register: the narrator stays off, the character only reacts in
-short exclamations). Real cinematic lip-sync would need a real mouth rig; that is documented as
-open work rather than claimed as done.
+This is the weak point of the 3D line, and it is not presented as working. The character assets
+carry **no facial rig**, so mouth movement is built as an audio-driven `jaw_open` shape key. In
+practice it **does not yet work cleanly**: the approach still leaves a visible artefact — a dark
+spot on the chin from the mouth-interior region — so no lip-synced shot is shown here as a
+finished example.
 
-![Mouth key-shape: closed / closed / open](<../assets/renders/mouth-keyshapes.png>)
-
-*Mouth shape key, driven from the audio envelope — closed, closed, open.*
+What it needs: a **real mouth rig** (a mouth cut into the mesh with an interior and rigged lips)
+instead of a parametric shape key. Until that exists, the 3D shots stay narration-driven and the
+character does **not** visibly speak. The earlier image-model + LatentSync lip-sync route was
+abandoned (colour drift, composition shift) — see the note above.
 
 ## RunPod (phase 4)
 
@@ -78,6 +79,15 @@ terminated, account empty afterwards). The loop below is that first clean pod ou
 ![Blender pod render](<../assets/renders/blender-pod-render.gif>)
 
 *First clean render returned by the RunPod runner — real Blender output, not a description of one.*
+
+## Cast (stylized assets — static, no facial rig)
+
+Three characters, ~50k tris each, 4K base/normal maps, normalized height. They are **static**
+(no skeleton, no shape keys), which is exactly why mouth animation has to be built (see above).
+
+| Protagonist | Antagonist ("Hacker") | Side character |
+|---|---|---|
+| ![protagonist](<../assets/renders/cast-protagonist-front.png>) | ![antagonist](<../assets/renders/cast-antagonist-front.png>) | ![lisa](<../assets/renders/cast-lisa-front.png>) |
 
 ## Open work (stated honestly)
 
