@@ -1,0 +1,8 @@
+# Dependencies for examples/api_upload_excerpt.py
+# (YouTube Data API v3 + OAuth 2.0). Illustration only, see README.md in this folder.
+#
+#   python -m pip install -r examples/requirements.txt
+#
+google-api-python-client>=2.100,<3
+google-auth>=2.30,<3
+google-auth-oauthlib>=1.2,<2

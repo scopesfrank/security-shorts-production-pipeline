@@ -20,6 +20,10 @@ jobs:
           python-version: "3.12"
       - name: Validate SVGs, JSON and local links
         run: python .github/validate.py
+      - name: Byte-compile example scripts
+        run: python -m compileall -q examples
+      - name: Run example unit tests
+        run: python -m unittest discover -s examples -t examples -p 'test_*.py'
 
   secret-scan:
     name: Secret scan (gitleaks)
