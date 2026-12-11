@@ -51,19 +51,6 @@ Bauwege unabhängig bleiben. Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.m
 Produktionsstart von einem Menschen freigegeben, das fertige Video **nach** dem privaten Upload.
 Details: [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
-## Wo es läuft: lokal, Pod oder gehostet
-
-Die Pipeline ist **modular**: jede Stufe hat ein definiertes Artefakt und ihr eigenes Gate, läuft also
-**lokal, auf einem Pod oder gegen eine gehostete API** hinter derselben Schnittstelle. „Läuft das
-lokal?" ist damit eine **Entscheidung je Stufe**, kein Ja/Nein - und sie läuft **vollständig lokal**,
-sobald die Hardware passt ([docs/LOCAL-ONLY.de.md](docs/LOCAL-ONLY.de.md) · [EN](docs/LOCAL-ONLY.md)).
-
-![Deployment-Topologien](docs/diagrams/topologies.svg)
-
-Vollständig lokal heißt: **vier Stufen** ziehen aufs Gerät (Skript-LLM, Bildgenerierung,
-Phase-4-Render, Vision-QA); der eigene Stimmen-Klon, der Blender-Bau und die Whisper-Rückprüfung
-laufen schon lokal.
-
 ## Pipeline & Gates
 
 ![Pipeline je Folge](docs/diagrams/pipeline.svg)
@@ -93,6 +80,19 @@ nur der finale Render auf einem abgerechneten Pod. Details:
 
 *Links: echte 2D-Ausgabe - Comic-Panel aus der Panel-Pipeline (1080×1920).*
 *Rechts: echte 3D-Ausgabe (alpha) - 720×1280-Blender-Render vom Pod-Runner. Diese Alpha-Testrender sind noch 9:16; Zielformat der Sparte ist 16:9.*
+
+## Wo es läuft: lokal, Pod oder gehostet
+
+Die Pipeline ist **modular**: jede Stufe hat ein definiertes Artefakt und ihr eigenes Gate, läuft also
+**lokal, auf einem Pod oder gegen eine gehostete API** hinter derselben Schnittstelle. „Läuft das
+lokal?" ist damit eine **Entscheidung je Stufe**, kein Ja/Nein - und sie läuft **vollständig lokal**,
+sobald die Hardware passt ([docs/LOCAL-ONLY.de.md](docs/LOCAL-ONLY.de.md) · [EN](docs/LOCAL-ONLY.md)).
+
+![Deployment-Topologien](docs/diagrams/topologies.svg)
+
+Vollständig lokal heißt: **vier Stufen** ziehen aufs Gerät (Skript-LLM, Bildgenerierung,
+Phase-4-Render, Vision-QA); der eigene Stimmen-Klon, der Blender-Bau und die Whisper-Rückprüfung
+laufen schon lokal.
 
 ## Automatisierungsgrad - begrenzte Vollmacht
 

@@ -49,18 +49,6 @@ Both share the **same concept rules, the same read-only reference sheets, and th
 upload. Details in [GOVERNANCE.md](docs/GOVERNANCE.md).
 Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## Where it runs: local, pod, or hosted
-
-The pipeline is **modular**: every stage has a defined artefact and its own gate, so it runs
-**local, on a pod, or against a hosted API** behind the same interface. "Does it run locally?" is
-therefore a **per-stage** choice, not a yes/no - and it goes **fully local** once the hardware fits
-([docs/LOCAL-ONLY.md](docs/LOCAL-ONLY.md) · [DE](docs/LOCAL-ONLY.de.md)).
-
-![Deployment topologies](docs/diagrams/topologies.svg)
-
-Fully local means **four stages** move on-device (script LLM, image generation, phase-4 render,
-vision-QA); the own-voice TTS, the Blender build and the Whisper re-check already run locally.
-
 ## Pipeline & gates
 
 ![Per-episode pipeline](docs/diagrams/pipeline.svg)
@@ -89,6 +77,18 @@ only the final render on a metered pod. Details: [docs/BLENDER-RUNPOD.md](docs/B
 
 *Left: real 2D output - a comic panel from the panel pipeline (1080×1920).*
 *Right: real 3D output (alpha) - a 720×1280 Blender render returned by the pod runner. These alpha test renders are still 9:16; the segment's target format is 16:9.*
+
+## Where it runs: local, pod, or hosted
+
+The pipeline is **modular**: every stage has a defined artefact and its own gate, so it runs
+**local, on a pod, or against a hosted API** behind the same interface. "Does it run locally?" is
+therefore a **per-stage** choice, not a yes/no - and it goes **fully local** once the hardware fits
+([docs/LOCAL-ONLY.md](docs/LOCAL-ONLY.md) · [DE](docs/LOCAL-ONLY.de.md)).
+
+![Deployment topologies](docs/diagrams/topologies.svg)
+
+Fully local means **four stages** move on-device (script LLM, image generation, phase-4 render,
+vision-QA); the own-voice TTS, the Blender build and the Whisper re-check already run locally.
 
 ## Automation level - bounded authority
 
