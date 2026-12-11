@@ -7,6 +7,6 @@ been replaced with placeholders. No credentials, session data or model artefacts
 | File | Shows |
 |---|---|
 | `state.json` | the per-episode resumable state machine (build phases, gates, retry/budget limits) |
-| `upload_one_excerpt.py` | the CDP client + the private-first upload sequence, condensed |
+| `api_upload_excerpt.py` | the OAuth client + the private-first API upload sequence, condensed |
 
 Nothing here can be run as-is against a live channel - that is intentional.

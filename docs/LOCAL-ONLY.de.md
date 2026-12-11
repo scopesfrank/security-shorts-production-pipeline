@@ -53,11 +53,12 @@ Weil die Stufen modular sind, läuft dieselbe Pipeline in mehreren Platzierungen
 - **E - Dünner Client:** der Laptop ist nur Orchestrator; nur der Uploader bleibt lokal.
 
 **Die 3D-Linie ist da nicht anders.** Mit passender Hardware läuft sie **100 % lokal bis zum
-Upload** - der Uploader (`upload_one.py`, Chrome-CDP) läuft ohnehin auf dem Gerät, also braucht die
-Kette keinen Cloud-Dienst mehr, sobald die Render-GPU groß genug ist.
+Upload** - der Uploader (`api_upload_one.py`) liegt auf dem Gerät und ruft die **YouTube Data API v3
+über HTTPS** auf (einziger Cloud-Kontaktpunkt); die Kette braucht sonst keinen Cloud-Dienst mehr,
+sobald die Render-GPU groß genug ist.
 
-Einzige feste Ausnahme: der **Uploader** ist immer lokal (er steuert den eingeloggten Browser des
-Betreibers).
+Einzige feste Ausnahme: der **Uploader** liegt immer auf dem Gerät (sein einziger externer Aufruf ist
+die Plattform-API).
 
 ## 1. Was heute wo läuft (Basis)
 

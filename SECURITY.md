@@ -7,7 +7,7 @@ mechanics; it does not ship the live tooling or any production data.
 
 ## What is deliberately NOT in this repository
 
-- **No secrets.** No API keys, cookies, CDP access tokens or platform credentials. The upload
+- **No secrets.** No API keys, cookies, OAuth client credentials, refresh tokens or platform credentials. The upload
   runner stores none by design.
 - **No session data**, no operator/absolute paths, no channel credentials. The channel is
   referenced only by its public URL.

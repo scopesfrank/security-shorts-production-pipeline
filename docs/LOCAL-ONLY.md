@@ -52,10 +52,10 @@ Because the stages are modular, the same pipeline runs in several placements:
 - **E - Thin client:** the laptop is only an orchestrator; just the uploader stays local.
 
 **The 3D line is no different.** With suitable hardware it runs **100% local up to the upload** - the
-uploader (`upload_one.py`, Chrome-CDP) already runs on-device, so nothing in the chain needs a cloud
-once the render GPU is big enough.
+uploader (`api_upload_one.py`) runs on-device and calls the **YouTube Data API v3 over HTTPS** (the
+only cloud touchpoint), so nothing else in the chain needs a cloud once the render GPU is big enough.
 
-Only the **uploader** is always local by design (it drives the owner's own logged-in browser).
+Only the **uploader** is always on-device by design; its single off-device call is the platform API.
 
 ## 1. What runs where today (baseline)
 

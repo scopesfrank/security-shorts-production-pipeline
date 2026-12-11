@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 680" width="1400" height="680" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <rect width="1400" height="680" fill="#f6f8f9"/>
-  <text x="40" y="44" font-size="23" font-weight="700" fill="#0d3b4a">Upload runner - Chrome-CDP, private-first (sequence)</text>
-  <text x="40" y="68" font-size="13.5" fill="#5b6b73">upload_one.py speaks CDP to the already-running, logged-in browser. One upload per job, strictly sequential. Standard library only, no stored credentials.</text>
+  <text x="40" y="44" font-size="23" font-weight="700" fill="#0d3b4a">Upload runner - YouTube Data API v3, private-first (sequence)</text>
+  <text x="40" y="68" font-size="13.5" fill="#5b6b73">api_upload_one.py calls the official API (videos.insert via OAuth 2.0). One upload per job, strictly sequential, verified by read-back. No credentials stored in the repo.</text>
 
   <!-- actor headers -->
   <g text-anchor="middle" font-size="14" font-weight="700">
-    <rect x="100" y="96" width="300" height="48" rx="9" fill="#0d3b4a"/><text x="250" y="126" fill="#ffffff">upload_one.py</text>
-    <rect x="550" y="96" width="300" height="48" rx="9" fill="#e6f5f8" stroke="#1899b3"/><text x="700" y="126" fill="#0d3b4a">Chrome / Edge  (:9222)</text>
-    <rect x="1000" y="96" width="300" height="48" rx="9" fill="#eef3f5" stroke="#bcd4db"/><text x="1150" y="126" fill="#1b2a33">YouTube Studio</text>
+    <rect x="100" y="96" width="300" height="48" rx="9" fill="#0d3b4a"/><text x="250" y="126" fill="#ffffff">api_upload_one.py</text>
+    <rect x="550" y="96" width="300" height="48" rx="9" fill="#e6f5f8" stroke="#1899b3"/><text x="700" y="126" fill="#0d3b4a">Google OAuth 2.0</text>
+    <rect x="1000" y="96" width="300" height="48" rx="9" fill="#eef3f5" stroke="#bcd4db"/><text x="1150" y="126" fill="#1b2a33">YouTube Data API v3</text>
   </g>
 
   <!-- lifelines -->
@@ -19,44 +19,34 @@
 
   <!-- messages -->
   <g font-size="12.5" fill="#1b2a33">
-    <line x1="250" y1="190" x2="700" y2="190" stroke="#1899b3" stroke-width="1.6" marker-end="url(#a)"/>
-    <text x="262" y="182" font-weight="700">1  Attach CDP, open the Shorts studio page</text>
-    <text x="262" y="206" fill="#5b6b73">handles a stale beforeunload dialog</text>
+    <line x1="250" y1="190" x2="1150" y2="190" stroke="#1899b3" stroke-width="1.6" marker-end="url(#a)"/>
+    <text x="262" y="182" font-weight="700">1  Load the episode metadata + finished 9:16 MP4</text>
+    <text x="262" y="206" fill="#5b6b73">if a video id already exists - no upload, only re-check</text>
 
-    <line x1="700" y1="234" x2="1150" y2="234" stroke="#1899b3" stroke-width="1.6" marker-end="url(#a)"/>
-    <text x="712" y="226" font-weight="700">2  Load  &#8230;/videos/short</text>
+    <line x1="250" y1="240" x2="700" y2="240" stroke="#1899b3" stroke-width="1.6" marker-end="url(#a)"/>
+    <text x="262" y="232" font-weight="700">2  Refresh the access token (owner-consented grant)</text>
+    <text x="262" y="256" fill="#5b6b73">scope: youtube.upload (+ youtube.readonly for read-back)</text>
 
-    <line x1="250" y1="278" x2="700" y2="278" stroke="#1899b3" stroke-width="1.6" marker-end="url(#a)"/>
-    <text x="262" y="270" font-weight="700">3  Click  Create &#8594; Upload video</text>
-    <text x="262" y="294" fill="#5b6b73">recursive shadow-DOM walk finds the button</text>
+    <line x1="250" y1="292" x2="1150" y2="292" stroke="#1899b3" stroke-width="1.6" marker-end="url(#a)"/>
+    <text x="262" y="284" font-weight="700">3  videos.insert - resumable media upload</text>
+    <text x="262" y="308" fill="#5b6b73">body carries the safety flags explicitly (box 4)</text>
 
-    <line x1="250" y1="322" x2="700" y2="322" stroke="#1899b3" stroke-width="1.6" marker-end="url(#a)"/>
-    <text x="262" y="314" font-weight="700">4  Set the file into  input[name=Filedata]</text>
-    <text x="262" y="338" fill="#5b6b73">no click needed</text>
+    <line x1="250" y1="344" x2="1150" y2="344" stroke="#c0392b" stroke-width="1.8" marker-end="url(#c)"/>
+    <text x="262" y="336" font-weight="700" fill="#c0392b">4  Explicit status: privacyStatus = private</text>
+    <text x="262" y="360" fill="#5b6b73">selfDeclaredMadeForKids=false &#183; containsSyntheticMedia=true &#183; no paid placement</text>
 
-    <line x1="250" y1="366" x2="700" y2="366" stroke="#1899b3" stroke-width="1.6" marker-end="url(#a)"/>
-    <text x="262" y="358" font-weight="700">5  Write title + description</text>
-    <text x="262" y="382" fill="#5b6b73">contenteditable #textbox, from the metadata JSON</text>
+    <line x1="250" y1="396" x2="700" y2="396" stroke="#4a2d6b" stroke-width="1.6" marker-end="url(#d)"/>
+    <text x="262" y="388" font-weight="700" fill="#4a2d6b">5  Response: video id (private)</text>
+    <text x="262" y="412" fill="#5b6b73">a successful call is NOT yet a successful upload</text>
 
-    <line x1="250" y1="410" x2="700" y2="410" stroke="#1899b3" stroke-width="1.6" marker-end="url(#a)"/>
-    <text x="262" y="402" font-weight="700">6  Audience: "not made for kids"</text>
-
-    <line x1="250" y1="454" x2="700" y2="454" stroke="#c0392b" stroke-width="1.8" marker-end="url(#c)"/>
-    <text x="262" y="446" font-weight="700" fill="#c0392b">7  Visibility = PRIVATE  (critical)</text>
-    <text x="262" y="470" fill="#5b6b73">this is what turns a "draft" into a saved private video</text>
-
-    <line x1="250" y1="498" x2="700" y2="498" stroke="#4a2d6b" stroke-width="1.6" marker-end="url(#d)"/>
-    <text x="262" y="490" font-weight="700" fill="#4a2d6b">8  Save (never "Publish"); set AI-disclosure = yes</text>
-    <text x="262" y="514" fill="#5b6b73">wait for "all changes saved"</text>
-
-    <line x1="250" y1="542" x2="1150" y2="542" stroke="#4a2d6b" stroke-width="1.6" marker-end="url(#d)"/>
-    <text x="262" y="534" font-weight="700" fill="#4a2d6b">9  Verify read-back (not optional)</text>
-    <text x="262" y="558" fill="#5b6b73">the list row must read Visibility = Private, date = today, AI = yes - exit 0 only then</text>
+    <line x1="250" y1="464" x2="1150" y2="464" stroke="#4a2d6b" stroke-width="1.6" marker-end="url(#d)"/>
+    <text x="262" y="456" font-weight="700" fill="#4a2d6b">6  Verify read-back with videos.list (not optional)</text>
+    <text x="262" y="480" fill="#5b6b73">assert privacyStatus = private and the AI disclosure is set - exit 0 only then</text>
   </g>
 
   <rect x="40" y="586" width="1320" height="66" rx="9" fill="#fff9e6" stroke="#e6c26b"/>
-  <text x="58" y="612" font-size="13" font-weight="700" fill="#7a5c00">Human checkpoint - after verify: Frank releases the video to public (a separate manual action).</text>
-  <text x="58" y="634" font-size="12" fill="#8a6d2a">The runner stops at "private + AI-labelled"; it never publishes. Release = the second human checkpoint.  &#183;  Ein Upload pro Auftrag, streng sequenziell.</text>
+  <text x="58" y="612" font-size="13" font-weight="700" fill="#7a5c00">Human checkpoint - after verify: the owner releases the video to public (a separate manual action).</text>
+  <text x="58" y="634" font-size="12" fill="#8a6d2a">The runner stops at "private + AI-labelled"; it never publishes. Release = the second human checkpoint.  &#183;  One upload per job, strictly sequential.</text>
 
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1899b3"/></marker>
