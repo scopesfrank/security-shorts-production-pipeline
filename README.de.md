@@ -54,11 +54,19 @@ nur der finale Render auf einem abgerechneten Pod. Details:
 
 ### Echtes Ergebnis — ein Beispiel je Linie
 
-![3D-Blender-Render-Schleife](assets/renders/blender-pod-render.gif)
-![2D-Comic-Panel](assets/renders/comic-panel-ep01-phishing.png)
+<table>
+<tr>
+<td align="center" width="50%"><img src="assets/renders/comic-panel-ep01-phishing.png" width="280" alt="2D-Comic-Panel"></td>
+<td align="center" width="50%"><img src="assets/renders/blender-pod-render.gif" width="280" alt="3D-Blender-Render-Schleife"></td>
+</tr>
+<tr>
+<td align="center"><b>2D-Comic-Linie — (final)</b></td>
+<td align="center"><b>3D-CGI-Linie — (alpha)</b></td>
+</tr>
+</table>
 
-*Links: echte 3D-Ausgabe — 720×1280-Blender-Render-Schleife vom Pod-Runner.*
-*Rechts: echte 2D-Ausgabe — Comic-Panel aus der Panel-Pipeline (1080×1920).*
+*Links: echte 2D-Ausgabe — Comic-Panel aus der Panel-Pipeline (1080×1920).*
+*Rechts: echte 3D-Ausgabe — 720×1280-Blender-Render-Schleife vom Pod-Runner.*
 
 ## Automatisierungsgrad — begrenzte Vollmacht
 
