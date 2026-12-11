@@ -5,8 +5,8 @@
 [![docs-ci](https://github.com/scopesfrank/security-shorts-production-pipeline/actions/workflows/docs-ci.yml/badge.svg)](https://github.com/scopesfrank/security-shorts-production-pipeline/actions/workflows/docs-ci.yml)
 
 Eine technische Fallstudie über ein **automatisiertes Kurzvideo-Produktionssystem** mit
-eingebauter **Governance und menschlichem Freigabe-Gate**. Kein Content-Kanal - die Pipeline
-dahinter.
+eingebauter **Governance und zwei bewussten menschlichen Checkpoints**. Kein Content-Kanal - die
+Pipeline dahinter.
 
 Der Kanal selbst ist der Proof of Concept: [Frank Scopes auf YouTube](https://www.youtube.com/channel/UCJNamCLkcXF6uTaJfUu63yA)
 (IT-Sicherheits- und Betrugsprävention, *„Sicherheit darf nie langweilig sein."*). Er läuft in
@@ -21,7 +21,7 @@ Dieses Repository dokumentiert und zeigt das **System**, das sie erzeugt.
 
 > **Fokus dieses Repos ist die Technik:** zwei parallele Produktionslinien (2D-Comic / 3D-CGI),
 > ein Blender/RunPod-Renderweg, ein Chrome-CDP-Upload-Runner, deterministische QA-Gates und
-> EU-AI-Act-Transparenz - betrieben mit bewusstem Human-in-the-Loop.
+> EU-AI-Act-Transparenz - betrieben mit zwei bewussten menschlichen Checkpoints je Folge.
 
 ## Das Problem
 
@@ -46,6 +46,10 @@ prüft, und den Menschen entscheiden lässt**.
 Beide teilen **dieselben Konzeptregeln, dieselben schreibgeschützten Referenzblätter und denselben
 Uploader** - so können die Leitplanken zwischen den Linien nicht auseinanderdriften, während die
 Bauwege unabhängig bleiben. Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+**Zwei menschliche Checkpoints je Folge - in beiden Linien:** das Skript wird **vor** dem
+Produktionsstart von einem Menschen freigegeben, das fertige Video **nach** dem privaten Upload.
+Details: [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
 ## Pipeline & Gates
 
@@ -86,9 +90,9 @@ nur der finale Render auf einem abgerechneten Pod. Details:
 - **Deterministische Prüfungen (Code):** Schema-Validierung, Shot-Anzahl / Dauer / Wortzahl,
   −14 LUFS Lautheit, Vision-QA gegen Referenzblätter, Retry-Limits, Budget-Circuit-Breaker und ein
   Uploader, der das Ergebnis vor der Erfolgsmeldung nachprüft.
-- **Der Mensch entscheidet:** Veröffentlichung, finaler Ton, eine Aufnahme zur Neuproduktion
-  markieren. **Nichts wird je automatisch veröffentlicht.** Details:
-  [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
+- **Der Mensch entscheidet:** Skript-Freigabe **vor** der Produktion, Veröffentlichung **nach** dem
+  Upload, finaler Ton, eine Aufnahme zur Neuproduktion markieren. **Nichts wird je automatisch
+  veröffentlicht.** Details: [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
 ## Upload-Automatisierung - Chrome-CDP, privat zuerst
 
@@ -124,9 +128,9 @@ vollständig außerhalb dieses Repositories. Dokumentiert wird nur die *Methode*
 - **Zwei Sparten, je 170 Folgen geplant:** die **9:16-Shorts**-Linie (2D-Comic-Look - live,
   **60+ Folgen online und öffentlich**) und die **16:9-Videos**-Linie (stilisierter 3D-CGI -
   **alpha**, dieselben Themen, anderer Look, andere Zielgruppe).
-- **Privat-zuerst und menschlich freigegeben.** Jede Folge wird **privat** hochgeladen, mit
-  KI-Kennzeichnung und „nicht für Kinder"; die Veröffentlichung ist ein ausdrücklicher
-  Freigabeschritt. **Ein Upload pro Auftrag, streng sequenziell**, und der Auslieferungsschritt
+- **Privat-zuerst und menschlich freigegeben.** Zwei Freigabeschritte je Folge: **Skript-Freigabe
+  vor** der Produktion und **Veröffentlichungs-Freigabe nach** dem Upload. Jede Folge wird **privat**
+  hochgeladen, mit KI-Kennzeichnung und „nicht für Kinder". **Ein Upload pro Auftrag, streng sequenziell**, und der Auslieferungsschritt
   meldet erst **nach Verifikation** Erfolg (Sichtbarkeit *und* KI-Kennzeichnung bestätigt).
 - **Fail-safe by design:** eine fehlgeschlagene Prüfung oder ein Absturz lässt die Folge privat -
   nie halb veröffentlicht.
