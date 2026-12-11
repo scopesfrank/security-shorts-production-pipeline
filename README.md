@@ -49,6 +49,18 @@ Both share the **same concept rules, the same read-only reference sheets, and th
 upload. Details in [GOVERNANCE.md](docs/GOVERNANCE.md).
 Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+## Where it runs: local, pod, or hosted
+
+The pipeline is **modular**: every stage has a defined artefact and its own gate, so it runs
+**local, on a pod, or against a hosted API** behind the same interface. "Does it run locally?" is
+therefore a **per-stage** choice, not a yes/no - and it goes **fully local** once the hardware fits
+([docs/LOCAL-ONLY.md](docs/LOCAL-ONLY.md) · [DE](docs/LOCAL-ONLY.de.md)).
+
+![Deployment topologies](docs/diagrams/topologies.svg)
+
+Fully local means **four stages** move on-device (script LLM, image generation, phase-4 render,
+vision-QA); the own-voice TTS, the Blender build and the Whisper re-check already run locally.
+
 ## Pipeline & gates
 
 ![Per-episode pipeline](docs/diagrams/pipeline.svg)
@@ -138,13 +150,6 @@ shot):
   read-back verification** (visibility *and* the AI label confirmed).
 - **Fail-safe by design:** a failed check or a crash leaves the episode private, never
   half-published.
-
-## 100% local option
-
-A fully on-device variant is analysed in [docs/LOCAL-ONLY.md](docs/LOCAL-ONLY.md) (DE:
-[LOCAL-ONLY.de.md](docs/LOCAL-ONLY.de.md)): which stages already run locally, the local model per
-stage (Qwen3-30B-A3B, FLUX.1, Qwen2.5-VL, faster-whisper, Qwen3-TTS), the hardware tiers
-(min 12-16 GB / 24 GB / 48 GB) and a step-by-step migration path, all with sources.
 
 ## Repository layout
 

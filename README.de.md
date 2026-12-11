@@ -51,6 +51,19 @@ Bauwege unabhängig bleiben. Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.m
 Produktionsstart von einem Menschen freigegeben, das fertige Video **nach** dem privaten Upload.
 Details: [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
+## Wo es läuft: lokal, Pod oder gehostet
+
+Die Pipeline ist **modular**: jede Stufe hat ein definiertes Artefakt und ihr eigenes Gate, läuft also
+**lokal, auf einem Pod oder gegen eine gehostete API** hinter derselben Schnittstelle. „Läuft das
+lokal?" ist damit eine **Entscheidung je Stufe**, kein Ja/Nein - und sie läuft **vollständig lokal**,
+sobald die Hardware passt ([docs/LOCAL-ONLY.de.md](docs/LOCAL-ONLY.de.md) · [EN](docs/LOCAL-ONLY.md)).
+
+![Deployment-Topologien](docs/diagrams/topologies.svg)
+
+Vollständig lokal heißt: **vier Stufen** ziehen aufs Gerät (Skript-LLM, Bildgenerierung,
+Phase-4-Render, Vision-QA); der eigene Stimmen-Klon, der Blender-Bau und die Whisper-Rückprüfung
+laufen schon lokal.
+
 ## Pipeline & Gates
 
 ![Pipeline je Folge](docs/diagrams/pipeline.svg)
@@ -143,13 +156,6 @@ Code mit hartem Pass/Fail (ein Fehlschlag würfelt einmal neu, dann Abbruch oder
   meldet erst **nach Verifikation** Erfolg (Sichtbarkeit *und* KI-Kennzeichnung bestätigt).
 - **Fail-safe by design:** eine fehlgeschlagene Prüfung oder ein Absturz lässt die Folge privat -
   nie halb veröffentlicht.
-
-## 100 % lokale Option
-
-Eine vollständig lokale Variante ist in [docs/LOCAL-ONLY.de.md](docs/LOCAL-ONLY.de.md) (EN:
-[LOCAL-ONLY.md](docs/LOCAL-ONLY.md)) analysiert: welche Stufen schon lokal laufen, das lokale Modell
-je Stufe (Qwen3-30B-A3B, FLUX.1, Qwen2.5-VL, faster-whisper, Qwen3-TTS), die Hardware-Stufen
-(min. 12-16 GB / 24 GB / 48 GB) und ein stufenweiser Umstiegsweg, mit Quellen.
 
 ## Repo-Aufbau
 
