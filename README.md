@@ -104,7 +104,8 @@ vision-QA); the own-voice TTS, the Blender build and the Whisper re-check alread
   −14 LUFS loudness, retry limits, budget circuit-breaker, and an uploader that verifies the
   result before reporting success. The vision-QA is a *probabilistic* reviewer (pinned model +
   fixed checklist) behind a *deterministic* gate: hard pass/fail, limits and quarantine.
-- **Human decides:** release / go-public, final tone, flagging a take for re-render.
+- **Human decides:** **script approval before production**, release / go-public after upload,
+  final tone, flagging a take for re-render.
   **Nothing is ever auto-published.** Details: [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
 ## Upload automation - YouTube Data API v3, private-first
@@ -133,9 +134,11 @@ documented. Details: [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
 
 ## QA & compliance
 
-All checks below are **fully automatic** and run **between the stages, in both lines** -
-deterministic code with a hard pass/fail (a failure re-rolls, max 2×, then aborts or quarantines
-the shot):
+The checks below run **automatically between the stages, in both lines**. The **gate** is
+deterministic code with a hard pass/fail (a failure re-rolls, max 2×, then aborts or quarantines the
+shot). One check inside it is *not* deterministic - the **style & likeness** reviewer is a
+probabilistic vision-LLM (pinned model + fixed checklist), so its verdict is a **scored** check
+behind a fixed threshold, not a hard rule; the gate around it stays deterministic:
 
 ![Automated QA & compliance - the four check families](docs/diagrams/qa-checks.svg)
 

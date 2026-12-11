@@ -143,8 +143,12 @@ vollständig außerhalb dieses Repositories. Dokumentiert wird nur die *Methode*
 
 ## QA & Compliance
 
-Alle Prüfungen laufen **vollautomatisch zwischen den Stufen, in beiden Linien** - deterministischer
-Code mit hartem Pass/Fail (ein Fehlschlag würfelt neu, max. 2×, dann Abbruch oder Quarantäne):
+Die Prüfungen laufen **automatisch zwischen den Stufen, in beiden Linien**. Das **Gate** ist
+deterministischer Code mit hartem Pass/Fail (ein Fehlschlag würfelt neu, max. 2×, dann Abbruch oder
+Quarantäne). Eine Prüfung darin ist *nicht* deterministisch - der **Stiltreue**-Prüfer ist ein
+probabilistisches Vision-LLM (gepinntes Modell + feste Checkliste), daher ist sein Urteil eine
+**bewertete** Prüfung hinter einer festen Schwelle, keine harte Regel; das Gate drumherum bleibt
+deterministisch:
 
 ![Automatisierte QA & Compliance - die vier Prüf-Familien](docs/diagrams/qa-checks.svg)
 

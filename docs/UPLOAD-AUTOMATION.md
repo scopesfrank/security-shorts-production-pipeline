@@ -48,8 +48,9 @@ endpoint and verify the documented response".
    - `paidProductPlacementDetails.hasPaidProductPlacement = false` (set explicitly: since
      2026-11-16 the field no longer defaults to `false`).
 4. Upload the file as a **resumable** media upload.
-5. **Verify (not optional):** read the row back with `videos.list` and assert
-   `privacyStatus == private`. The runner reports success **only** after read-back.
+5. **Verify (not optional):** read the row back with `videos.list` and assert **both**
+   `privacyStatus == "private"` **and** `containsSyntheticMedia == true`. The runner reports success
+   **only** after both read-back checks pass.
 
 ## Properties of the runner
 
