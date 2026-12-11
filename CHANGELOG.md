@@ -24,6 +24,9 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
   implies `containsSyntheticMedia` is new (it exists since 2024-10-30; the 2026-11-02 private-lock
   reversal is the reason for the API move). Repo layout "key-shape, GIFs" corrected; German
   umlauts restored in the SVGs; `examples/state.json` uses English keys.
+- **Upload excerpt hardened.** `examples/api_upload_excerpt.py` now runs the OAuth consent
+  flow on a first run (no `token.json` yet), uses explicit non-zero exits instead of `assert`
+  (stripped under `python -O`), and checks the AI-disclosure flag strictly (`is True`).
 
 ### Added
 - English + German case-study README.
