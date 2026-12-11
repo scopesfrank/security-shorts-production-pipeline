@@ -4,6 +4,10 @@
 
 [![docs-ci](https://github.com/scopesfrank/security-shorts-production-pipeline/actions/workflows/docs-ci.yml/badge.svg)](https://github.com/scopesfrank/security-shorts-production-pipeline/actions/workflows/docs-ci.yml)
 
+> **Status: sanitized case study of a live production system.** The pipeline runs in production; this
+> repository is a **sanitized snapshot** - architecture, gates and method, plus example artefacts. It
+> is **not the full production code**, data or credentials - see [SECURITY.md](SECURITY.md).
+
 A technical case study of an **automated short-video production system** with built-in
 **governance and two deliberate human checkpoints**. Not a content channel - the pipeline behind one.
 
