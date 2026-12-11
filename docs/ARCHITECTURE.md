@@ -23,7 +23,7 @@ public**, planned to **170**. Recent episodes use **6 panels + an end card** (ea
 | Panels | image model from fixed reference sheets | 6 panels + end card, 9:16 |
 | Voice-over | **own-voice clone** (Voicebox) + timing fit measured against the audio | narration per panel |
 | Assembly | ffmpeg - concat, subtitles, loudness | short video (< 1 min) |
-| Delivery | `upload_one.py` (private-first) | private short on YouTube |
+| Delivery | `api_upload_one.py` (private-first) | private short on YouTube |
 
 This is the **live 9:16 segment**: **60+ episodes online and public**, planned to **170**.
 Delivery is private-first (upload), and the public release is a second, explicit human checkpoint.
@@ -42,7 +42,7 @@ the line this repository's 3D documentation describes.
 | Scene build | Blender 4.5 LTS, 4 build phases | local (phases 1–3 + QA) |
 | Render | Blender headless on a metered GPU | RunPod (phase 4) |
 | Assembly | `assemble_episode.py` - 4 clips + VO + punchline, −14 LUFS | local |
-| Delivery | `upload_one.py` | local |
+| Delivery | `api_upload_one.py` | local |
 
 See [PIPELINE.md](PIPELINE.md) and [BLENDER-RUNPOD.md](BLENDER-RUNPOD.md) for the details.
 

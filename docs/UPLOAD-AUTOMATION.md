@@ -1,70 +1,67 @@
 🌐 [English](../README.md) · [Deutsch](../README.de.md)
 
-# Upload automation - Chrome-CDP, private-first
+# Upload automation - YouTube Data API v3, private-first
 
-A deterministic YouTube-Studio upload runner: **one** Python file (standard library only) that
-talks directly to an already-running, already-logged-in Chrome/Edge over the Chrome DevTools
-Protocol (CDP) on `localhost:<port>`. No browser-automation framework, no screenshotting, no
-base64, no binary content in arguments.
+A deterministic upload runner: **one** Python file that delivers a finished episode to YouTube
+over the **official YouTube Data API v3** (OAuth 2.0, `videos.insert`). One upload per job,
+strictly sequential, and the result is **read back and verified** before the runner reports
+success - it exits non-zero unless visibility = private *and* the AI-disclosure is set.
 
 ![Upload sequence](diagrams/upload-sequence.svg)
 
-## Why CDP and not the YouTube Data API
+## Why the API (and not the Studio UI)
 
-- **Studio settings that the API does not cover.** The AI-disclosure ("altered or synthetic
-  content") toggle and some audience settings live in the Studio UI; driving the real UI keeps
-  behaviour identical to what a human would set.
-- **One security posture.** The runner *reuses the operator's already-authenticated session*
-  (the browser is already logged in). No credentials, tokens or cookies are stored, passed or
-  logged by the script - there is nothing to leak because the script holds no secret.
-- **Verifiable, not fire-and-forget.** Because it drives the real UI, it can read back the list
-  row and confirm the result.
+An earlier revision of this runner drove the YouTube Studio UI over the Chrome DevTools Protocol,
+because the AI-disclosure ("altered or synthetic content") toggle was believed to be Studio-only.
+Two things changed that:
 
-## On YouTube's Terms (stated openly)
+- **The API gained the field.** `videos.insert` accepts `status.containsSyntheticMedia` - the
+  same disclosure the Studio toggle sets - alongside `status.selfDeclaredMadeForKids`. The
+  platform settings this pipeline needs are now all writable through the API.
+- **The private-lock for unverified projects was lifted.** Per the YouTube Data API revision
+  history (2026-11-02), videos inserted by *unverified* API projects are no longer restricted to
+  private viewing mode. The API is therefore the platform's own, sanctioned automation path -
+  no grey area, no UI scraping.
 
-Driving the YouTube Studio UI is a **grey area** in YouTube's Terms of Service, which restrict
-automated access. This project does not hide that - it states the rationale:
+So the automation moved from "drive the real UI and hope the DOM holds" to "call the documented
+endpoint and verify the documented response".
 
-- It runs against the **channel owner's own, already-logged-in browser** (the owner *is* the
-  account holder), never a third party's session.
-- **One upload per job**, strictly sequential - not an unattended mass-publisher.
-- **Private-first**: the runner only ever produces a *private* video; the public release is a
-  separate, deliberate human click.
-- The channel is a **non-monetized demonstration** - the pipeline is the subject, not revenue.
-- The alternative (the YouTube Data API) does not cover the AI-disclosure toggle, so the real UI is
-  the only place to set it deterministically.
+## Authentication - OAuth 2.0, owner-consented
 
-This is a deliberate, bounded choice for a personal, non-commercial demonstration channel - it is
-**not** a claim that the practice is uncontroversial.
+- The channel owner grants **explicit, per-app consent** via OAuth 2.0 (a Desktop OAuth client);
+  the user *is* the account holder, and the grant is revocable at any time.
+- Scope is kept minimal: `youtube.upload` (write) plus `youtube.readonly` for the read-back check.
+- The refresh token is stored **locally, outside this repository**; no credentials, cookies or
+  tokens are committed here (see [SECURITY.md](../SECURITY.md)).
 
 ## The run, step by step
 
-1. Open the Shorts studio page; recover from a stale `beforeunload` dialog if one blocks.
-2. Click **Create → Upload video** (the button lives in a closed shadow-DOM, so the helper walks
-   `shadowRoot` recursively).
-3. Put the finished MP4 into the hidden file input `input[name=Filedata]` - no click required.
-4. Write title + description from the metadata JSON into the light-DOM `#textbox` contenteditable.
-5. Set the audience radio to **"not made for kids"**.
-6. **Set visibility = PRIVATE.** This step is the critical one: without selecting the private
-   radio, Studio saves only a *draft* - not a saved private video.
-7. **Save** (never "Publish") and wait for "all changes saved".
-8. Set the **AI-disclosure** flag to "yes" on the edit page, then save.
-9. **Verify** against the studio list: the row must read `Visibility = Private`, `date = today`,
-   correct title, and the AI state must be confirmed. The script exits `0` **only** when private
-   and AI-labelled are both verified.
+1. Load the episode metadata (`title`, `description`) and the finished 9:16 MP4.
+2. **Idempotency:** if the metadata already holds a video id, nothing is uploaded - only the
+   visibility and the AI label are re-checked.
+3. Build the `videos.insert` body - **all safety defaults are set explicitly**:
+   - `status.privacyStatus = "private"` (set explicitly: since 2026-11-02 the API default is
+     public, so omitting it would publish),
+   - `status.selfDeclaredMadeForKids = false`,
+   - `status.containsSyntheticMedia = true` - the EU-AI-Act / YouTube AI disclosure,
+   - `paidProductPlacementDetails.hasPaidProductPlacement = false`.
+4. Upload the file as a **resumable** media upload.
+5. **Verify (not optional):** read the row back with `videos.list` and assert
+   `privacyStatus == private`. The runner reports success **only** after read-back.
 
 ## Properties of the runner
 
-- **Idempotent.** If the metadata DB already holds a video id for the episode, it is not
-  uploaded again - only the AI label and visibility are checked / corrected.
-- **Strictly sequential.** One upload per job, no parallel tabs, no tab hopping - Studio is a
-  SPA and parallel state is a race condition.
-- **Fail-safe.** Always private-first; nothing is ever auto-published. `--probe` shows state
-  without writing; `--verify` only re-checks visibility and the AI flag.
-- **Self-verifying.** A successful tool call is not a successful upload: the runner reads back
-  the actual row before it reports success.
+- **Idempotent** - one episode, one video id; no duplicate uploads on a retry.
+- **Private-first** - the runner only ever produces a *private* video; the public release is a
+  separate, deliberate human click, and nothing is ever auto-published.
+- **Strictly sequential** - one upload per job, no parallel uploads.
+- **Self-verifying** - a successful API call is not a successful upload; the row is read back
+  before success is reported. `--probe` shows state without writing; `--verify` only re-checks
+  visibility and the AI flag.
+- **Fail-safe** - a failed check or a crash leaves the episode private, never half-published.
 
-Sanitized excerpts of the CDP client and the step sequence are in [`../examples/`](../examples).
+A sanitized excerpt of the insert body, the upload and the read-back is in
+[`../examples/api_upload_excerpt.py`](../examples/api_upload_excerpt.py).
 
-> **Not published here:** the live channel id, the operator's paths and any session data are
-> replaced in the examples. The runner itself contains no credentials by design.
+> **Not published here:** the live channel id, the OAuth client credentials and the refresh token
+> are all kept out of this repository; the excerpt contains no secrets by design.

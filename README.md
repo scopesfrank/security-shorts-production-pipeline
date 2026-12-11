@@ -22,7 +22,7 @@ The channel itself is the proof of concept: [Frank Scopes on YouTube](https://ww
 This repository documents and demonstrates the **system** that produces them.
 
 > **Focus of this repo is the engineering:** two parallel production lines (2D comic / 3D-CGI),
-> a Blender/RunPod render path, a Chrome-CDP upload runner, deterministic QA gates, and
+> a Blender/RunPod render path, a YouTube Data API v3 upload runner, deterministic QA gates, and
 > EU-AI-Act transparency - operated with two deliberate human checkpoints per episode.
 
 ## The problem
@@ -106,20 +106,21 @@ vision-QA); the own-voice TTS, the Blender build and the Whisper re-check alread
 - **Human decides:** release / go-public, final tone, flagging a take for re-render.
   **Nothing is ever auto-published.** Details: [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
-## Upload automation - Chrome-CDP, private-first
+## Upload automation - YouTube Data API v3, private-first
 
 ![Upload sequence](docs/diagrams/upload-sequence.svg)
 
-`upload_one.py` drives YouTube Studio **directly over the Chrome DevTools Protocol** against the
-operator's already-logged-in browser: standard library only, no credentials stored, one upload
-per job, strictly sequential, and **verified by reading the result row back** - it exits non-zero
-unless visibility = private *and* the AI label is confirmed. Details:
-[docs/UPLOAD-AUTOMATION.md](docs/UPLOAD-AUTOMATION.md) · sanitized excerpt:
-[`examples/upload_one_excerpt.py`](examples/upload_one_excerpt.py).
+`api_upload_one.py` delivers each episode over the **official YouTube Data API v3** (OAuth 2.0,
+`videos.insert`): one upload per job, strictly sequential, and **verified by reading the row back**
+- it exits non-zero unless visibility = private *and* the AI-disclosure is set. All safety flags
+are written explicitly (`privacyStatus=private`, `selfDeclaredMadeForKids=false`,
+`containsSyntheticMedia=true`). Details: [docs/UPLOAD-AUTOMATION.md](docs/UPLOAD-AUTOMATION.md)
+· sanitized excerpt: [`examples/api_upload_excerpt.py`](examples/api_upload_excerpt.py).
 
-> **On YouTube's Terms:** the automation is deliberate and bounded - it drives the owner's **own,
-> already-logged-in browser**, **one upload per job**, **private-first**, on a **non-monetized
-> demonstration** channel. Rationale in [docs/UPLOAD-AUTOMATION.md](docs/UPLOAD-AUTOMATION.md).
+> **On YouTube's Terms:** the upload uses the platform's **own sanctioned path** - the YouTube
+> Data API v3 with the channel owner's explicit OAuth consent - not UI automation. The AI
+> disclosure (`status.containsSyntheticMedia`) is set through the API, so the runner never has to
+> drive the Studio UI. Rationale in [docs/UPLOAD-AUTOMATION.md](docs/UPLOAD-AUTOMATION.md).
 
 ## Voice-clone governance
 
@@ -169,7 +170,7 @@ docs/
   ARCHITECTURE.md          two production lines, shared governance
   PIPELINE.md              5 build stages, gates, resumable state
   BLENDER-RUNPOD.md        the 3D build & render workflow
-  UPLOAD-AUTOMATION.md     Chrome-CDP upload runner
+  UPLOAD-AUTOMATION.md     YouTube Data API v3 upload runner
   COMPLIANCE.md            EU AI Act, YouTube disclosure, voice-clone governance
   GOVERNANCE.md            automation with bounded authority
   LOCAL-ONLY.md            fully local setup: models, hardware, migration path (EN + .de)

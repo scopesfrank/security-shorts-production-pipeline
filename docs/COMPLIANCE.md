@@ -50,7 +50,7 @@ own stylized cast.
 Publishing a case study about an automated pipeline risks leaking exactly what the pipeline uses.
 The rules applied to this repository:
 
-- **No secrets.** No API keys, cookies, CDP access tokens or platform credentials - the uploader
+- **No secrets.** No API keys, cookies, OAuth client credentials, refresh tokens or platform credentials - the uploader
   stores none by design, so there is nothing to redact from its logic.
 - **No operator paths / ids** in code examples - replaced with placeholders.
 - **No raw voice data, no model weights, no embeddings.**

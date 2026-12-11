@@ -25,7 +25,7 @@ Der Kanal selbst ist der Proof of Concept: [Frank Scopes auf YouTube](https://ww
 Dieses Repository dokumentiert und zeigt das **System**, das sie erzeugt.
 
 > **Fokus dieses Repos ist die Technik:** zwei parallele Produktionslinien (2D-Comic / 3D-CGI),
-> ein Blender/RunPod-Renderweg, ein Chrome-CDP-Upload-Runner, deterministische QA-Gates und
+> ein Blender/RunPod-Renderweg, ein YouTube-Data-API-v3-Upload-Runner, deterministische QA-Gates und
 > EU-AI-Act-Transparenz - betrieben mit zwei bewussten menschlichen Checkpoints je Folge.
 
 ## Das Problem
@@ -112,20 +112,22 @@ laufen schon lokal.
   Upload, finaler Ton, eine Aufnahme zur Neuproduktion markieren. **Nichts wird je automatisch
   veröffentlicht.** Details: [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
-## Upload-Automatisierung - Chrome-CDP, privat zuerst
+## Upload-Automatisierung - YouTube Data API v3, privat zuerst
 
 ![Upload-Ablauf](docs/diagrams/upload-sequence.svg)
 
-`upload_one.py` steuert YouTube Studio **direkt über das Chrome DevTools Protocol** gegen den
-bereits eingeloggten Browser des Betreibers: nur Standardbibliothek, keine gespeicherten
-Zugangsdaten, ein Upload pro Auftrag, streng sequenziell und **durch Zurücklesen der Ergebniszeile
-verifiziert** - der Exit-Code ist nur dann 0, wenn Sichtbarkeit = privat *und* die KI-Kennzeichnung
-bestätigt ist. Details: [docs/UPLOAD-AUTOMATION.md](docs/UPLOAD-AUTOMATION.md) · sanitisierter
-Auszug: [`examples/upload_one_excerpt.py`](examples/upload_one_excerpt.py).
+`api_upload_one.py` liefert jede Folge über die **offizielle YouTube Data API v3** (OAuth 2.0,
+`videos.insert`) aus: ein Upload pro Auftrag, streng sequenziell und **durch Zurücklesen der
+Ergebniszeile verifiziert** - der Exit-Code ist nur dann 0, wenn Sichtbarkeit = privat *und* die
+KI-Kennzeichnung gesetzt ist. Alle Sicherheits-Flags werden explizit geschrieben
+(`privacyStatus=private`, `selfDeclaredMadeForKids=false`, `containsSyntheticMedia=true`). Details:
+[docs/UPLOAD-AUTOMATION.md](docs/UPLOAD-AUTOMATION.md) · sanitisierter Auszug:
+[`examples/api_upload_excerpt.py`](examples/api_upload_excerpt.py).
 
-> **Zu YouTubes Nutzungsbedingungen:** die Automatisierung ist bewusst und begrenzt - sie steuert
-> den **eigenen, bereits eingeloggten Browser**, **ein Upload pro Auftrag**, **privat zuerst**, auf
-> einem **nicht monetarisierten Demonstrations-Kanal**. Begründung in
+> **Zu YouTubes Nutzungsbedingungen:** der Upload nutzt den **eigenen, vorgesehenen Weg** der
+> Plattform - die YouTube Data API v3 mit ausdrücklicher OAuth-Zustimmung des Kanalbetreibers -
+> keine UI-Automatisierung. Die KI-Kennzeichnung (`status.containsSyntheticMedia`) wird über die API
+> gesetzt, der Runner muss die Studio-Oberfläche nie steuern. Begründung in
 > [docs/UPLOAD-AUTOMATION.md](docs/UPLOAD-AUTOMATION.md).
 
 ## Voice-Clone-Governance
@@ -177,7 +179,7 @@ docs/
   ARCHITECTURE.md          zwei Produktionslinien, geteilte Governance
   PIPELINE.md              5 Baustufen, Gates, fortsetzbarer Zustand
   BLENDER-RUNPOD.md        der 3D-Bau- & Renderworkflow
-  UPLOAD-AUTOMATION.md     Chrome-CDP-Upload-Runner
+  UPLOAD-AUTOMATION.md     YouTube-Data-API-v3-Upload-Runner
   COMPLIANCE.md            EU AI Act, YouTube-Kennzeichnung, Voice-Clone-Governance
   GOVERNANCE.md            Automatisierung mit begrenzter Vollmacht
   LOCAL-ONLY.md            vollständig lokaler Aufbau: Modelle, Hardware, Weg (EN + .de)

@@ -71,6 +71,6 @@
     <rect x="1190" y="390" width="170" height="40" rx="7" fill="#fdeec2" stroke="#e0a106"/><text x="1275" y="415" fill="#7a5c00">pod</text>
   </g>
 
-  <text x="40" y="464" font-size="12" fill="#5b6b73">The uploader (Chrome-CDP) is always local. The 3D line runs the same way - 100% local up to the upload once the render GPU is big enough.</text>
-  <text x="40" y="484" font-size="12" fill="#5b6b73">Der Uploader bleibt immer lokal; die 3D-Linie laeuft genauso - 100 % lokal bis zum Upload, sobald die Render-GPU groß genug ist.</text>
+  <text x="40" y="464" font-size="12" fill="#5b6b73">The uploader calls the YouTube Data API v3 over HTTPS (the only cloud touchpoint). The 3D line runs the same way - local up to the upload once the render GPU is big enough.</text>
+  <text x="40" y="484" font-size="12" fill="#5b6b73">Der Uploader ruft die YouTube Data API v3 über HTTPS auf (einziger Cloud-Kontaktpunkt); die 3D-Linie laeuft genauso - lokal bis zum Upload, sobald die Render-GPU groß genug ist.</text>
 </svg>
