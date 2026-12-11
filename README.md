@@ -2,6 +2,8 @@
 
 # security-shorts-production-pipeline
 
+[![docs-ci](https://github.com/scopesfrank/security-shorts-production-pipeline/actions/workflows/docs-ci.yml/badge.svg)](https://github.com/scopesfrank/security-shorts-production-pipeline/actions/workflows/docs-ci.yml)
+
 A technical case study of an **automated short-video production system** with built-in
 **governance and a human release gate**. Not a content channel — the pipeline behind one.
 
