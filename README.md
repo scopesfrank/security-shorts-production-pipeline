@@ -29,7 +29,8 @@ human where it decides**.
   model + ffmpeg, narrated by the owner's **own voice clone**; this line is complete and
   repeatable and produced the shorts currently online.
 - **Line B — stylized 3D-CGI (lip-synced).** Real Blender scenes rendered on RunPod, rebuilding
-  the same topics in a new look. This is the line under active construction.
+  the same topics in a new look. This is the line under active construction, and its rendered
+  videos will be the channel's public showcase.
 
 Both share the **same concept rules, the same read-only reference sheets, and the same uploader**
 — so the guardrails cannot drift apart between lines, while the build paths stay independent.
@@ -102,7 +103,8 @@ The repo documents the **system**; its output lands on the channel. What the sys
 
 - **Private-first, human-gated delivery.** Every short is uploaded **private**, with the
   AI-disclosure label set and "not made for kids". Nothing is published without an explicit
-  release — the only public videos are the two 16:9 specials.
+  release. The earlier public 16:9 specials have been taken down; the **public showcase will be
+  the 3D line's rendered videos**.
 - **One upload per job, strictly sequential.** The delivery step reports success **only after
   read-back verification** (visibility = private *and* the AI label confirmed).
 - **Fail-safe by design:** a failed check or a crash leaves the episode private, never

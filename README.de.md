@@ -30,7 +30,8 @@ prüft, und den Menschen entscheiden lässt**.
   gebaut, erzählt mit dem **eigenen Stimmklon**; diese Linie ist fertig und wiederholbar und hat die
   aktuell online stehenden Shorts erzeugt.
 - **Linie B — stilisierter 3D-CGI-Look (lippensynchron).** Echte Blender-Szenen, gerendert auf
-  RunPod, baut dieselben Themen in neuem Look nach. Diese Linie ist in aktiver Entwicklung.
+  RunPod, baut dieselben Themen in neuem Look nach. Diese Linie ist in aktiver Entwicklung; ihre
+  Render-Videos werden der öffentliche Showcase des Kanals.
 
 Beide teilen **dieselben Konzeptregeln, dieselben schreibgeschützten Referenzblätter und denselben
 Uploader** — so können die Leitplanken zwischen den Linien nicht auseinanderdriften, während die
@@ -105,8 +106,9 @@ vollständig außerhalb dieses Repositories. Dokumentiert wird nur die *Methode*
 Das Repo dokumentiert das **System**; seine Ausgabe landet auf dem Kanal. Was das System garantiert:
 
 - **Privat-zuerst und menschlich freigegeben.** Jeder Short wird **privat** hochgeladen, mit
-  KI-Kennzeichnung und „nicht für Kinder". Nichts wird ohne ausdrückliche Freigabe veröffentlicht —
-  öffentlich sind nur die zwei 16:9-Sonderfolgen.
+  KI-Kennzeichnung und „nicht für Kinder". Nichts wird ohne ausdrückliche Freigabe veröffentlicht.
+  Die früheren öffentlichen 16:9-Sonderfolgen sind entfernt; die **öffentliche Showcase-Rolle
+  übernehmen künftig die 3D-Render-Videos**.
 - **Ein Upload pro Auftrag, streng sequenziell.** Der Auslieferungsschritt meldet erst **nach
   Verifikation** Erfolg (Sichtbarkeit = privat *und* KI-Kennzeichnung bestätigt).
 - **Fail-safe by design:** eine fehlgeschlagene Prüfung oder ein Absturz lässt die Folge privat —
