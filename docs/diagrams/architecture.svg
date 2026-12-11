@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 620" width="1180" height="620" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1180" height="620" fill="#f6f8f9"/>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0d3b4a">Two production lines, one governance model</text>
+  <text x="40" y="70" font-size="14" fill="#5b6b73">Zwei Produktionslinien, ein Governance-Modell — shared concept rules, shared uploader, separate pipelines.</text>
+
+  <!-- Shared concept input -->
+  <rect x="40" y="110" width="180" height="420" rx="12" fill="#0d3b4a"/>
+  <text x="130" y="150" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Concept &amp; rules</text>
+  <text x="130" y="176" font-size="12" fill="#9fd0dc" text-anchor="middle">Konzept &amp; Regeln</text>
+  <text x="58" y="214" font-size="12" fill="#cfe6ec">• 20–30 s vertical 9:16</text>
+  <text x="58" y="236" font-size="12" fill="#cfe6ec">• villain = "Hacker"</text>
+  <text x="58" y="258" font-size="12" fill="#cfe6ec">• victim has no name</text>
+  <text x="58" y="280" font-size="12" fill="#cfe6ec">• "never boring"</text>
+  <text x="58" y="302" font-size="12" fill="#cfe6ec">• topic catalog 63–189</text>
+  <text x="58" y="324" font-size="12" fill="#cfe6ec">• pronounciation dict.</text>
+  <text x="58" y="346" font-size="12" fill="#cfe6ec">• reference sheets</text>
+  <text x="58" y="368" font-size="12" fill="#cfe6ec">  (cast, props, palette)</text>
+  <text x="58" y="398" font-size="12" fill="#f2b200">Petrol/Cyan = danger</text>
+  <text x="58" y="420" font-size="12" fill="#f2b200">Gold/Amber = protection</text>
+
+  <!-- Lane 1: 2D comic -->
+  <rect x="250" y="110" width="830" height="150" rx="12" fill="#ffffff" stroke="#d6dee2"/>
+  <rect x="250" y="110" width="830" height="34" rx="12" fill="#eef3f5"/>
+  <rect x="250" y="132" width="830" height="12" fill="#eef3f5"/>
+  <text x="268" y="133" font-size="14" font-weight="700" fill="#0d3b4a">Line A — 2D comic look (silent)  ·  Folgen F01–F62+</text>
+
+  <g font-size="12" fill="#1b2a33" text-anchor="middle">
+    <rect x="270" y="168" width="130" height="70" rx="9" fill="#e7f0f3" stroke="#bcd4db"/>
+    <text x="335" y="196">Script package</text><text x="335" y="214">(LLM + fact check)</text>
+
+    <rect x="420" y="168" width="130" height="70" rx="9" fill="#e7f0f3" stroke="#bcd4db"/>
+    <text x="485" y="196">4 comic panels</text><text x="485" y="214">(image model)</text>
+
+    <rect x="570" y="168" width="130" height="70" rx="9" fill="#e7f0f3" stroke="#bcd4db"/>
+    <text x="635" y="196">TTS voiceover</text><text x="635" y="214">+ timing fit</text>
+
+    <rect x="720" y="168" width="140" height="70" rx="9" fill="#e7f0f3" stroke="#bcd4db"/>
+    <text x="790" y="196">ffmpeg assembly</text><text x="790" y="214">burnt-in subtitles</text>
+
+    <rect x="880" y="168" width="180" height="70" rx="9" fill="#e7f0f3" stroke="#bcd4db"/>
+    <text x="970" y="196">QA + human approval</text><text x="970" y="214">→ YouTube (private)</text>
+  </g>
+  <g stroke="#1899b3" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="400" y1="203" x2="418" y2="203"/>
+    <line x1="550" y1="203" x2="568" y2="203"/>
+    <line x1="700" y1="203" x2="718" y2="203"/>
+    <line x1="860" y1="203" x2="878" y2="203"/>
+  </g>
+
+  <!-- Lane 2: 3D CGI -->
+  <rect x="250" y="280" width="830" height="250" rx="12" fill="#ffffff" stroke="#d6dee2"/>
+  <rect x="250" y="280" width="830" height="34" rx="12" fill="#e6f5f8"/>
+  <rect x="250" y="302" width="830" height="12" fill="#e6f5f8"/>
+  <text x="268" y="303" font-size="14" font-weight="700" fill="#0d3b4a">Line B — stylized 3D-CGI (lip-synced)  ·  Blender + RunPod, rebuilds ep01–ep62</text>
+
+  <g font-size="12" fill="#1b2a33" text-anchor="middle">
+    <rect x="270" y="338" width="120" height="64" rx="9" fill="#dff2f6" stroke="#a7d5df"/>
+    <text x="330" y="364">Script JSON</text><text x="330" y="382">4 shots · 28 s</text>
+
+    <rect x="408" y="338" width="120" height="64" rx="9" fill="#dff2f6" stroke="#a7d5df"/>
+    <text x="468" y="364">Voice clone TTS</text><text x="468" y="382">(own voice)</text>
+
+    <rect x="546" y="338" width="132" height="64" rx="9" fill="#dff2f6" stroke="#a7d5df"/>
+    <text x="612" y="364">Blender scene</text><text x="612" y="382">4 phases build</text>
+
+    <rect x="696" y="338" width="120" height="64" rx="9" fill="#fff4d6" stroke="#e6c26b"/>
+    <text x="756" y="364">RunPod render</text><text x="756" y="382">(GPU, metered)</text>
+
+    <rect x="834" y="338" width="226" height="64" rx="9" fill="#dff2f6" stroke="#a7d5df"/>
+    <text x="947" y="364">assemble_episode.py</text><text x="947" y="382">4 clips + VO + punchline · −14 LUFS</text>
+  </g>
+  <g stroke="#1899b3" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="390" y1="370" x2="406" y2="370"/>
+    <line x1="528" y1="370" x2="544" y2="370"/>
+    <line x1="678" y1="370" x2="694" y2="370"/>
+    <line x1="816" y1="370" x2="832" y2="370"/>
+  </g>
+
+  <!-- gates row inside lane 2 -->
+  <rect x="270" y="428" width="790" height="82" rx="9" fill="#f4eefb" stroke="#c9b4e0"/>
+  <text x="286" y="452" font-size="12" font-weight="700" fill="#4a2d6b">Automated gates (before anything is published)  ·  automatische Gates vor Veröffentlichung</text>
+  <g font-size="11.5" fill="#3a2a52">
+    <text x="286" y="476">✔ vision-QA on keyframes/clips  ✔ Whisper re-check of voiceover  ✔ loudness −14 LUFS  ✔ foreign-logo / text check</text>
+    <text x="286" y="496">✔ AI-disclosure label = yes  ✔ "not made for kids"  ✔ privacy = private-first  ✔ topic memory (anti-repetition)</text>
+  </g>
+
+  <!-- shared human gate at right, spanning -->
+  <rect x="820" y="120" width="260" height="34" rx="8" fill="#0d3b4a" opacity="0"/>
+  <path d="M1080 203 L1120 203 L1120 405 L1000 405" stroke="#f2b200" stroke-width="3" fill="none" stroke-dasharray="6 5" marker-end="url(#b)"/>
+  <text x="1128" y="300" font-size="12" font-weight="700" fill="#b8860b" transform="rotate(90 1128 300)">HUMAN-IN-THE-LOOP</text>
+
+  <rect x="250" y="546" width="830" height="48" rx="9" fill="#fff9e6" stroke="#e6c26b"/>
+  <text x="268" y="576" font-size="13" font-weight="700" fill="#7a5c00">Human approval gate (Frank) — nothing is released without an explicit release click · Freigabe-Gate vor jeder Veröffentlichung</text>
+
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1899b3"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f2b200"/></marker>
+  </defs>
+</svg>

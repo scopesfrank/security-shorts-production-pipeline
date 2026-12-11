@@ -1,0 +1,65 @@
+🌐 [English](README.md) · [Deutsch](README.de.md)
+
+# Architecture
+
+The production system is deliberately split into **two independent lines** that share one
+concept, one rule set and one uploader — but not a code path. This is what lets the old
+comic library keep growing while the new 3D line is built from scratch.
+
+![Two production lines, one governance model](diagrams/architecture.svg)
+
+## Line A — 2D comic look (silent)
+
+The original format. Episodes **F01–F62+** are built in a comic / graphic-novel style with
+burnt-in subtitles and a narrator voice-over (no lip-sync). It is a **finished, repeatable
+pipeline**:
+
+| Stage | Tooling | Output |
+|---|---|---|
+| Script package | LLM, de-duplicated against the topic memory | title, punchline, shot list |
+| Panels | image model from fixed reference sheets | 4 comic panels, 9:16 |
+| Voice-over | TTS + timing fit measured against the audio | narration per panel |
+| Assembly | ffmpeg — concat, subtitles, loudness | 20–30 s short |
+| Delivery | `upload_one.py` (private-first) | private short on YouTube |
+
+This line produced the **51 private Shorts** currently online, plus reworked early episodes
+(F01–F05) and two public 16:9 specials.
+
+## Line B — stylized 3D-CGI (lip-synced)
+
+The new production. Same channel rules, real Blender scenes, never photorealistic, never
+2D/anime. This is the line this repository's 3D documentation describes.
+
+| Stage | Tooling | Where |
+|---|---|---|
+| Script JSON | master prompt → exactly 4 shots, 55–65 words | local |
+| Voice-over | own-voice clone TTS (Qwen3-TTS) | RunPod (or local fallback) |
+| Scene build | Blender 4.5 LTS, 4 build phases | local (phases 1–3 + QA) |
+| Render | Blender headless on a metered GPU | RunPod (phase 4) |
+| Assembly | `assemble_episode.py` — 4 clips + VO + punchline, −14 LUFS | local |
+| Delivery | `upload_one.py` | local |
+
+See [PIPELINE.md](PIPELINE.md) and [BLENDER-RUNPOD.md](BLENDER-RUNPOD.md) for the details.
+
+## What both lines share
+
+- **Concept & rules:** vertical 9:16, 20–30 s, the villain is always "Hacker", the victim has
+  no name (the viewer *is* the victim), message *"security must never be boring"*.
+- **Palette:** petrol/cyan = danger, gold/amber = protection — fixed, not per-episode choice.
+- **Read-only references:** character bible, prop catalogue, BSI fact base, legal disclaimer
+  and the master production prompt are read by the agent, never written to.
+- **Living project memory:** an episode DB (topic, punchline, metaphor, title) that prevents
+  re-telling the same story, plus a pronunciation dictionary for TTS pitfalls.
+- **The uploader — one code path, one security posture** ([UPLOAD-AUTOMATION.md](UPLOAD-AUTOMATION.md)).
+
+## Design decisions (and why)
+
+- **Deterministic code around a non-deterministic core.** The creative steps (LLM, image/video
+  models) are probabilistic; everything that *checks* their output is deterministic code with a
+  hard pass/fail. See [PIPELINE.md](PIPELINE.md) (gates) and [GOVERNANCE.md](GOVERNANCE.md).
+- **Separate lines, shared governance.** Two pipelines would drift into two safety levels if
+  they shared nothing; sharing the *rules, references and uploader* keeps the guardrails
+  identical while the build paths stay independent.
+- **Files as the state.** Every episode carries its own `state.json`; a crash resumes at the
+  failed stage instead of re-paying for finished work. Explicitly *not* an in-memory agent
+  state that dies with the session.

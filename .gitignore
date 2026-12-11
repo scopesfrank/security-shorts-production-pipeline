@@ -1,0 +1,48 @@
+# Secrets / sensitive artefacts — must never be committed
+.env
+*.key
+*.pem
+*.crt
+secrets/
+.secrets/
+*.token
+cookies*.json
+*.sqlite
+*.db
+coverage/
+coverage.xml
+
+# Voice-clone / model artefacts (biometric-adjacent — never published)
+*.wav
+*.glb
+*.safetensors
+*.ckpt
+*.pt
+*.onnx
+*.bin
+models/
+
+# Raw media / render output (large; keep only curated assets in assets/renders/)
+*.mp4
+*.mov
+*.mkv
+out/
+render/
+tmp/
+cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv*/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

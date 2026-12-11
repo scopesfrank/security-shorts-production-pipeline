@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" width="1180" height="560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1180" height="560" fill="#f6f8f9"/>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0d3b4a">Automation with bounded authority</text>
+  <text x="40" y="70" font-size="14" fill="#5b6b73">Automatisierung mit begrenzter Vollmacht — where it is fully automatic, where it is deterministic, where a human decides.</text>
+
+  <!-- Column A: fully automatic -->
+  <rect x="40" y="100" width="352" height="270" rx="12" fill="#ffffff" stroke="#1899b3"/>
+  <rect x="40" y="100" width="352" height="36" rx="12" fill="#e6f5f8"/><rect x="40" y="124" width="352" height="12" fill="#e6f5f8"/>
+  <text x="58" y="124" font-size="14" font-weight="700" fill="#0d3b4a">Fully automatic</text>
+  <g font-size="13" fill="#1b2a33">
+    <text x="60" y="168">• topic intake &amp; de-duplication</text>
+    <text x="60" y="196">• script + shot-list JSON (LLM)</text>
+    <text x="60" y="224">• voiceover synthesis (own clone)</text>
+    <text x="60" y="252">• panel / scene generation</text>
+    <text x="60" y="280">• Blender render + assembly</text>
+    <text x="60" y="308">• metadata (title, description, tags)</text>
+    <text x="60" y="336">• pre-upload QA checks</text>
+  </g>
+
+  <!-- Column B: deterministic -->
+  <rect x="414" y="100" width="352" height="270" rx="12" fill="#ffffff" stroke="#4a2d6b"/>
+  <rect x="414" y="100" width="352" height="36" rx="12" fill="#f4eefb"/><rect x="414" y="124" width="352" height="12" fill="#f4eefb"/>
+  <text x="432" y="124" font-size="14" font-weight="700" fill="#4a2d6b">Deterministic checks (code, not prompt)</text>
+  <g font-size="13" fill="#1b2a33">
+    <text x="434" y="168">• schema validation of the script JSON</text>
+    <text x="434" y="196">• shot count / duration / word count</text>
+    <text x="434" y="224">• loudness = −14 LUFS</text>
+    <text x="434" y="252">• vision-QA vs. reference sheets</text>
+    <text x="434" y="280">• retry limits (2× keyframe, 1× clip)</text>
+    <text x="434" y="308">• budget circuit-breaker per episode</text>
+    <text x="434" y="336">• uploader verifies private + AI label</text>
+  </g>
+
+  <!-- Column C: human -->
+  <rect x="788" y="100" width="352" height="270" rx="12" fill="#fff9e6" stroke="#e6c26b"/>
+  <rect x="788" y="100" width="352" height="36" rx="12" fill="#fff4d6"/><rect x="788" y="124" width="352" height="12" fill="#fff4d6"/>
+  <text x="806" y="124" font-size="14" font-weight="700" fill="#7a5c00">Human decides (deliberately)</text>
+  <g font-size="13" fill="#6b5200">
+    <text x="808" y="168">• release / go-public of each video</text>
+    <text x="808" y="196">• final tone &amp; humor check</text>
+    <text x="808" y="224">• voice-clone consent stays with owner</text>
+    <text x="808" y="252">• flagging a bad take for re-render</text>
+    <text x="808" y="280">• nothing is ever auto-published</text>
+  </g>
+  <text x="808" y="322" font-size="12" fill="#7a5c00">Everything else runs unattended,</text>
+  <text x="808" y="340" font-size="12" fill="#7a5c00">but the release key is human.</text>
+
+  <!-- bottom: principle strip -->
+  <rect x="40" y="392" width="1100" height="64" rx="10" fill="#0d3b4a"/>
+  <text x="60" y="420" font-size="14" font-weight="700" fill="#9fd0dc">Design principle</text>
+  <text x="60" y="444" font-size="13" fill="#e8f4f7">Automate ~98% of the work, but never blind auto-publish. Uploads land private-first; the release is an explicit human action.</text>
+
+  <!-- law strip -->
+  <rect x="40" y="472" width="1100" height="72" rx="10" fill="#ffffff" stroke="#d6dee2"/>
+  <text x="60" y="498" font-size="13" font-weight="700" fill="#0d3b4a">Regulatory anchor  ·  regulatorischer Anker</text>
+  <text x="60" y="520" font-size="12" fill="#5b6b73">EU AI Act Art. 50 (4)/(5): transparency for synthetic media — content is labelled as AI-generated to viewers, and disclosed to the platform.</text>
+  <text x="60" y="538" font-size="12" fill="#5b6b73">Kept as versioned policy, not a one-off setting. No high-risk classification applies to this use case.</text>
+</svg>

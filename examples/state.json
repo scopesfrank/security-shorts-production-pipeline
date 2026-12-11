@@ -1,0 +1,54 @@
+{
+  "episode_id": "ep_XXX",
+  "topic": "",
+  "status": "offen",
+  "current_stage": "script",
+  "budget": {
+    "episode_cap_usd": 3.0,
+    "spent_usd": 0.0
+  },
+  "text_gates": {
+    "second_opinion": { "status": "offen", "model": "", "attempts": 0, "issues": [] },
+    "compliance":     { "status": "offen", "model": "", "attempts": 0, "issues": [] },
+    "lektorat":       { "status": "offen", "model": "", "attempts": 0, "issues": [] }
+  },
+  "audio": {
+    "status": "offen",
+    "duration_sec": 0.0,
+    "lufs": 0.0,
+    "whisper_match_score": 0.0,
+    "attempts": 0
+  },
+  "shots": [
+    {
+      "shot_id": "shot1",
+      "phase": "Hook",
+      "duration_target_sec": 5.0,
+      "keyframe": {
+        "status": "offen", "file": "", "seed": null,
+        "attempts": 0, "max_attempts": 2,
+        "vision_qa": { "status": "offen", "flags": [] }
+      },
+      "video": {
+        "status": "offen", "file": "", "seed": null,
+        "attempts": 0, "max_attempts": 1,
+        "vision_qa": { "status": "offen", "flags": [] }
+      }
+    }
+  ],
+  "phasen": {
+    "script": "offen",
+    "review": "offen",
+    "audio": "offen",
+    "keyframes": "offen",
+    "video": "offen",
+    "cut": "offen",
+    "ready_for_approval": "offen"
+  },
+  "quarantaene": [],
+  "delivery": {
+    "youtube_video_id": "",
+    "privacy_status": "private",
+    "human_approval": ""
+  }
+}

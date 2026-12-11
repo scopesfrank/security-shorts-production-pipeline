@@ -1,0 +1,143 @@
+🌐 [English](README.md) · [Deutsch](README.de.md)
+
+# security-shorts-production-pipeline
+
+A technical case study of an **automated short-video production system** with built-in
+**governance and a human release gate**. Not a content channel — the pipeline behind one.
+
+The channel itself is the proof of concept: [Frank Scopes on YouTube](https://www.youtube.com/channel/UCJNamCLkcXF6uTaJfUu63yA)
+(IT-security / fraud-prevention shorts, *"security must never be boring"*). This repository
+documents and demonstrates the **system** that produces them.
+
+> **Focus of this repo is the engineering:** two parallel production lines, a Blender/RunPod
+> render path, a Chrome-CDP upload runner, deterministic QA gates, and EU-AI-Act transparency —
+> operated with a deliberate human-in-the-loop.
+
+## The problem
+
+Producing 20–30 s security-education shorts at a steady cadence by hand does not scale, and
+fully automated generation without checks is worse than useless — a video model will happily
+render six fingers, a foreign logo, garbled text or a data-drifted character. The goal was a
+pipeline that is **fast and automatic where it is safe to be, deterministic where it checks, and
+human where it decides**.
+
+## Architecture — two production lines, one governance model
+
+![Two production lines, one governance model](docs/diagrams/architecture.svg)
+
+- **Line A — 2D comic look (silent).** Episodes F01–F62+ built with an image model + ffmpeg;
+  this line is complete and repeatable and produced the shorts currently online.
+- **Line B — stylized 3D-CGI (lip-synced).** Real Blender scenes rendered on RunPod, rebuilding
+  the same topics in a new look. This is the line under active construction.
+
+Both share the **same concept rules, the same read-only reference sheets, and the same uploader**
+— so the guardrails cannot drift apart between lines, while the build paths stay independent.
+Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Pipeline & gates
+
+![Per-episode pipeline](docs/diagrams/pipeline.svg)
+
+Five build stages (script JSON → voice-over → Blender scene → RunPod render → assembly) with
+**hard gates between them**, and a resumable `state.json` per episode so a crash resumes at the
+failed stage instead of re-paying for finished work. Retry limits and a budget breaker are baked
+into the state. Details: [docs/PIPELINE.md](docs/PIPELINE.md).
+
+The 3D line builds the scene as **real geometry in Blender** — four phases
+(normalize → layout → posing → light), phases 1–3 and all QA renders local at zero GPU cost,
+only the final render on a metered pod. Details: [docs/BLENDER-RUNPOD.md](docs/BLENDER-RUNPOD.md).
+
+### Real output from the pipeline
+
+![Blender render loop](assets/renders/blender-shot.gif)
+![Mouth shape key driven by audio](assets/renders/mouth-keyshapes.png)
+
+*Left: a real 720×1280 Blender render loop from the pipeline (gold key + petrol/cyan rim).*
+*Right: the mouth shape key, driven from the voice-over's loudness envelope — closed, closed, open.*
+
+## Automation level — bounded authority
+
+![Automation with bounded authority](docs/diagrams/governance.svg)
+
+- **Fully automatic:** topic intake, script, voice-over, scene generation, render, assembly,
+  metadata.
+- **Deterministic checks (code):** schema validation, shot count / duration / word count,
+  −14 LUFS loudness, vision-QA against reference sheets, retry limits, budget circuit-breaker,
+  and an uploader that verifies the result before reporting success.
+- **Human decides:** release / go-public, final tone, flagging a take for re-render.
+  **Nothing is ever auto-published.** Details: [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
+
+## Upload automation — Chrome-CDP, private-first
+
+![Upload sequence](docs/diagrams/upload-sequence.svg)
+
+`upload_one.py` drives YouTube Studio **directly over the Chrome DevTools Protocol** against the
+operator's already-logged-in browser: standard library only, no credentials stored, one upload
+per job, strictly sequential, and **verified by reading the result row back** — it exits non-zero
+unless visibility = private *and* the AI label is confirmed. Details:
+[docs/UPLOAD-AUTOMATION.md](docs/UPLOAD-AUTOMATION.md) · sanitized excerpt:
+[`examples/upload_one_excerpt.py`](examples/upload_one_excerpt.py).
+
+## Voice-clone governance
+
+The narrator is a clone of the **channel owner's own voice** — no third party's voice is imitated,
+consent is inherent. **No raw voice data and no clone model weights are published**: a voice
+embedding is biometric-adjacent and is kept out of this repository entirely. Only the *method* is
+documented. Details: [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
+
+## QA & compliance
+
+- **Automated QA:** duration, loudness (YouTube −14 LUFS standard), subtitles, foreign-logo /
+  text-artefact check, character-drift check, topic memory against repetition.
+- **EU AI Act Art. 50 (4)/(5):** synthetic content is disclosed as AI-generated to viewers and to
+  the platform. **Not high-risk** — no Art. 6 classification applies to this use case.
+- **YouTube synthetic-content disclosure** and **"not made for kids"** are set per episode and
+  verified by the uploader.
+
+## Operations & impact
+
+- **51 private Shorts** currently produced by the pipeline (AI-labelled, private-first).
+- New episodes in the same pipeline (F61–F63) and a **3D rebuild of ep01–ep62** ongoing.
+- **Fail-safe delivery:** always private-first; release is a human action; the delivery step
+  reports success only after read-back verification.
+
+## Repository layout
+
+```
+README.md / README.de.md   this case study (EN / DE)
+docs/
+  ARCHITECTURE.md          two production lines, shared governance
+  PIPELINE.md              5 build stages, gates, resumable state
+  BLENDER-RUNPOD.md        the 3D build & render workflow
+  UPLOAD-AUTOMATION.md     Chrome-CDP upload runner
+  COMPLIANCE.md            EU AI Act, YouTube disclosure, voice-clone governance
+  GOVERNANCE.md            automation with bounded authority
+  diagrams/*.svg           architecture diagrams
+assets/renders/            real pipeline output (renders, key-shape, GIFs)
+examples/                  sanitized excerpts (state machine, uploader)
+```
+
+## Honest limits
+
+Stated next to what works, because a case study that hides its gaps is not evidence:
+
+- The 3D line's **per-episode automation is not complete** — the single-shot builder is done, the
+  episode-level driver is in progress.
+- **In-content autoplay disclosure** is recommended but not yet shipped (platform-level label is).
+- **Cinematic lip-sync** needs a real mouth rig; the current jaw shape key is deliberately subtle.
+- This repo is a **sanitized snapshot** — it does not contain the original private commit history.
+
+## Development & provenance
+
+This system was initially developed in an isolated local environment for security reasons. This
+public repository starts with a sanitized snapshot: environment-specific data, operator paths,
+channel identifiers and any session data were removed before publication. All secrets and
+environment-specific data are removed; see [SECURITY.md](SECURITY.md). Future development is done
+incrementally here.
+
+**Evidence over claims:** what counts is what actually runs — the pipeline output shown above is
+real, and the limits are documented alongside it.
+
+## License
+
+MIT — see [LICENSE](LICENSE). © 2026 Frank Scotti

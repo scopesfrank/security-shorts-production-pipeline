@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 520" width="1180" height="520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1180" height="520" fill="#f6f8f9"/>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0d3b4a">Per-episode pipeline (3D line) — topic to release</text>
+  <text x="40" y="70" font-size="14" fill="#5b6b73">Pipeline je Folge — 5 build stages, hard gates between them, resumable state.</text>
+
+  <!-- stage row -->
+  <g text-anchor="middle" font-size="12">
+    <!-- 1 -->
+    <rect x="40" y="110" width="170" height="96" rx="10" fill="#ffffff" stroke="#1899b3"/>
+    <circle cx="62" cy="132" r="13" fill="#1899b3"/><text x="62" y="137" font-size="13" fill="#fff" font-weight="700">1</text>
+    <text x="132" y="150" font-weight="700" fill="#0d3b4a">Script + JSON</text>
+    <text x="132" y="170" fill="#5b6b73">title, punchline,</text>
+    <text x="132" y="188" fill="#5b6b73">4 shots, 55–65 w</text>
+
+    <!-- 2 -->
+    <rect x="240" y="110" width="170" height="96" rx="10" fill="#ffffff" stroke="#1899b3"/>
+    <circle cx="262" cy="132" r="13" fill="#1899b3"/><text x="262" y="137" font-size="13" fill="#fff" font-weight="700">2</text>
+    <text x="332" y="150" font-weight="700" fill="#0d3b4a">Voiceover first</text>
+    <text x="332" y="170" fill="#5b6b73">voice clone (own),</text>
+    <text x="332" y="188" fill="#5b6b73">timings measured</text>
+
+    <!-- 3 -->
+    <rect x="440" y="110" width="170" height="96" rx="10" fill="#ffffff" stroke="#1899b3"/>
+    <circle cx="462" cy="132" r="13" fill="#1899b3"/><text x="462" y="137" font-size="13" fill="#fff" font-weight="700">3</text>
+    <text x="532" y="150" font-weight="700" fill="#0d3b4a">Blender scene</text>
+    <text x="532" y="170" fill="#5b6b73">normalize → layout</text>
+    <text x="532" y="188" fill="#5b6b73">→ pose → light</text>
+
+    <!-- 4 -->
+    <rect x="640" y="110" width="170" height="96" rx="10" fill="#fff4d6" stroke="#e6c26b"/>
+    <circle cx="662" cy="132" r="13" fill="#e0a106"/><text x="662" y="137" font-size="13" fill="#fff" font-weight="700">4</text>
+    <text x="732" y="150" font-weight="700" fill="#7a5c00">RunPod render</text>
+    <text x="732" y="170" fill="#8a6d2a">metered GPU,</text>
+    <text x="732" y="188" fill="#8a6d2a">terminates itself</text>
+
+    <!-- 5 -->
+    <rect x="840" y="110" width="170" height="96" rx="10" fill="#ffffff" stroke="#1899b3"/>
+    <circle cx="862" cy="132" r="13" fill="#1899b3"/><text x="862" y="137" font-size="13" fill="#fff" font-weight="700">5</text>
+    <text x="932" y="150" font-weight="700" fill="#0d3b4a">Assemble</text>
+    <text x="932" y="170" fill="#5b6b73">4 clips + VO +</text>
+    <text x="932" y="188" fill="#5b6b73">punchline, −14 LUFS</text>
+  </g>
+  <g stroke="#0d3b4a" stroke-width="2" fill="none" marker-end="url(#a)">
+    <line x1="210" y1="158" x2="238" y2="158"/>
+    <line x1="410" y1="158" x2="438" y2="158"/>
+    <line x1="610" y1="158" x2="638" y2="158"/>
+    <line x1="810" y1="158" x2="838" y2="158"/>
+  </g>
+
+  <!-- gates band -->
+  <rect x="40" y="240" width="970" height="60" rx="10" fill="#f4eefb" stroke="#c9b4e0"/>
+  <text x="58" y="266" font-size="13" font-weight="700" fill="#4a2d6b">Gates run between stages — deterministic checks, hard retry limits, no silent pass-through</text>
+  <text x="58" y="288" font-size="12" fill="#3a2a52">text: second-opinion + fact + language  ·  audio: Whisper match + loudness  ·  pixels: vision-QA  ·  code: schema validator (validate_paket.py)</text>
+
+  <!-- state machine -->
+  <rect x="40" y="326" width="970" height="150" rx="10" fill="#ffffff" stroke="#d6dee2"/>
+  <text x="58" y="352" font-size="13" font-weight="700" fill="#0d3b4a">Resumable state machine — episodes/ep_XXX/state.json</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="58" y="368" width="110" height="34" rx="17" fill="#eef3f5" stroke="#bcd4db"/><text x="113" y="390" fill="#1b2a33">script</text>
+    <rect x="188" y="368" width="110" height="34" rx="17" fill="#eef3f5" stroke="#bcd4db"/><text x="243" y="390" fill="#1b2a33">review</text>
+    <rect x="318" y="368" width="110" height="34" rx="17" fill="#eef3f5" stroke="#bcd4db"/><text x="373" y="390" fill="#1b2a33">audio</text>
+    <rect x="448" y="368" width="110" height="34" rx="17" fill="#eef3f5" stroke="#bcd4db"/><text x="503" y="390" fill="#1b2a33">keyframes</text>
+    <rect x="578" y="368" width="110" height="34" rx="17" fill="#eef3f5" stroke="#bcd4db"/><text x="633" y="390" fill="#1b2a33">video</text>
+    <rect x="708" y="368" width="110" height="34" rx="17" fill="#eef3f5" stroke="#bcd4db"/><text x="763" y="390" fill="#1b2a33">cut</text>
+    <rect x="838" y="368" width="160" height="34" rx="17" fill="#fff9e6" stroke="#e6c26b"/><text x="918" y="390" fill="#7a5c00">ready_for_approval</text>
+  </g>
+  <g stroke="#1899b3" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <line x1="168" y1="385" x2="186" y2="385"/><line x1="298" y1="385" x2="316" y2="385"/>
+    <line x1="428" y1="385" x2="446" y2="385"/><line x1="558" y1="385" x2="576" y2="385"/>
+    <line x1="688" y1="385" x2="706" y2="385"/><line x1="818" y1="385" x2="836" y2="385"/>
+  </g>
+  <text x="58" y="440" font-size="12" fill="#5b6b73">Crash at shot 3? The next run resumes at shot 3 — it does not re-pay for script, audio and shots 1–2.  ·  Ein Absturz bei Shot 3 setzt dort wieder an.</text>
+  <text x="58" y="462" font-size="12" fill="#b8860b">Per-episode budget cap in the state (episode_cap_usd) — a hard circuit-breaker, not a prompt wish.</text>
+
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d3b4a"/></marker></defs>
+</svg>
