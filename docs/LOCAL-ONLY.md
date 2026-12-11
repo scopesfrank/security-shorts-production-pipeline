@@ -15,6 +15,48 @@ picture and a step-by-step migration path.
 
 ![100% local - what already runs here, what moves on-device](diagrams/local-only.svg)
 
+## Evolution - from "local-first" to modular placement
+
+The project did **not** start as a hybrid. The original goal was a **fully local** pipeline -
+everything on-device, for data sovereignty and zero per-call cost. The blocker was **hardware**:
+the local render GPU (~4 GB) cannot run the compute-heavy stages (phase-4 render, large video/vision
+models) at a usable speed.
+
+The response was not to drop the local goal but to make the pipeline **modular**: every stage is a
+self-contained step with a defined input/output artefact and its own gate, so it can run **local, on
+a pod, or against a hosted API** behind the same interface. Compute-heavy stages were then
+**offloaded** (phase-4 render → RunPod; image generation and vision-QA → hosted), while the cheap and
+privacy-sensitive stages stayed on-device (Blender build, own-voice TTS, Whisper).
+
+The result: "local" is **not a binary** - it is a **placement decision per stage**, and the boundary
+can move without rewiring the pipeline.
+
+## Wege zum Ziel - deployment topologies
+
+Because the stages are modular, the same pipeline runs in several placements:
+
+![Deployment topologies](diagrams/topologies.svg)
+
+| Preset | Script LLM | TTS (voice) | Image / video | Vision-QA | Render (ph4) | Assembly |
+|---|---|---|---|---|---|---|
+| **A. All local** (needs 24 GB+) | local | local | local | local | local | local |
+| **B. Voice on pod** | local | pod | local | local | local | local |
+| **C. Render on pod** (today) | hosted | local | hosted | hosted | pod | local |
+| **D. Assembly on pod** | local | local | local | local | local | pod |
+| **E. Thin client** | hosted | pod | hosted | hosted | pod | pod |
+
+- **A - All local:** 100% on-device up to the upload click. Needs the recommended/optimal hardware (see section 3).
+- **B - Voice on pod:** minimal offload - only the own-voice TTS runs on a pod (it can run on CPU, just slowly).
+- **C - Render on pod (current):** build + TTS + Whisper local, generation + QA hosted, phase-4 render on RunPod.
+- **D - Assembly on pod:** everything local except the ffmpeg assembly/encode on a pod.
+- **E - Thin client:** the laptop is only an orchestrator; just the uploader stays local.
+
+**The 3D line is no different.** With suitable hardware it runs **100% local up to the upload** - the
+uploader (`upload_one.py`, Chrome-CDP) already runs on-device, so nothing in the chain needs a cloud
+once the render GPU is big enough.
+
+Only the **uploader** is always local by design (it drives the owner's own logged-in browser).
+
 ## 1. What runs where today (baseline)
 
 | Stage | Today | 100% local option |

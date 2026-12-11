@@ -15,6 +15,50 @@ Durchsatz-/Kostenbild und einem stufenweisen Umstiegsweg.
 
 ![100 % lokal - was hier schon läuft, was aufs Gerät zieht](diagrams/local-only.svg)
 
+## Evolution - von „local-first" zu modularer Platzierung
+
+Das Projekt startete **nicht** als Hybrid. Ursprüngliches Ziel war eine **vollständig lokale**
+Pipeline - alles auf dem Gerät, für Datensouveränität und null Abrufkosten. Der Blocker war die
+**Hardware**: die lokale Render-GPU (~4 GB) fährt die rechenintensiven Stufen (Phase-4-Render, große
+Video-/Vision-Modelle) nicht in brauchbarer Geschwindigkeit.
+
+Die Antwort war nicht, das lokale Ziel aufzugeben, sondern die Pipeline **modular** zu machen: jede
+Stufe ist ein abgeschlossener Schritt mit definiertem Ein-/Ausgabe-Artefakt und eigenem Gate, der
+**lokal, auf einem Pod oder gegen eine gehostete API** hinter derselben Schnittstelle laufen kann.
+Rechenintensive Stufen wurden dann **ausgelagert** (Phase-4-Render → RunPod; Bildgenerierung und
+Vision-QA → extern), während die günstigen und datensensiblen Stufen auf dem Gerät blieben
+(Blender-Szenenbau, eigener Stimmen-Klon, Whisper).
+
+Ergebnis: „lokal" ist **kein Entweder-oder** - es ist eine **Platzierungsentscheidung je Stufe**,
+und die Grenze lässt sich verschieben, ohne die Pipeline umzubauen.
+
+## Wege zum Ziel - Deployment-Topologien
+
+Weil die Stufen modular sind, läuft dieselbe Pipeline in mehreren Platzierungen:
+
+![Deployment-Topologien](diagrams/topologies.svg)
+
+| Variante | Skript-LLM | TTS (Stimme) | Bild / Video | Vision-QA | Render (Ph4) | Montage |
+|---|---|---|---|---|---|---|
+| **A. Alles lokal** (braucht 24 GB+) | lokal | lokal | lokal | lokal | lokal | lokal |
+| **B. Stimme auf Pod** | lokal | Pod | lokal | lokal | lokal | lokal |
+| **C. Render auf Pod** (heute) | extern | lokal | extern | extern | Pod | lokal |
+| **D. Montage auf Pod** | lokal | lokal | lokal | lokal | lokal | Pod |
+| **E. Dünner Client** | extern | Pod | extern | extern | Pod | Pod |
+
+- **A - Alles lokal:** 100 % auf dem Gerät bis zum Upload-Klick. Braucht die empfohlene/optimale Hardware (siehe Abschnitt 3).
+- **B - Stimme auf Pod:** minimale Auslagerung - nur der eigene Stimmen-Klon läuft auf einem Pod (CPU ginge, nur langsam).
+- **C - Render auf Pod (aktuell):** Szenenbau + TTS + Whisper lokal, Generierung + QA extern, Phase-4-Render auf RunPod.
+- **D - Montage auf Pod:** alles lokal außer der ffmpeg-Montage/Encodierung auf einem Pod.
+- **E - Dünner Client:** der Laptop ist nur Orchestrator; nur der Uploader bleibt lokal.
+
+**Die 3D-Linie ist da nicht anders.** Mit passender Hardware läuft sie **100 % lokal bis zum
+Upload** - der Uploader (`upload_one.py`, Chrome-CDP) läuft ohnehin auf dem Gerät, also braucht die
+Kette keinen Cloud-Dienst mehr, sobald die Render-GPU groß genug ist.
+
+Einzige feste Ausnahme: der **Uploader** ist immer lokal (er steuert den eingeloggten Browser des
+Betreibers).
+
 ## 1. Was heute wo läuft (Basis)
 
 | Stufe | Heute | 100 % lokale Option |
