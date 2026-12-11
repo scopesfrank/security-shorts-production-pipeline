@@ -23,7 +23,7 @@ Dieses Repository dokumentiert und zeigt das **System**, das sie erzeugt.
 
 ## Das Problem
 
-Kurze Sicherheitsclips (unter einer Minute, max. 45 s) in stetiger Kadenz von Hand zu produzieren
+Kurze Sicherheitsclips mit max. 45 s Länge in stetiger Kadenz von Hand zu produzieren
 skaliert nicht — und
 vollautomatische Generierung ohne Prüfungen ist schlimmer als nichts: ein Videomodell rendert
 bereits bereitwillig sechs Finger, ein fremdes Logo, Buchstabensalat oder eine weggedriftete

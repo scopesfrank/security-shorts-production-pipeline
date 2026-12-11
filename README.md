@@ -21,7 +21,7 @@ This repository documents and demonstrates the **system** that produces them.
 
 ## The problem
 
-Producing short security-education videos (under a minute, max 45 s) at a steady cadence by hand
+Producing short security-education videos with max 45 s length at a steady cadence by hand
 does not scale, and
 fully automated generation without checks is worse than useless — a video model will happily
 render six fingers, a foreign logo, garbled text or a data-drifted character. The goal was a
