@@ -139,6 +139,13 @@ shot):
 - **Fail-safe by design:** a failed check or a crash leaves the episode private, never
   half-published.
 
+## 100% local option
+
+A fully on-device variant is analysed in [docs/LOCAL-ONLY.md](docs/LOCAL-ONLY.md) (DE:
+[LOCAL-ONLY.de.md](docs/LOCAL-ONLY.de.md)): which stages already run locally, the local model per
+stage (Qwen3-30B-A3B, FLUX.1, Qwen2.5-VL, faster-whisper, Qwen3-TTS), the hardware tiers
+(min 12-16 GB / 24 GB / 48 GB) and a step-by-step migration path, all with sources.
+
 ## Repository layout
 
 ```
@@ -150,6 +157,7 @@ docs/
   UPLOAD-AUTOMATION.md     Chrome-CDP upload runner
   COMPLIANCE.md            EU AI Act, YouTube disclosure, voice-clone governance
   GOVERNANCE.md            automation with bounded authority
+  LOCAL-ONLY.md            fully local setup: models, hardware, migration path (EN + .de)
   diagrams/*.svg           architecture diagrams
 assets/renders/            real pipeline output (renders, key-shape, GIFs)
 examples/                  sanitized excerpts (state machine, uploader)

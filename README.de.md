@@ -144,6 +144,13 @@ Code mit hartem Pass/Fail (ein Fehlschlag würfelt einmal neu, dann Abbruch oder
 - **Fail-safe by design:** eine fehlgeschlagene Prüfung oder ein Absturz lässt die Folge privat -
   nie halb veröffentlicht.
 
+## 100 % lokale Option
+
+Eine vollständig lokale Variante ist in [docs/LOCAL-ONLY.de.md](docs/LOCAL-ONLY.de.md) (EN:
+[LOCAL-ONLY.md](docs/LOCAL-ONLY.md)) analysiert: welche Stufen schon lokal laufen, das lokale Modell
+je Stufe (Qwen3-30B-A3B, FLUX.1, Qwen2.5-VL, faster-whisper, Qwen3-TTS), die Hardware-Stufen
+(min. 12-16 GB / 24 GB / 48 GB) und ein stufenweiser Umstiegsweg, mit Quellen.
+
 ## Repo-Aufbau
 
 ```
@@ -155,6 +162,7 @@ docs/
   UPLOAD-AUTOMATION.md     Chrome-CDP-Upload-Runner
   COMPLIANCE.md            EU AI Act, YouTube-Kennzeichnung, Voice-Clone-Governance
   GOVERNANCE.md            Automatisierung mit begrenzter Vollmacht
+  LOCAL-ONLY.md            vollständig lokaler Aufbau: Modelle, Hardware, Weg (EN + .de)
   diagrams/*.svg           Architekturdiagramme
 assets/renders/            echte Pipeline-Ausgabe (Renders, Formschlüssel, GIFs)
 examples/                  sanitisierte Auszüge (Zustandsmaschine, Uploader)

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" width="1400" height="560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1400" height="560" fill="#f6f8f9"/>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0d3b4a">100% local - what already runs here, what moves on-device</text>
+  <text x="40" y="70" font-size="14" fill="#5b6b73">Vollstaendig lokal heisst: vier Stufen umziehen. TTS, Szenenbau und Whisper laufen bereits auf dem Geraet. Alle Werte = Planungsgroessen (Hersteller/Community), nicht hier gemessen.</text>
+
+  <!-- Row A: already local -->
+  <text x="40" y="104" font-size="13" font-weight="700" fill="#1f7a44">Already local (green)</text>
+  <g font-size="12.5" fill="#1b2a33">
+    <rect x="40" y="116" width="420" height="80" rx="10" fill="#e3f4e8" stroke="#8fc9a3"/>
+    <text x="60" y="146" font-weight="700" fill="#1f7a44">Own-voice TTS (narrator)</text>
+    <text x="60" y="168" fill="#2a4a37">Qwen3-TTS 1.7B  &#183;  ~4 GB  &#183;  Apache-2.0  &#183;  3 s voice clone</text>
+
+    <rect x="480" y="116" width="420" height="80" rx="10" fill="#e3f4e8" stroke="#8fc9a3"/>
+    <text x="500" y="146" font-weight="700" fill="#1f7a44">3D scene build (Blender 4.5)</text>
+    <text x="500" y="168" fill="#2a4a37">phases 1-3 + QA renders  &#183;  local, zero GPU cost</text>
+
+    <rect x="920" y="116" width="440" height="80" rx="10" fill="#e3f4e8" stroke="#8fc9a3"/>
+    <text x="940" y="146" font-weight="700" fill="#1f7a44">Whisper re-check + timestamps</text>
+    <text x="940" y="168" fill="#2a4a37">faster-whisper large-v3  &#183;  int8 ~3 GB  &#183;  MIT</text>
+  </g>
+
+  <!-- Row B: to localise -->
+  <text x="40" y="230" font-size="13" font-weight="700" fill="#1b4f7a">Move on-device (blue) - four stages</text>
+  <g font-size="12.5" fill="#1b2a33">
+    <rect x="40" y="242" width="320" height="86" rx="10" fill="#e6f0fb" stroke="#9fc0e8"/>
+    <text x="60" y="272" font-weight="700" fill="#1b4f7a">Script + QA LLM</text>
+    <text x="60" y="294" fill="#2a3f52">Qwen3-30B-A3B (MoE) Q4</text>
+    <text x="60" y="312" fill="#2a3f52">~20 GB  &#183;  Apache-2.0</text>
+
+    <rect x="373" y="242" width="320" height="86" rx="10" fill="#e6f0fb" stroke="#9fc0e8"/>
+    <text x="393" y="272" font-weight="700" fill="#1b4f7a">Image (panels/keyframes)</text>
+    <text x="393" y="294" fill="#2a3f52">FLUX.1-dev 12B</text>
+    <text x="393" y="312" fill="#2a3f52">FP8 ~12 GB / FP16 ~24 GB</text>
+
+    <rect x="706" y="242" width="320" height="86" rx="10" fill="#e6f0fb" stroke="#9fc0e8"/>
+    <text x="726" y="272" font-weight="700" fill="#1b4f7a">Render (phase 4)</text>
+    <text x="726" y="294" fill="#2a3f52">Blender Eevee / Cycles</text>
+    <text x="726" y="312" fill="#2a3f52">local GPU instead of RunPod</text>
+
+    <rect x="1039" y="242" width="321" height="86" rx="10" fill="#e6f0fb" stroke="#9fc0e8"/>
+    <text x="1059" y="272" font-weight="700" fill="#1b4f7a">Vision-QA</text>
+    <text x="1059" y="294" fill="#2a3f52">Qwen2.5-VL 7B</text>
+    <text x="1059" y="312" fill="#2a3f52">Q4 ~6 GB / Q8 ~9 GB</text>
+  </g>
+
+  <!-- hardware tiers -->
+  <rect x="40" y="356" width="1320" height="164" rx="12" fill="#f4eefb" stroke="#a98fd0" stroke-width="1.5"/>
+  <rect x="40" y="356" width="1320" height="32" rx="12" fill="#e7dbf7"/>
+  <rect x="40" y="376" width="1320" height="12" fill="#e7dbf7"/>
+  <text x="58" y="378" font-size="13.5" font-weight="700" fill="#4a2d6b">Hardware tiers - minimum / recommended / optimal</text>
+
+  <g font-size="12.5">
+    <rect x="58" y="404" width="424" height="98" rx="9" fill="#ffffff" stroke="#c9b4e0"/>
+    <text x="76" y="430" font-weight="700" fill="#4a2d6b">Minimum</text>
+    <text x="76" y="454" fill="#3a2a52">1x 12-16 GB NVIDIA (CUDA), 32 GB RAM, 1 TB NVMe</text>
+    <text x="76" y="476" fill="#3a2a52">every stage, one at a time; video only quantized</text>
+    <text x="76" y="494" fill="#3a2a52">RTX 3060 12 GB / 4060 Ti 16 GB</text>
+
+    <rect x="498" y="404" width="424" height="98" rx="9" fill="#ffffff" stroke="#c9b4e0"/>
+    <text x="516" y="430" font-weight="700" fill="#4a2d6b">Recommended</text>
+    <text x="516" y="454" fill="#3a2a52">1x 24 GB, 64 GB RAM, 2 TB NVMe</text>
+    <text x="516" y="476" fill="#3a2a52">LLM + FLUX FP8 + Vision-QA + render, no juggling</text>
+    <text x="516" y="494" fill="#3a2a52">RTX 3090 / 4090</text>
+
+    <rect x="938" y="404" width="404" height="98" rx="9" fill="#ffffff" stroke="#c9b4e0"/>
+    <text x="956" y="430" font-weight="700" fill="#4a2d6b">Optimal</text>
+    <text x="956" y="454" fill="#3a2a52">2x 24 GB or 1x 48 GB, 128 GB RAM, 2-4 TB</text>
+    <text x="956" y="476" fill="#3a2a52">concurrent stages, 3D video in higher precision</text>
+    <text x="956" y="494" fill="#3a2a52">RTX 6000 Ada / A6000</text>
+  </g>
+</svg>
