@@ -40,7 +40,7 @@
     <text x="790" y="196">ffmpeg assembly</text><text x="790" y="214">burnt-in subtitles</text>
 
     <rect x="880" y="168" width="180" height="70" rx="9" fill="#e7f0f3" stroke="#bcd4db"/>
-    <text x="970" y="196">QA + human approval</text><text x="970" y="214">→ YouTube (private)</text>
+    <text x="970" y="196">QA + human approval</text><text x="970" y="214">→ YouTube (released)</text>
   </g>
   <g stroke="#1899b3" stroke-width="2" fill="none" marker-end="url(#a)">
     <line x1="400" y1="203" x2="418" y2="203"/>
