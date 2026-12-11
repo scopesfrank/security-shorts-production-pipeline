@@ -7,11 +7,6 @@ with an image model, animate with a video model" route was **abandoned** (2026-1
 figures drifted and colours shifted between shots. A deterministic Blender scene does not
 invent anything.
 
-![Blender character close-up](<../assets/renders/blender-closeup.png>)
-
-*A real Blender render of the stylized cast (720×1280) — subsurface skin, 4K base/normal maps,
-warm key light + petrol/cyan rim.*
-
 ## Four build phases — never one-shot
 
 1. **Normalize.** Import the GLB, apply transforms, scale to real metres (character ≈ 1.75 m),

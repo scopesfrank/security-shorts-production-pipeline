@@ -49,13 +49,13 @@ The 3D line builds the scene as **real geometry in Blender** — four phases
 (normalize → layout → posing → light), phases 1–3 and all QA renders local at zero GPU cost,
 only the final render on a metered pod. Details: [docs/BLENDER-RUNPOD.md](docs/BLENDER-RUNPOD.md).
 
-### Real output from the pipeline
+### Real output — one example per line
 
-![Blender render loop](assets/renders/blender-pod-render.gif)
-![Blender character close-up](assets/renders/blender-closeup.png)
+![3D Blender render loop](assets/renders/blender-pod-render.gif)
+![2D comic panel](assets/renders/comic-panel-ep01-phishing.png)
 
-*Left: a real 720×1280 Blender render loop returned by the pod runner (warm key + petrol/cyan rim).*
-*Right: a close-up of the stylized cast — subsurface skin, 4K base/normal maps.*
+*Left: real 3D output — a 720×1280 Blender render loop returned by the pod runner.*
+*Right: real 2D output — a comic panel from the panel pipeline (1080×1920).*
 
 ## Automation level — bounded authority
 

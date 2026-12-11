@@ -51,13 +51,13 @@ Die 3D-Linie baut die Szene als **echte Geometrie in Blender** — vier Phasen
 nur der finale Render auf einem abgerechneten Pod. Details:
 [docs/BLENDER-RUNPOD.md](docs/BLENDER-RUNPOD.md).
 
-### Echtes Ergebnis aus der Pipeline
+### Echtes Ergebnis — ein Beispiel je Linie
 
-![Blender-Render-Schleife](assets/renders/blender-pod-render.gif)
-![Blender-Charakter-Nahaufnahme](assets/renders/blender-closeup.png)
+![3D-Blender-Render-Schleife](assets/renders/blender-pod-render.gif)
+![2D-Comic-Panel](assets/renders/comic-panel-ep01-phishing.png)
 
-*Links: echte 720×1280-Blender-Render-Schleife vom Pod-Runner (warmer Key + Petrol/Cyan-Rim).*
-*Rechts: Nahaufnahme des stilisierten Casts — Subsurface-Haut, 4K Base-/Normal-Maps.*
+*Links: echte 3D-Ausgabe — 720×1280-Blender-Render-Schleife vom Pod-Runner.*
+*Rechts: echte 2D-Ausgabe — Comic-Panel aus der Panel-Pipeline (1080×1920).*
 
 ## Automatisierungsgrad — begrenzte Vollmacht
 
