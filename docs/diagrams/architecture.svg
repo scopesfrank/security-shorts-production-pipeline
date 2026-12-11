@@ -11,7 +11,7 @@
   <text x="58" y="236" font-size="12" fill="#cfe6ec">• villain = "Hacker"</text>
   <text x="58" y="258" font-size="12" fill="#cfe6ec">• victim has no name</text>
   <text x="58" y="280" font-size="12" fill="#cfe6ec">• "never boring"</text>
-  <text x="58" y="302" font-size="12" fill="#cfe6ec">• topic catalog 63–189</text>
+  <text x="58" y="302" font-size="12" fill="#cfe6ec">• 170 eps per segment</text>
   <text x="58" y="324" font-size="12" fill="#cfe6ec">• pronounce. dict.</text>
   <text x="58" y="346" font-size="12" fill="#cfe6ec">• reference sheets</text>
   <text x="58" y="368" font-size="12" fill="#cfe6ec">  (cast, props, palette)</text>
@@ -24,7 +24,7 @@
   <rect x="250" y="110" width="830" height="150" rx="12" fill="#ffffff" stroke="#d6dee2"/>
   <rect x="250" y="110" width="830" height="34" rx="12" fill="#eef3f5"/>
   <rect x="250" y="132" width="830" height="12" fill="#eef3f5"/>
-  <text x="268" y="133" font-size="14" font-weight="700" fill="#0d3b4a">Line A — 2D comic look (narrated, no lip-sync)  ·  Folgen F01–F62+</text>
+  <text x="268" y="133" font-size="14" font-weight="700" fill="#0d3b4a">Line A — 2D comic look · 9:16 Shorts (live, final)  ·  60+ public</text>
 
   <g font-size="12" fill="#1b2a33" text-anchor="middle">
     <rect x="270" y="168" width="130" height="70" rx="9" fill="#e7f0f3" stroke="#bcd4db"/>
@@ -53,7 +53,7 @@
   <rect x="250" y="280" width="830" height="250" rx="12" fill="#ffffff" stroke="#d6dee2"/>
   <rect x="250" y="280" width="830" height="34" rx="12" fill="#e6f5f8"/>
   <rect x="250" y="302" width="830" height="12" fill="#e6f5f8"/>
-  <text x="268" y="303" font-size="14" font-weight="700" fill="#0d3b4a">Line B — stylized 3D-CGI (lip-synced)  ·  Blender + RunPod, rebuilds ep01–ep62</text>
+  <text x="268" y="303" font-size="14" font-weight="700" fill="#0d3b4a">Line B — stylized 3D-CGI · 16:9 videos (alpha)  ·  Blender + RunPod</text>
 
   <g font-size="12" fill="#1b2a33" text-anchor="middle">
     <rect x="270" y="338" width="120" height="64" rx="9" fill="#dff2f6" stroke="#a7d5df"/>

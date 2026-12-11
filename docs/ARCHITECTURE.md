@@ -2,18 +2,19 @@
 
 # Architecture
 
-The production system is deliberately split into **two independent lines** that share one
-concept, one rule set and one uploader — but not a code path. This is what lets the old
-comic library keep growing while the new 3D line is built from scratch.
+The production system is deliberately split into **two independent lines** that map to the
+channel's **two segments** (9:16 Shorts / 16:9 videos) and share one concept, one rule set and
+one uploader — but not a code path. This is what lets the live 9:16 library keep growing while the
+new 16:9 3D line is built from scratch.
 
 ![Two production lines, one governance model](diagrams/architecture.svg)
 
-## Line A — 2D comic look (narrated, no lip-sync)
+## Line A — 2D comic look, 9:16 (narrated, no lip-sync) — live
 
-The original format. Episodes **F01–F62+** are built in a comic / graphic-novel style with
-burnt-in subtitles and a narrator voice-over — the narrator is the **owner's own voice clone**,
-but there is no on-screen lip-sync (the characters do not visibly speak). It is a **finished,
-repeatable pipeline**:
+The live **9:16 segment**. Episodes are built in a comic / graphic-novel style with burnt-in
+subtitles and a narrator voice-over — the narrator is the **owner's own voice clone**, but there
+is no on-screen lip-sync (the characters do not visibly speak). **60+ episodes are online and
+public**, planned to **170**. It is a **finished, repeatable pipeline**:
 
 | Stage | Tooling | Output |
 |---|---|---|
@@ -23,14 +24,15 @@ repeatable pipeline**:
 | Assembly | ffmpeg — concat, subtitles, loudness | short video (< 1 min) |
 | Delivery | `upload_one.py` (private-first) | private short on YouTube |
 
-This line built the short series currently on the channel, delivered **private-first** (reworked
-early episodes included). The earlier public 16:9 specials have been taken down; the public
-showcase is moving to the 3D line.
+This is the **live 9:16 segment**: **60+ episodes online and public**, planned to **170**.
+Delivery is private-first (upload), with public release as an explicit step.
 
-## Line B — stylized 3D-CGI (lip-synced)
+## Line B — stylized 3D-CGI, 16:9 (lip-synced) — alpha
 
-The new production. Same channel rules, real Blender scenes, never photorealistic, never
-2D/anime. This is the line this repository's 3D documentation describes.
+The new production, still **alpha**. Same channel rules, real Blender scenes, never
+photorealistic, never 2D/anime. It will land in the channel's **16:9 segment** with the same
+topics in a different look and for a different target audience, also planned to **170**. This is
+the line this repository's 3D documentation describes.
 
 | Stage | Tooling | Where |
 |---|---|---|

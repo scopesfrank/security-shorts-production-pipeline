@@ -6,12 +6,18 @@ A technical case study of an **automated short-video production system** with bu
 **governance and a human release gate**. Not a content channel — the pipeline behind one.
 
 The channel itself is the proof of concept: [Frank Scopes on YouTube](https://www.youtube.com/channel/UCJNamCLkcXF6uTaJfUu63yA)
-(IT-security / fraud-prevention shorts, *"security must never be boring"*). This repository
-documents and demonstrates the **system** that produces them.
+(IT-security / fraud-prevention, *"security must never be boring"*). It runs **two segments**:
 
-> **Focus of this repo is the engineering:** two parallel production lines, a Blender/RunPod
-> render path, a Chrome-CDP upload runner, deterministic QA gates, and EU-AI-Act transparency —
-> operated with a deliberate human-in-the-loop.
+- **9:16 Shorts** — the live line (2D comic look): **60+ episodes online and public**, planned
+  to **170**.
+- **16:9 videos** — the stylized **3D-CGI** line (**alpha**): the same topics in a different look
+  and for a different target audience, also planned to **170**.
+
+This repository documents and demonstrates the **system** that produces them.
+
+> **Focus of this repo is the engineering:** two parallel production lines (2D comic / 3D-CGI),
+> a Blender/RunPod render path, a Chrome-CDP upload runner, deterministic QA gates, and
+> EU-AI-Act transparency — operated with a deliberate human-in-the-loop.
 
 ## The problem
 
@@ -26,12 +32,12 @@ human where it decides**.
 
 ![Two production lines, one governance model](docs/diagrams/architecture.svg)
 
-- **Line A — 2D comic look (narrated, no lip-sync).** Episodes F01–F62+ built with an image
-  model + ffmpeg, narrated by the owner's **own voice clone**; this line is complete and
-  repeatable and produced the shorts currently online.
-- **Line B — stylized 3D-CGI (lip-synced).** Real Blender scenes rendered on RunPod, rebuilding
-  the same topics in a new look. This is the line under active construction, and its rendered
-  videos will be the channel's public showcase.
+- **9:16 line — 2D comic look (narrated, no lip-sync).** Live and complete: **60+ episodes
+  online and public**, planned to **170**. Built with an image model + ffmpeg, narrated by the
+  owner's **own voice clone**.
+- **16:9 line — stylized 3D-CGI (lip-synced).** Still **alpha**. Real Blender scenes rendered on
+  RunPod, the same topics in a new look for a different target audience; also planned to **170**.
+  Its rendered videos will land in the channel's **16:9 segment**.
 
 Both share the **same concept rules, the same read-only reference sheets, and the same uploader**
 — so the guardrails cannot drift apart between lines, while the build paths stay independent.
@@ -108,20 +114,15 @@ documented. Details: [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
 
 ## Operations & impact
 
-The repo documents the **system**; its output lands on the channel. What the system guarantees:
-
-- **Private-first, human-gated delivery.** Every short is uploaded **private**, with the
-  AI-disclosure label set and "not made for kids". Nothing is published without an explicit
-  release. The earlier public 16:9 specials have been taken down; the **public showcase will be
-  the 3D line's rendered videos**.
-- **One upload per job, strictly sequential.** The delivery step reports success **only after
-  read-back verification** (visibility = private *and* the AI label confirmed).
+- **Two segments, 170 episodes planned for each:** the **9:16 Shorts** line (2D comic look —
+  live, **60+ episodes online and public**) and the **16:9 videos** line (stylized 3D-CGI —
+  **alpha**, same topics, different look, different target audience).
+- **Private-first, human-gated delivery.** Every episode is uploaded **private**, with the
+  AI-disclosure label set and "not made for kids"; going public is an explicit release step.
+  **One upload per job, strictly sequential**, and the delivery step reports success **only after
+  read-back verification** (visibility *and* the AI label confirmed).
 - **Fail-safe by design:** a failed check or a crash leaves the episode private, never
   half-published.
-
-Episode counts and the current public/private split live in the project state and on the
-[channel](https://www.youtube.com/channel/UCJNamCLkcXF6uTaJfUu63yA) — deliberately not pinned as a
-number here, so the case study cannot drift out of date.
 
 ## Repository layout
 
@@ -143,8 +144,8 @@ examples/                  sanitized excerpts (state machine, uploader)
 
 Stated next to what works, because a case study that hides its gaps is not evidence:
 
-- The 3D line's **per-episode automation is not complete** — the single-shot builder is done, the
-  episode-level driver is in progress.
+- The **3D line is alpha.** Its per-episode automation is not complete (the single-shot builder is
+  done, the episode-level driver is in progress) and it will land in the dedicated **16:9** segment.
 - **In-content autoplay disclosure** is recommended but not yet shipped (platform-level label is).
 - **Lip-sync does not work yet.** The audio-driven mouth shape key still produces artefacts (a
   dark spot on the chin), so no lip-synced shot is shown as a finished example; the target is a

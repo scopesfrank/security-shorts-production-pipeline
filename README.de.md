@@ -7,12 +7,19 @@ eingebauter **Governance und menschlichem Freigabe-Gate**. Kein Content-Kanal �
 dahinter.
 
 Der Kanal selbst ist der Proof of Concept: [Frank Scopes auf YouTube](https://www.youtube.com/channel/UCJNamCLkcXF6uTaJfUu63yA)
-(IT-Sicherheits- und Betrugspräventions-Shorts, *„Sicherheit darf nie langweilig sein."*). Dieses
-Repository dokumentiert und zeigt das **System**, das sie erzeugt.
+(IT-Sicherheits- und Betrugsprävention, *„Sicherheit darf nie langweilig sein."*). Er läuft in
+**zwei Sparten**:
 
-> **Fokus dieses Repos ist die Technik:** zwei parallele Produktionslinien, ein Blender/RunPod-
-> Renderweg, ein Chrome-CDP-Upload-Runner, deterministische QA-Gates und EU-AI-Act-Transparenz —
-> betrieben mit bewusstem Human-in-the-Loop.
+- **9:16-Shorts** — die Live-Linie (2D-Comic-Look): **60+ Folgen online und öffentlich**, geplant
+  sind **170**.
+- **16:9-Videos** — die stilisierte **3D-CGI**-Linie (**alpha**): dieselben Themen in anderem Look
+  und für eine andere Zielgruppe, ebenfalls **170** geplant.
+
+Dieses Repository dokumentiert und zeigt das **System**, das sie erzeugt.
+
+> **Fokus dieses Repos ist die Technik:** zwei parallele Produktionslinien (2D-Comic / 3D-CGI),
+> ein Blender/RunPod-Renderweg, ein Chrome-CDP-Upload-Runner, deterministische QA-Gates und
+> EU-AI-Act-Transparenz — betrieben mit bewusstem Human-in-the-Loop.
 
 ## Das Problem
 
@@ -27,12 +34,12 @@ prüft, und den Menschen entscheiden lässt**.
 
 ![Zwei Produktionslinien, ein Governance-Modell](docs/diagrams/architecture.svg)
 
-- **Linie A — 2D-Comic-Look (erzählt, ohne Lippensync).** Folgen F01–F62+ mit Bildmodell + ffmpeg
-  gebaut, erzählt mit dem **eigenen Stimmklon**; diese Linie ist fertig und wiederholbar und hat die
-  aktuell online stehenden Shorts erzeugt.
-- **Linie B — stilisierter 3D-CGI-Look (lippensynchron).** Echte Blender-Szenen, gerendert auf
-  RunPod, baut dieselben Themen in neuem Look nach. Diese Linie ist in aktiver Entwicklung; ihre
-  Render-Videos werden der öffentliche Showcase des Kanals.
+- **9:16-Linie — 2D-Comic-Look (erzählt, ohne Lippensync).** Live und fertig: **60+ Folgen online
+  und öffentlich**, geplant sind **170**. Mit Bildmodell + ffmpeg gebaut, erzählt mit dem **eigenen
+  Stimmklon**.
+- **16:9-Linie — stilisierter 3D-CGI-Look (lippensynchron).** Noch **alpha**. Echte Blender-Szenen,
+  gerendert auf RunPod, dieselben Themen in neuem Look für eine andere Zielgruppe; ebenfalls **170**
+  geplant. Die Render-Videos landen in der **16:9-Sparte** des Kanals.
 
 Beide teilen **dieselben Konzeptregeln, dieselben schreibgeschützten Referenzblätter und denselben
 Uploader** — so können die Leitplanken zwischen den Linien nicht auseinanderdriften, während die
@@ -112,20 +119,15 @@ vollständig außerhalb dieses Repositories. Dokumentiert wird nur die *Methode*
 
 ## Betrieb & Impact
 
-Das Repo dokumentiert das **System**; seine Ausgabe landet auf dem Kanal. Was das System garantiert:
-
-- **Privat-zuerst und menschlich freigegeben.** Jeder Short wird **privat** hochgeladen, mit
-  KI-Kennzeichnung und „nicht für Kinder". Nichts wird ohne ausdrückliche Freigabe veröffentlicht.
-  Die früheren öffentlichen 16:9-Sonderfolgen sind entfernt; die **öffentliche Showcase-Rolle
-  übernehmen künftig die 3D-Render-Videos**.
-- **Ein Upload pro Auftrag, streng sequenziell.** Der Auslieferungsschritt meldet erst **nach
-  Verifikation** Erfolg (Sichtbarkeit = privat *und* KI-Kennzeichnung bestätigt).
+- **Zwei Sparten, je 170 Folgen geplant:** die **9:16-Shorts**-Linie (2D-Comic-Look — live,
+  **60+ Folgen online und öffentlich**) und die **16:9-Videos**-Linie (stilisierter 3D-CGI —
+  **alpha**, dieselben Themen, anderer Look, andere Zielgruppe).
+- **Privat-zuerst und menschlich freigegeben.** Jede Folge wird **privat** hochgeladen, mit
+  KI-Kennzeichnung und „nicht für Kinder"; die Veröffentlichung ist ein ausdrücklicher
+  Freigabeschritt. **Ein Upload pro Auftrag, streng sequenziell**, und der Auslieferungsschritt
+  meldet erst **nach Verifikation** Erfolg (Sichtbarkeit *und* KI-Kennzeichnung bestätigt).
 - **Fail-safe by design:** eine fehlgeschlagene Prüfung oder ein Absturz lässt die Folge privat —
   nie halb veröffentlicht.
-
-Folgenzahlen und die aktuelle Öffentlich/privat-Verteilung stehen im Projektstand und auf dem
-[Kanal](https://www.youtube.com/channel/UCJNamCLkcXF6uTaJfUu63yA) — bewusst nicht als Zahl hier
-festgeschrieben, damit die Fallstudie nicht veraltet.
 
 ## Repo-Aufbau
 
@@ -147,8 +149,8 @@ examples/                  sanitisierte Auszüge (Zustandsmaschine, Uploader)
 
 Neben dem, was funktioniert, damit eine Fallstudie ihre Lücken nicht versteckt:
 
-- Die **Automatisierung je Folge ist bei der 3D-Linie nicht abgeschlossen** — der Shot-Bauer steht,
-  der Treiber auf Folgen-Ebene ist in Arbeit.
+- Die **3D-Linie ist alpha.** Die Automatisierung je Folge ist nicht abgeschlossen (der Shot-Bauer
+  steht, der Treiber auf Folgen-Ebene ist in Arbeit) und sie landet in der eigenen **16:9**-Sparte.
 - **Autoplay-Disclosure im Inhalt** ist empfohlen, aber noch nicht ausgeliefert (die
   plattformseitige Kennzeichnung ist es).
 - **Lippensync funktioniert noch nicht.** Der audiogetriebene Mund-Formschlüssel erzeugt weiter
