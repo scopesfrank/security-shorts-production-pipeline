@@ -69,9 +69,9 @@ abandoned (colour drift, composition shift) — see the note above.
 ## Proven
 
 The pod runner has been executed end to end (setup ≈ 31–87 s, render, MP4 returned, pod
-terminated, account empty afterwards). The loop below is that first clean pod output.
+terminated, account empty afterwards). The frame below is that first clean pod output.
 
-![Blender pod render](<../assets/renders/blender-pod-render.gif>)
+![Blender pod render](<../assets/renders/blender-render.png>)
 
 *First clean render returned by the RunPod runner — real Blender output, not a description of one.*
 

@@ -61,7 +61,7 @@ only the final render on a metered pod. Details: [docs/BLENDER-RUNPOD.md](docs/B
 <table>
 <tr>
 <td align="center" width="50%"><img src="assets/renders/comic-panel-ep01-phishing.png" width="280" alt="2D comic panel"></td>
-<td align="center" width="50%"><img src="assets/renders/blender-pod-render.gif" width="280" alt="3D Blender render loop"></td>
+<td align="center" width="50%"><img src="assets/renders/blender-render.png" width="280" alt="3D Blender render"></td>
 </tr>
 <tr>
 <td align="center"><b>2D comic line — (final)</b></td>
@@ -70,7 +70,7 @@ only the final render on a metered pod. Details: [docs/BLENDER-RUNPOD.md](docs/B
 </table>
 
 *Left: real 2D output — a comic panel from the panel pipeline (1080×1920).*
-*Right: real 3D output — a 720×1280 Blender render loop returned by the pod runner.*
+*Right: real 3D output — a 720×1280 Blender render returned by the pod runner (alpha).*
 
 ## Automation level — bounded authority
 
