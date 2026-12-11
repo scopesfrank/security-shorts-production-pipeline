@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 640" width="1180" height="640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-  <rect width="1180" height="640" fill="#f6f8f9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 700" width="1180" height="700" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1180" height="700" fill="#f6f8f9"/>
   <text x="40" y="46" font-size="24" font-weight="700" fill="#0d3b4a">Upload runner - Chrome-CDP, private-first</text>
   <text x="40" y="70" font-size="14" fill="#5b6b73">upload_one.py speaks CDP directly to the already-running, logged-in browser. One upload per job, strictly sequential.</text>
 
@@ -72,6 +72,10 @@
     <!-- s9 verify -->
     <text x="158" y="612" font-weight="700" fill="#0d3b4a">9  Verify (not optional): the list row must read Visibility = Private, date = today, AI = yes. Exit 0 only then.</text>
   </g>
+
+  <rect x="40" y="632" width="1100" height="56" rx="9" fill="#fff9e6" stroke="#e6c26b"/>
+  <text x="58" y="656" font-size="13" font-weight="700" fill="#7a5c00">Human checkpoint - after verify: Frank releases the video to public (a separate manual action).</text>
+  <text x="58" y="676" font-size="12" fill="#8a6d2a">The runner stops at "private + AI-labelled"; it never publishes. Release = the second human checkpoint.</text>
 
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1899b3"/></marker>

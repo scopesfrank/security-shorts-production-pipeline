@@ -14,7 +14,7 @@ automation, deterministic verification, and a human who holds the release key.
 |---|---|---|
 | **Fully automatic** | topic intake, script, voice-over, scene generation, render, assembly, metadata | the pipeline itself |
 | **Deterministic checks** | schema, duration/word count, loudness, vision-QA, retry limits, budget breaker | code with a hard pass/fail |
-| **Human decides** | release / go-public, final tone, flagging a take for re-render | a deliberate human action |
+| **Human decides** | script approval (before production), release / go-public (after upload), final tone, flagging a take for re-render | a deliberate human action |
 
 The middle row is the important one: the checks are **not** the same model that produced the
 output. A separate call gets only the artefact plus the checklist and must return
@@ -36,14 +36,21 @@ homework.
 
 ## The human-in-the-loop is a governance decision, not a limitation
 
-Everything upstream could run unattended; the last step is deliberately manual. The system
-produces a finished short, uploads it **private**, and a human releases it. This is the same
-*bounded authority* pattern used elsewhere in this portfolio (governance gates around autonomous
-agents, fail-closed release gates) applied to media production:
+There are **two deliberate human stops per episode**, both tracked in the state machine:
+
+1. **Script approval (before production).** Once the script package passes its automated gates
+   (second-opinion + fact + language), it goes to a human for review. Production does **not**
+   start until it is released (`review` phase → ready).
+2. **Release approval (after upload).** The finished short is uploaded **private**, and a human
+   releases it to the public. Nothing is auto-published (`ready_for_approval` → released).
+
+Everything between the two stops runs unattended. This is the same *bounded authority* pattern
+used elsewhere in this portfolio (governance gates around autonomous agents, fail-closed release
+gates) applied to media production:
 
 - the machine does the labour;
 - deterministic code does the checking;
-- the human does the judging and the releasing.
+- the human does the judging - at the two points that matter.
 
 ## Disclosure as versioned policy
 

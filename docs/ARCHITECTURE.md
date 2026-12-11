@@ -26,7 +26,7 @@ public**, planned to **170**. Recent episodes use **6 panels + an end card** (ea
 | Delivery | `upload_one.py` (private-first) | private short on YouTube |
 
 This is the **live 9:16 segment**: **60+ episodes online and public**, planned to **170**.
-Delivery is private-first (upload), with public release as an explicit step.
+Delivery is private-first (upload), and the public release is a second, explicit human checkpoint.
 
 ## Line B - stylized 3D-CGI, 16:9 (lip-synced) - alpha
 
@@ -59,6 +59,8 @@ See [PIPELINE.md](PIPELINE.md) and [BLENDER-RUNPOD.md](BLENDER-RUNPOD.md) for th
 - **Living project memory:** an episode DB (topic, punchline, metaphor, title) that prevents
   re-telling the same story, plus a pronunciation dictionary for TTS pitfalls.
 - **The uploader - one code path, one security posture** ([UPLOAD-AUTOMATION.md](UPLOAD-AUTOMATION.md)).
+- **Two human checkpoints per episode** - script approval **before** production, release approval
+  **after** the private upload ([GOVERNANCE.md](GOVERNANCE.md)).
 
 ## Design decisions (and why)
 

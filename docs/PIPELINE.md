@@ -3,7 +3,7 @@
 # Pipeline & gates
 
 From an IT-security topic to a released short: five build stages, hard gates between them,
-and a resumable state file per episode.
+two human checkpoints, and a resumable state file per episode.
 
 ![Per-episode pipeline](diagrams/pipeline.svg)
 
@@ -33,21 +33,25 @@ plus concrete correction instructions:
 | Stage | Gate | Typical defect | Automatic reaction |
 |---|---|---|---|
 | Script & facts | second-opinion + fact + language review | outdated tip, panic tone, >65 words, topic seen before | up to 2 correction loops, then abort |
+| **Script approval** | **human** (Frank) | off tone, weak punchline, wrong framing | script released → production starts (else back to script) |
 | Voice-over | Whisper transcription + loudness check | mispronounced anglicism, <24 s or >32 s | apply pronunciation dict., regenerate once |
 | Keyframes | vision-QA vs. reference sheets | brand logo, text artefacts, character drift, blocked safe zones | re-roll only the affected keyframe, max 2× |
 | Video clips | vision-QA on start/mid/end frame | face melts, hands morph, wrong motion | one re-render at lower motion, else quarantine |
-| Final upload | **human** (Frank) | tone slip, restless timing, bad thumbnail | private-first upload + approval click |
+| Release (after upload) | **human** (Frank) | tone slip, restless timing, bad thumbnail | private-first upload + approval click |
 
-**Architecture principle:** automate ~98% of the work, but never blind auto-publish. The system
-uploads a finished short **private**, and a deliberate human action releases it.
+**Architecture principle:** automate ~98% of the work, but never blind auto-publish. There are
+**two human checkpoints**: the script is approved **before** production, and the finished short is
+uploaded **private** and released by a deliberate human action **after** the upload.
 
 ## Resumable state machine
 
 Each episode owns `episodes/ep_XXX/state.json`:
 
 ```
-script → review → audio → keyframes → video → cut → ready_for_approval
+script → review ★ → audio → keyframes → video → cut → ready_for_approval ★
 ```
+
+★ = human checkpoint: script approval at `review`, release approval at `ready_for_approval`.
 
 Every stage records its status, the artefact path, the seed and the attempt count, plus a
 per-episode budget cap (`episode_cap_usd`). If a run dies at shot 3, the next run resumes at

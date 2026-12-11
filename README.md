@@ -5,7 +5,7 @@
 [![docs-ci](https://github.com/scopesfrank/security-shorts-production-pipeline/actions/workflows/docs-ci.yml/badge.svg)](https://github.com/scopesfrank/security-shorts-production-pipeline/actions/workflows/docs-ci.yml)
 
 A technical case study of an **automated short-video production system** with built-in
-**governance and a human release gate**. Not a content channel - the pipeline behind one.
+**governance and two deliberate human checkpoints**. Not a content channel - the pipeline behind one.
 
 The channel itself is the proof of concept: [Frank Scopes on YouTube](https://www.youtube.com/channel/UCJNamCLkcXF6uTaJfUu63yA)
 (IT-security / fraud-prevention, *"security must never be boring"*). It runs **two segments**:
@@ -19,7 +19,7 @@ This repository documents and demonstrates the **system** that produces them.
 
 > **Focus of this repo is the engineering:** two parallel production lines (2D comic / 3D-CGI),
 > a Blender/RunPod render path, a Chrome-CDP upload runner, deterministic QA gates, and
-> EU-AI-Act transparency - operated with a deliberate human-in-the-loop.
+> EU-AI-Act transparency - operated with two deliberate human checkpoints per episode.
 
 ## The problem
 
@@ -43,6 +43,10 @@ human where it decides**.
 
 Both share the **same concept rules, the same read-only reference sheets, and the same uploader**
 - so the guardrails cannot drift apart between lines, while the build paths stay independent.
+
+**Two human checkpoints per episode - in both lines:** the script is approved by a human
+**before** production starts, and the finished video is released by a human **after** the private
+upload. Details in [GOVERNANCE.md](docs/GOVERNANCE.md).
 Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Pipeline & gates
