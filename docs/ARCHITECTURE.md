@@ -20,7 +20,7 @@ repeatable pipeline**:
 | Script package | LLM, de-duplicated against the topic memory | title, punchline, shot list |
 | Panels | image model from fixed reference sheets | 4 comic panels, 9:16 |
 | Voice-over | **own-voice clone** (Voicebox) + timing fit measured against the audio | narration per panel |
-| Assembly | ffmpeg — concat, subtitles, loudness | 20–30 s short |
+| Assembly | ffmpeg — concat, subtitles, loudness | short video (< 1 min) |
 | Delivery | `upload_one.py` (private-first) | private short on YouTube |
 
 This line built the short series currently on the channel, delivered **private-first** (reworked
@@ -45,8 +45,9 @@ See [PIPELINE.md](PIPELINE.md) and [BLENDER-RUNPOD.md](BLENDER-RUNPOD.md) for th
 
 ## What both lines share
 
-- **Concept & rules:** vertical 9:16, 20–30 s, the villain is always "Hacker", the victim has
-  no name (the viewer *is* the victim), message *"security must never be boring"*.
+- **Concept & rules:** vertical 9:16, short videos (under 1 min, max 45 s), the villain is always
+  "Hacker", the victim has no name (the viewer *is* the victim), message *"security must never be
+  boring"*.
 - **The narrator is the owner's own voice clone — in both lines.** Line A uses it for the panel
   voice-over, Line B for the lip-synced voice-over. No third party's voice is used.
 - **Palette:** petrol/cyan = danger, gold/amber = protection — fixed, not per-episode choice.

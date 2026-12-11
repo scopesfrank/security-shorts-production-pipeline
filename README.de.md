@@ -16,7 +16,8 @@ Repository dokumentiert und zeigt das **System**, das sie erzeugt.
 
 ## Das Problem
 
-20–30-Sekunden-Sicherheitsclips in stetiger Kadenz von Hand zu produzieren skaliert nicht — und
+Kurze Sicherheitsclips (unter einer Minute, max. 45 s) in stetiger Kadenz von Hand zu produzieren
+skaliert nicht — und
 vollautomatische Generierung ohne Prüfungen ist schlimmer als nichts: ein Videomodell rendert
 bereits bereitwillig sechs Finger, ein fremdes Logo, Buchstabensalat oder eine weggedriftete
 Figur. Ziel war eine Pipeline, die **schnell und automatisch ist, wo es sicher ist, deterministisch

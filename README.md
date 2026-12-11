@@ -15,7 +15,8 @@ documents and demonstrates the **system** that produces them.
 
 ## The problem
 
-Producing 20–30 s security-education shorts at a steady cadence by hand does not scale, and
+Producing short security-education videos (under a minute, max 45 s) at a steady cadence by hand
+does not scale, and
 fully automated generation without checks is worse than useless — a video model will happily
 render six fingers, a foreign logo, garbled text or a data-drifted character. The goal was a
 pipeline that is **fast and automatic where it is safe to be, deterministic where it checks, and
