@@ -1,4 +1,4 @@
-🌐 [English](../README.md) · [Deutsch](../README.de.md)
+🌐 Case study: [EN](../README.md) · [DE](../README.de.md)
 
 # Blender + RunPod workflow (3D line)
 

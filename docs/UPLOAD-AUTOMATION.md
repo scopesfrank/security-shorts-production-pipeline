@@ -1,4 +1,4 @@
-🌐 [English](../README.md) · [Deutsch](../README.de.md)
+🌐 Case study: [EN](../README.md) · [DE](../README.de.md)
 
 # Upload automation - YouTube Data API v3, private-first
 
@@ -13,15 +13,16 @@ success - it exits non-zero unless visibility = private *and* the AI-disclosure 
 
 An earlier revision of this runner drove the YouTube Studio UI over the Chrome DevTools Protocol,
 because the AI-disclosure ("altered or synthetic content") toggle was believed to be Studio-only.
-Two things changed that:
+What changed was not the disclosure field - `status.containsSyntheticMedia` has existed since
+**2024-10-30** - but the upload constraint:
 
-- **The API gained the field.** `videos.insert` accepts `status.containsSyntheticMedia` - the
-  same disclosure the Studio toggle sets - alongside `status.selfDeclaredMadeForKids`. The
-  platform settings this pipeline needs are now all writable through the API.
 - **The private-lock for unverified projects was lifted.** Per the YouTube Data API revision
   history (2026-11-02), videos inserted by *unverified* API projects are no longer restricted to
-  private viewing mode. The API is therefore the platform's own, sanctioned automation path -
-  no grey area, no UI scraping.
+  private viewing mode. That reverses the 2020-07-28 rule. The API is therefore the platform's
+  own, sanctioned automation path - no grey area, no UI scraping.
+- **The disclosure field is API-writable.** `videos.insert` accepts `status.containsSyntheticMedia`
+  - the same disclosure the Studio toggle sets - alongside `status.selfDeclaredMadeForKids`, so
+  the platform settings this pipeline needs are all writable through the API.
 
 So the automation moved from "drive the real UI and hope the DOM holds" to "call the documented
 endpoint and verify the documented response".
@@ -36,7 +37,7 @@ endpoint and verify the documented response".
 
 ## The run, step by step
 
-1. Load the episode metadata (`title`, `description`) and the finished 9:16 MP4.
+1. Load the episode metadata (`title`, `description`) and the finished MP4.
 2. **Idempotency:** if the metadata already holds a video id, nothing is uploaded - only the
    visibility and the AI label are re-checked.
 3. Build the `videos.insert` body - **all safety defaults are set explicitly**:
@@ -44,7 +45,8 @@ endpoint and verify the documented response".
      public, so omitting it would publish),
    - `status.selfDeclaredMadeForKids = false`,
    - `status.containsSyntheticMedia = true` - the EU-AI-Act / YouTube AI disclosure,
-   - `paidProductPlacementDetails.hasPaidProductPlacement = false`.
+   - `paidProductPlacementDetails.hasPaidProductPlacement = false` (set explicitly: since
+     2026-11-16 the field no longer defaults to `false`).
 4. Upload the file as a **resumable** media upload.
 5. **Verify (not optional):** read the row back with `videos.list` and assert
    `privacyStatus == private`. The runner reports success **only** after read-back.

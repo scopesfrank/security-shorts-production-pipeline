@@ -1,4 +1,4 @@
-🌐 [English](../README.md) · [Deutsch](../README.de.md)
+🌐 Case study: [EN](../README.md) · [DE](../README.de.md)
 
 # Architecture
 
@@ -28,7 +28,7 @@ public**, planned to **170**. Recent episodes use **6 panels + an end card** (ea
 This is the **live 9:16 segment**: **60+ episodes online and public**, planned to **170**.
 Delivery is private-first (upload), and the public release is a second, explicit human checkpoint.
 
-## Line B - stylized 3D-CGI, 16:9 (lip-synced) - alpha
+## Line B - stylized 3D-CGI, 16:9 (lip-sync planned) - alpha
 
 The new production, still **alpha**. Same channel rules, real Blender scenes, never
 photorealistic, never 2D/anime. It will land in the channel's **16:9 segment** with the same
@@ -38,7 +38,7 @@ the line this repository's 3D documentation describes.
 | Stage | Tooling | Where |
 |---|---|---|
 | Script JSON | master prompt → exactly 4 shots, 55–65 words | local |
-| Voice-over | own-voice clone TTS (Qwen3-TTS) | RunPod (or local fallback) |
+| Voice-over | own-voice clone TTS (Qwen3-TTS) | local |
 | Scene build | Blender 4.5 LTS, 4 build phases | local (phases 1–3 + QA) |
 | Render | Blender headless on a metered GPU | RunPod (phase 4) |
 | Assembly | `assemble_episode.py` - 4 clips + VO + punchline, −14 LUFS | local |
@@ -48,11 +48,11 @@ See [PIPELINE.md](PIPELINE.md) and [BLENDER-RUNPOD.md](BLENDER-RUNPOD.md) for th
 
 ## What both lines share
 
-- **Concept & rules:** vertical 9:16, short videos (under 1 min, max 45 s), the villain is always
-  "Hacker", the victim has no name (the viewer *is* the victim), message *"security must never be
-  boring"*.
+- **Concept & rules:** short videos (max 45 s) in the channel's two segments (9:16 Shorts,
+  16:9 videos); the villain is always "Hacker", the victim has no name (the viewer *is* the
+  victim), message *"security must never be boring"*.
 - **The narrator is the owner's own voice clone - in both lines.** Line A uses it for the panel
-  voice-over, Line B for the lip-synced voice-over. No third party's voice is used.
+  voice-over, Line B for the planned lip-sync voice-over. No third party's voice is used.
 - **Palette:** petrol/cyan = danger, gold/amber = protection - fixed, not per-episode choice.
 - **Read-only references:** character bible, prop catalogue, BSI fact base, legal disclaimer
   and the master production prompt are read by the agent, never written to.

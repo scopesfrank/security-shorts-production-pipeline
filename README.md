@@ -41,7 +41,7 @@ human where it decides**.
 - **9:16 line - 2D comic look (narrated, no lip-sync).** Live and complete: **60+ episodes
   online and public**, planned to **170**. Built with an image model + ffmpeg, narrated by the
   owner's **own voice clone**.
-- **16:9 line - stylized 3D-CGI (lip-synced).** Still **alpha**. Real Blender scenes rendered on
+- **16:9 line - stylized 3D-CGI (lip-sync planned).** Still **alpha**. Real Blender scenes rendered on
   RunPod, the same topics in a new look for a different target audience; also planned to **170**.
   Its rendered videos will land in the channel's **16:9 segment**.
 
@@ -101,8 +101,9 @@ vision-QA); the own-voice TTS, the Blender build and the Whisper re-check alread
 - **Fully automatic:** topic intake, script, voice-over, scene generation, render, assembly,
   metadata.
 - **Deterministic checks (code):** schema validation, shot count / duration / word count,
-  −14 LUFS loudness, vision-QA against reference sheets, retry limits, budget circuit-breaker,
-  and an uploader that verifies the result before reporting success.
+  −14 LUFS loudness, retry limits, budget circuit-breaker, and an uploader that verifies the
+  result before reporting success. The vision-QA is a *probabilistic* reviewer (pinned model +
+  fixed checklist) behind a *deterministic* gate: hard pass/fail, limits and quarantine.
 - **Human decides:** release / go-public, final tone, flagging a take for re-render.
   **Nothing is ever auto-published.** Details: [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
@@ -125,7 +126,7 @@ are written explicitly (`privacyStatus=private`, `selfDeclaredMadeForKids=false`
 ## Voice-clone governance
 
 The narrator is a clone of the **channel owner's own voice**, used in **both production lines**
-(Line A panel voice-over and Line B lip-synced voice-over) - no third party's voice is imitated,
+(Line A panel voice-over and Line B planned lip-sync voice-over) - no third party's voice is imitated,
 consent is inherent. **No raw voice data and no clone model weights are published**: a voice
 embedding is biometric-adjacent and is kept out of this repository entirely. Only the *method* is
 documented. Details: [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
@@ -133,8 +134,8 @@ documented. Details: [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
 ## QA & compliance
 
 All checks below are **fully automatic** and run **between the stages, in both lines** -
-deterministic code with a hard pass/fail (a failure re-rolls once, then aborts or quarantines the
-shot):
+deterministic code with a hard pass/fail (a failure re-rolls, max 2×, then aborts or quarantines
+the shot):
 
 ![Automated QA & compliance - the four check families](docs/diagrams/qa-checks.svg)
 
@@ -147,8 +148,8 @@ shot):
 - **Compliance (EU AI Act Art. 50 (4)/(5)):** synthetic content is disclosed as AI-generated to
   viewers and to the platform; YouTube "altered/synthetic" flag and "not made for kids" are set per
   episode and verified by the uploader. **Not high-risk** - no Art. 6 classification applies.
-- **Process guards:** schema validation (`validate_paket.py`), retry limits (2× keyframe / 1×
-  clip), budget circuit-breaker, topic memory (anti-repetition), deterministic logging.
+- **Process guards:** schema validation (`validate_paket.py`), retry limits (2× render / 1×
+  final render), budget circuit-breaker, topic memory (anti-repetition), deterministic logging.
 
 ## Operations & impact
 
@@ -175,7 +176,7 @@ docs/
   GOVERNANCE.md            automation with bounded authority
   LOCAL-ONLY.md            fully local setup: models, hardware, migration path (EN + .de)
   diagrams/*.svg           architecture diagrams
-assets/renders/            real pipeline output (renders, key-shape, GIFs)
+assets/renders/            real pipeline output (renders)
 examples/                  sanitized excerpts (state machine, uploader)
 ```
 

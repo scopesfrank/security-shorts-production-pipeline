@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <rect width="1400" height="500" fill="#f6f8f9"/>
   <text x="40" y="44" font-size="23" font-weight="700" fill="#0d3b4a">Deployment topologies - one pipeline, different placement per stage</text>
-  <text x="40" y="68" font-size="13.5" fill="#5b6b73">Wege zum Ziel: jede Stufe ist modular - lokal, auf einem Pod oder gehostet. Die Grenze laesst sich verschieben, ohne die Pipeline umzubauen.</text>
+  <text x="40" y="68" font-size="13.5" fill="#5b6b73">Wege zum Ziel: jede Stufe ist modular - lokal, auf einem Pod oder gehostet. Die Grenze lässt sich verschieben, ohne die Pipeline umzubauen.</text>
 
   <!-- legend -->
   <g font-size="12.5">
@@ -72,5 +72,5 @@
   </g>
 
   <text x="40" y="464" font-size="12" fill="#5b6b73">The uploader calls the YouTube Data API v3 over HTTPS (the only cloud touchpoint). The 3D line runs the same way - local up to the upload once the render GPU is big enough.</text>
-  <text x="40" y="484" font-size="12" fill="#5b6b73">Der Uploader ruft die YouTube Data API v3 über HTTPS auf (einziger Cloud-Kontaktpunkt); die 3D-Linie laeuft genauso - lokal bis zum Upload, sobald die Render-GPU groß genug ist.</text>
+  <text x="40" y="484" font-size="12" fill="#5b6b73">Der Uploader ruft die YouTube Data API v3 über HTTPS auf (einziger Cloud-Kontaktpunkt); die 3D-Linie läuft genauso - lokal bis zum Upload, sobald die Render-GPU groß genug ist.</text>
 </svg>

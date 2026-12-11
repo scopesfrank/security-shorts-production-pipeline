@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" width="1400" height="560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <rect width="1400" height="560" fill="#f6f8f9"/>
   <text x="40" y="46" font-size="24" font-weight="700" fill="#0d3b4a">100% local - what already runs here, what moves on-device</text>
-  <text x="40" y="70" font-size="14" fill="#5b6b73">Vollstaendig lokal heisst: vier Stufen umziehen. TTS, Szenenbau und Whisper laufen bereits auf dem Geraet. Alle Werte = Planungsgroessen (Hersteller/Community), nicht hier gemessen.</text>
+  <text x="40" y="70" font-size="14" fill="#5b6b73">Vollständig lokal heißt: vier Stufen umziehen. TTS, Szenenbau und Whisper laufen bereits auf dem Gerät. Alle Werte = Planungsgrößen (Hersteller/Community), nicht hier gemessen.</text>
 
   <!-- Row A: already local -->
   <text x="40" y="104" font-size="13" font-weight="700" fill="#1f7a44">Already local (green)</text>

@@ -1,4 +1,4 @@
-🌐 [English](../README.md) · [Deutsch](../README.de.md)
+🌐 Case study: [EN](../README.md) · [DE](../README.de.md)
 
 # Pipeline & gates
 
@@ -37,8 +37,7 @@ plus concrete correction instructions:
 | Script & facts | second-opinion + fact + language review | outdated tip, panic tone, >65 words, topic seen before | up to 2 correction loops, then abort |
 | **Script approval** | **human** (Frank) | off tone, weak punchline, wrong framing | script released → production starts (else back to script) |
 | Voice-over | Whisper transcription + loudness check | mispronounced anglicism, <24 s or >32 s | apply pronunciation dict., regenerate once |
-| Keyframes | vision-QA vs. reference sheets | brand logo, text artefacts, character drift, blocked safe zones | re-roll only the affected keyframe, max 2× |
-| Video clips | vision-QA on start/mid/end frame | face melts, hands morph, wrong motion | one re-render at lower motion, else quarantine |
+| Renders (panels / scene QA) | vision-QA vs. reference sheets | brand logo, text artefacts, character drift; objects not resting, limbs clipping, wrong proportions | re-roll only the affected render, max 2× |
 | Release (after upload) | **human** (Frank) | tone slip, restless timing, bad thumbnail | private-first upload + approval click |
 
 **Architecture principle:** automate ~98% of the work, but never blind auto-publish. There are
@@ -50,7 +49,7 @@ uploaded **private** and released by a deliberate human action **after** the upl
 Each episode owns `episodes/ep_XXX/state.json`:
 
 ```
-script → review ★ → audio → keyframes → video → cut → ready_for_approval ★
+script → review ★ → audio → scene → qa_render → pod_render → assemble → ready_for_approval ★
 ```
 
 ★ = human checkpoint: script approval at `review`, release approval at `ready_for_approval`.
@@ -62,7 +61,7 @@ hard circuit-breaker in the state, not a wish in a prompt.
 
 ## Cost & runaway protection
 
-- Hard retry limits: **2** automatic retries per keyframe, **1** per video clip.
+- Hard retry limits: **2** automatic retries per render (panel / scene QA); the final render is re-run at most once.
 - A hard job timeout per RunPod run, plus a daily/weekly budget breaker.
 - Deterministic logging (script version, prompt JSON, seed, cost, review verdict) so a single
   broken shot can be re-rendered without restarting the episode.

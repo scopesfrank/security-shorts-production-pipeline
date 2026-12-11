@@ -1,19 +1,19 @@
 {
   "episode_id": "ep_XXX",
   "topic": "",
-  "status": "offen",
+  "status": "open",
   "current_stage": "script",
   "budget": {
     "episode_cap_usd": 3.0,
     "spent_usd": 0.0
   },
   "text_gates": {
-    "second_opinion": { "status": "offen", "model": "", "attempts": 0, "issues": [] },
-    "compliance":     { "status": "offen", "model": "", "attempts": 0, "issues": [] },
-    "lektorat":       { "status": "offen", "model": "", "attempts": 0, "issues": [] }
+    "second_opinion": { "status": "open", "model": "", "attempts": 0, "issues": [] },
+    "compliance":     { "status": "open", "model": "", "attempts": 0, "issues": [] },
+    "language":       { "status": "open", "model": "", "attempts": 0, "issues": [] }
   },
   "audio": {
-    "status": "offen",
+    "status": "open",
     "duration_sec": 0.0,
     "lufs": 0.0,
     "whisper_match_score": 0.0,
@@ -24,28 +24,28 @@
       "shot_id": "shot1",
       "phase": "Hook",
       "duration_target_sec": 5.0,
-      "keyframe": {
-        "status": "offen", "file": "", "seed": null,
+      "scene": {
+        "status": "open", "file": "", "seed": null,
         "attempts": 0, "max_attempts": 2,
-        "vision_qa": { "status": "offen", "flags": [] }
+        "qa_render": { "status": "open", "flags": [] }
       },
-      "video": {
-        "status": "offen", "file": "", "seed": null,
-        "attempts": 0, "max_attempts": 1,
-        "vision_qa": { "status": "offen", "flags": [] }
+      "pod_render": {
+        "status": "open", "file": "", "seed": null,
+        "attempts": 0, "max_attempts": 1
       }
     }
   ],
-  "phasen": {
-    "script": "offen",
-    "review": "offen",
-    "audio": "offen",
-    "keyframes": "offen",
-    "video": "offen",
-    "cut": "offen",
-    "ready_for_approval": "offen"
+  "phases": {
+    "script": "open",
+    "review": "open",
+    "audio": "open",
+    "scene": "open",
+    "qa_render": "open",
+    "pod_render": "open",
+    "assemble": "open",
+    "ready_for_approval": "open"
   },
-  "quarantaene": [],
+  "quarantine": [],
   "delivery": {
     "youtube_video_id": "",
     "privacy_status": "private",

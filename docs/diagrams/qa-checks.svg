@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <rect width="1400" height="500" fill="#f6f8f9"/>
   <text x="40" y="44" font-size="23" font-weight="700" fill="#0d3b4a">Automated QA &amp; compliance - the four check families</text>
-  <text x="40" y="68" font-size="13.5" fill="#5b6b73">Fully automatic, in BOTH lines, between the stages. Deterministic code with a hard pass/fail - a failure re-rolls once, then aborts or quarantines the shot.</text>
+  <text x="40" y="68" font-size="13.5" fill="#5b6b73">Fully automatic, in BOTH lines, between the stages. Deterministic code with a hard pass/fail - a failure re-rolls, max 2&#215;, then aborts or quarantines the shot.</text>
 
   <!-- Card 1: Style & likeness -->
   <rect x="40" y="100" width="321" height="272" rx="10" fill="#e7f0f3" stroke="#1899b3"/>
@@ -17,7 +17,7 @@
     <text x="58" y="270">character drifts between shots; photoreal</text>
     <text x="58" y="288">look; resembles a real person or brand</text>
     <text x="58" y="312" font-weight="700" fill="#0d3b4a">Automatic reaction</text>
-    <text x="58" y="330">re-roll only the affected keyframe,</text>
+    <text x="58" y="330">re-roll only the affected render,</text>
     <text x="58" y="348">max 2&#215;; else quarantine the shot</text>
   </g>
 
@@ -79,5 +79,5 @@
   <rect x="40" y="392" width="1320" height="76" rx="9" fill="#ffffff" stroke="#d6dee2"/>
   <text x="58" y="418" font-size="12" font-weight="700" fill="#0d3b4a">Script &amp; facts gate (before production):</text>
   <text x="58" y="438" font-size="11.5" fill="#3a2a52">second-opinion + fact + language (BSI), max 2 correction loops, then abort.  &#183;  Then the human script-approval checkpoint.</text>
-  <text x="58" y="458" font-size="11.5" fill="#3a2a52">Process guards: schema validation (validate_paket.py) &#183; retry limits (2&#215; keyframe / 1&#215; clip) &#183; budget circuit-breaker &#183; topic memory (anti-repetition) &#183; deterministic logging.</text>
+  <text x="58" y="458" font-size="11.5" fill="#3a2a52">Process guards: schema validation (validate_paket.py) &#183; retry limits (2&#215; QA render / 1&#215; final render) &#183; budget circuit-breaker &#183; topic memory (anti-repetition) &#183; deterministic logging.</text>
 </svg>

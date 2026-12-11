@@ -7,8 +7,9 @@ mechanics; it does not ship the live tooling or any production data.
 
 ## What is deliberately NOT in this repository
 
-- **No secrets.** No API keys, cookies, OAuth client credentials, refresh tokens or platform credentials. The upload
-  runner stores none by design.
+- **No secrets.** No API keys, cookies, OAuth client credentials, refresh tokens or platform
+  credentials are kept in this repository. The OAuth refresh token lives locally, outside the repo,
+  in the operator's environment.
 - **No session data**, no operator/absolute paths, no channel credentials. The channel is
   referenced only by its public URL.
 - **No raw voice data, no voice-clone model weights, no embeddings.** A voice embedding is
