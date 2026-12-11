@@ -123,6 +123,11 @@ verifiziert** - der Exit-Code ist nur dann 0, wenn Sichtbarkeit = privat *und* d
 bestätigt ist. Details: [docs/UPLOAD-AUTOMATION.md](docs/UPLOAD-AUTOMATION.md) · sanitisierter
 Auszug: [`examples/upload_one_excerpt.py`](examples/upload_one_excerpt.py).
 
+> **Zu YouTubes Nutzungsbedingungen:** die Automatisierung ist bewusst und begrenzt - sie steuert
+> den **eigenen, bereits eingeloggten Browser**, **ein Upload pro Auftrag**, **privat zuerst**, auf
+> einem **nicht monetarisierten Demonstrations-Kanal**. Begründung in
+> [docs/UPLOAD-AUTOMATION.md](docs/UPLOAD-AUTOMATION.md).
+
 ## Voice-Clone-Governance
 
 Der Erzähler ist ein Klon der **eigenen Stimme des Kanalbetreibers**, genutzt in **beiden

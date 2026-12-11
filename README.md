@@ -117,6 +117,10 @@ unless visibility = private *and* the AI label is confirmed. Details:
 [docs/UPLOAD-AUTOMATION.md](docs/UPLOAD-AUTOMATION.md) · sanitized excerpt:
 [`examples/upload_one_excerpt.py`](examples/upload_one_excerpt.py).
 
+> **On YouTube's Terms:** the automation is deliberate and bounded - it drives the owner's **own,
+> already-logged-in browser**, **one upload per job**, **private-first**, on a **non-monetized
+> demonstration** channel. Rationale in [docs/UPLOAD-AUTOMATION.md](docs/UPLOAD-AUTOMATION.md).
+
 ## Voice-clone governance
 
 The narrator is a clone of the **channel owner's own voice**, used in **both production lines**

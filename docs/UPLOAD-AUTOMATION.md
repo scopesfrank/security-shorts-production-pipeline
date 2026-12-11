@@ -20,6 +20,23 @@ base64, no binary content in arguments.
 - **Verifiable, not fire-and-forget.** Because it drives the real UI, it can read back the list
   row and confirm the result.
 
+## On YouTube's Terms (stated openly)
+
+Driving the YouTube Studio UI is a **grey area** in YouTube's Terms of Service, which restrict
+automated access. This project does not hide that - it states the rationale:
+
+- It runs against the **channel owner's own, already-logged-in browser** (the owner *is* the
+  account holder), never a third party's session.
+- **One upload per job**, strictly sequential - not an unattended mass-publisher.
+- **Private-first**: the runner only ever produces a *private* video; the public release is a
+  separate, deliberate human click.
+- The channel is a **non-monetized demonstration** - the pipeline is the subject, not revenue.
+- The alternative (the YouTube Data API) does not cover the AI-disclosure toggle, so the real UI is
+  the only place to set it deterministically.
+
+This is a deliberate, bounded choice for a personal, non-commercial demonstration channel - it is
+**not** a claim that the practice is uncontroversial.
+
 ## The run, step by step
 
 1. Open the Shorts studio page; recover from a stale `beforeunload` dialog if one blocks.
