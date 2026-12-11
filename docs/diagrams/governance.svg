@@ -26,7 +26,7 @@
     <text x="434" y="196">• shot count / duration / word count</text>
     <text x="434" y="224">• loudness = −14 LUFS</text>
     <text x="434" y="252">• vision-LLM: style &amp; likeness, logos/text</text>
-    <text x="434" y="280">• retry limits (2× keyframe, 1× clip)</text>
+    <text x="434" y="280">• retry limits (2× QA render, 1× final render)</text>
     <text x="434" y="308">• budget circuit-breaker per episode</text>
     <text x="434" y="336">• uploader verifies private + AI label</text>
   </g>

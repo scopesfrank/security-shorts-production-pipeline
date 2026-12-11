@@ -44,7 +44,7 @@ prüft, und den Menschen entscheiden lässt**.
 - **9:16-Linie - 2D-Comic-Look (erzählt, ohne Lippensync).** Live und fertig: **60+ Folgen online
   und öffentlich**, geplant sind **170**. Mit Bildmodell + ffmpeg gebaut, erzählt mit dem **eigenen
   Stimmklon**.
-- **16:9-Linie - stilisierter 3D-CGI-Look (lippensynchron).** Noch **alpha**. Echte Blender-Szenen,
+- **16:9-Linie - stilisierter 3D-CGI-Look (Lip-Sync geplant).** Noch **alpha**. Echte Blender-Szenen,
   gerendert auf RunPod, dieselben Themen in neuem Look für eine andere Zielgruppe; ebenfalls **170**
   geplant. Die Render-Videos landen in der **16:9-Sparte** des Kanals.
 
@@ -106,8 +106,10 @@ laufen schon lokal.
 - **Vollautomatisch:** Themen-Eingang, Skript, Voiceover, Szenengenerierung, Render, Montage,
   Metadaten.
 - **Deterministische Prüfungen (Code):** Schema-Validierung, Shot-Anzahl / Dauer / Wortzahl,
-  −14 LUFS Lautheit, Vision-QA gegen Referenzblätter, Retry-Limits, Budget-Circuit-Breaker und ein
-  Uploader, der das Ergebnis vor der Erfolgsmeldung nachprüft.
+  −14 LUFS Lautheit, Retry-Limits, Budget-Circuit-Breaker und ein Uploader, der das Ergebnis vor
+  der Erfolgsmeldung nachprüft. Die Vision-QA ist ein *probabilistischer* Prüfer (gepinntes
+  Modell + feste Checkliste) hinter einem *deterministischen* Gate: hartes Pass/Fail, Limits,
+  Quarantäne.
 - **Der Mensch entscheidet:** Skript-Freigabe **vor** der Produktion, Veröffentlichung **nach** dem
   Upload, finaler Ton, eine Aufnahme zur Neuproduktion markieren. **Nichts wird je automatisch
   veröffentlicht.** Details: [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
@@ -133,7 +135,7 @@ KI-Kennzeichnung gesetzt ist. Alle Sicherheits-Flags werden explizit geschrieben
 ## Voice-Clone-Governance
 
 Der Erzähler ist ein Klon der **eigenen Stimme des Kanalbetreibers**, genutzt in **beiden
-Produktionslinien** (Linie A Panel-Voiceover, Linie B lippensynchrones Voiceover) - keine fremde
+Produktionslinien** (Linie A Panel-Voiceover, Linie B geplantes Lip-Sync-Voiceover) - keine fremde
 Stimme wird imitiert, die Einwilligung ist inhärent. **Keine Rohstimmdaten und keine
 Klon-Modellgewichte werden veröffentlicht:** ein Stimm-Embedding ist biometrisch sensibel und bleibt
 vollständig außerhalb dieses Repositories. Dokumentiert wird nur die *Methode*. Details:
@@ -142,7 +144,7 @@ vollständig außerhalb dieses Repositories. Dokumentiert wird nur die *Methode*
 ## QA & Compliance
 
 Alle Prüfungen laufen **vollautomatisch zwischen den Stufen, in beiden Linien** - deterministischer
-Code mit hartem Pass/Fail (ein Fehlschlag würfelt einmal neu, dann Abbruch oder Quarantäne):
+Code mit hartem Pass/Fail (ein Fehlschlag würfelt neu, max. 2×, dann Abbruch oder Quarantäne):
 
 ![Automatisierte QA & Compliance - die vier Prüf-Familien](docs/diagrams/qa-checks.svg)
 
@@ -156,8 +158,8 @@ Code mit hartem Pass/Fail (ein Fehlschlag würfelt einmal neu, dann Abbruch oder
   Plattform als KI-generiert gekennzeichnet; YouTube-Flag „verändert/synthetisch" und „nicht für
   Kinder" werden je Folge gesetzt und vom Uploader verifiziert. **Kein Hochrisiko** - keine
   Art.-6-Einstufung.
-- **Prozess-Leitplanken:** Schema-Validierung (`validate_paket.py`), Retry-Limits (2× Keyframe /
-  1× Clip), Budget-Circuit-Breaker, Themen-Gedächtnis (Anti-Wiederholung), deterministisches Logging.
+- **Prozess-Leitplanken:** Schema-Validierung (`validate_paket.py`), Retry-Limits (2× Render /
+  1× Final-Render), Budget-Circuit-Breaker, Themen-Gedächtnis (Anti-Wiederholung), deterministisches Logging.
 
 ## Betrieb & Impact
 
@@ -184,7 +186,7 @@ docs/
   GOVERNANCE.md            Automatisierung mit begrenzter Vollmacht
   LOCAL-ONLY.md            vollständig lokaler Aufbau: Modelle, Hardware, Weg (EN + .de)
   diagrams/*.svg           Architekturdiagramme
-assets/renders/            echte Pipeline-Ausgabe (Renders, Formschlüssel, GIFs)
+assets/renders/            echte Pipeline-Ausgabe (Renders)
 examples/                  sanitisierte Auszüge (Zustandsmaschine, Uploader)
 ```
 

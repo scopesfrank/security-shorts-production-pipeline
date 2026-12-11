@@ -12,6 +12,19 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
   `docs/UPLOAD-AUTOMATION.md`, the READMEs and the upload-sequence / topologies diagrams were
   updated; the sanitized excerpt is now `examples/api_upload_excerpt.py`.
 
+### Fixed
+- **Documentation consistency pass.** Removed the abandoned keyframe/video-model gates from
+  `PIPELINE.md`, `README.md`/`README.de.md` and the diagrams; the 3D line's build chain is now
+  `script → review → audio → scene → qa_render → pod_render → assemble → ready_for_approval`
+  (four Blender QA categories: gravity, clipping, rig, proportions). Retry limits stated once
+  (2× render, 1× final render). Line B relabelled "lip-sync planned" (it is not working yet).
+  Length (max 45 s), format (Line A 9:16 / Line B 16:9), stage count (5) and TTS placement
+  (local) unified. Credential wording fixed (`SECURITY.md`, `COMPLIANCE.md`) - the refresh token
+  lives locally outside the repo, it is not "none by design". `UPLOAD-AUTOMATION.md` no longer
+  implies `containsSyntheticMedia` is new (it exists since 2024-10-30; the 2026-11-02 private-lock
+  reversal is the reason for the API move). Repo layout "key-shape, GIFs" corrected; German
+  umlauts restored in the SVGs; `examples/state.json` uses English keys.
+
 ### Added
 - English + German case-study README.
 - `docs/ARCHITECTURE.md` - two production lines, shared governance.

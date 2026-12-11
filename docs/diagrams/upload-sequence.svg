@@ -20,7 +20,7 @@
   <!-- messages -->
   <g font-size="12.5" fill="#1b2a33">
     <line x1="250" y1="190" x2="1150" y2="190" stroke="#1899b3" stroke-width="1.6" marker-end="url(#a)"/>
-    <text x="262" y="182" font-weight="700">1  Load the episode metadata + finished 9:16 MP4</text>
+    <text x="262" y="182" font-weight="700">1  Load the episode metadata + the finished MP4</text>
     <text x="262" y="206" fill="#5b6b73">if a video id already exists - no upload, only re-check</text>
 
     <line x1="250" y1="240" x2="700" y2="240" stroke="#1899b3" stroke-width="1.6" marker-end="url(#a)"/>

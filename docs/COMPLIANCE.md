@@ -1,4 +1,4 @@
-🌐 [English](../README.md) · [Deutsch](../README.de.md)
+🌐 Case study: [EN](../README.md) · [DE](../README.de.md)
 
 # Compliance & AI governance
 
@@ -29,7 +29,7 @@ the **platform** (YouTube synthetic-content disclosure). This repository treats 
 ## 3. Voice-clone governance
 
 The narrator is a **clone of the channel owner's own voice**, used in **both production lines**
-(Line A panel voice-over, Line B lip-synced voice-over). This is the ethically clean choice:
+(Line A panel voice-over, Line B planned lip-sync voice-over). This is the ethically clean choice:
 no third party's voice is imitated, and consent is inherent - the owner *is* the voice.
 
 Rules that the system enforces:
@@ -50,8 +50,9 @@ own stylized cast.
 Publishing a case study about an automated pipeline risks leaking exactly what the pipeline uses.
 The rules applied to this repository:
 
-- **No secrets.** No API keys, cookies, OAuth client credentials, refresh tokens or platform credentials - the uploader
-  stores none by design, so there is nothing to redact from its logic.
+- **No secrets.** No API keys, cookies, OAuth client credentials, refresh tokens or platform
+  credentials are stored in this repository - the OAuth refresh token lives locally, outside the
+  repo, in the operator's environment.
 - **No operator paths / ids** in code examples - replaced with placeholders.
 - **No raw voice data, no model weights, no embeddings.**
 - **Sanitized excerpts, not the full live tooling.** Architecture and the mechanics are shown;
