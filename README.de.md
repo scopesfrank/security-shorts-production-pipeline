@@ -5,46 +5,46 @@
 [![docs-ci](https://github.com/scopesfrank/security-shorts-production-pipeline/actions/workflows/docs-ci.yml/badge.svg)](https://github.com/scopesfrank/security-shorts-production-pipeline/actions/workflows/docs-ci.yml)
 
 Eine technische Fallstudie über ein **automatisiertes Kurzvideo-Produktionssystem** mit
-eingebauter **Governance und menschlichem Freigabe-Gate**. Kein Content-Kanal — die Pipeline
+eingebauter **Governance und menschlichem Freigabe-Gate**. Kein Content-Kanal - die Pipeline
 dahinter.
 
 Der Kanal selbst ist der Proof of Concept: [Frank Scopes auf YouTube](https://www.youtube.com/channel/UCJNamCLkcXF6uTaJfUu63yA)
 (IT-Sicherheits- und Betrugsprävention, *„Sicherheit darf nie langweilig sein."*). Er läuft in
 **zwei Sparten**:
 
-- **9:16-Shorts** — die Live-Linie (2D-Comic-Look): **60+ Folgen online und öffentlich**, geplant
+- **9:16-Shorts** - die Live-Linie (2D-Comic-Look): **60+ Folgen online und öffentlich**, geplant
   sind **170**.
-- **16:9-Videos** — die stilisierte **3D-CGI**-Linie (**alpha**): dieselben Themen in anderem Look
+- **16:9-Videos** - die stilisierte **3D-CGI**-Linie (**alpha**): dieselben Themen in anderem Look
   und für eine andere Zielgruppe, ebenfalls **170** geplant.
 
 Dieses Repository dokumentiert und zeigt das **System**, das sie erzeugt.
 
 > **Fokus dieses Repos ist die Technik:** zwei parallele Produktionslinien (2D-Comic / 3D-CGI),
 > ein Blender/RunPod-Renderweg, ein Chrome-CDP-Upload-Runner, deterministische QA-Gates und
-> EU-AI-Act-Transparenz — betrieben mit bewusstem Human-in-the-Loop.
+> EU-AI-Act-Transparenz - betrieben mit bewusstem Human-in-the-Loop.
 
 ## Das Problem
 
 Kurze Sicherheitsclips mit max. 45 s Länge in stetiger Kadenz von Hand zu produzieren
-skaliert nicht — und
+skaliert nicht - und
 vollautomatische Generierung ohne Prüfungen ist schlimmer als nichts: ein Videomodell rendert
 bereits bereitwillig sechs Finger, ein fremdes Logo, Buchstabensalat oder eine weggedriftete
 Figur. Ziel war eine Pipeline, die **schnell und automatisch ist, wo es sicher ist, deterministisch
 prüft, und den Menschen entscheiden lässt**.
 
-## Architektur — zwei Produktionslinien, ein Governance-Modell
+## Architektur - zwei Produktionslinien, ein Governance-Modell
 
 ![Zwei Produktionslinien, ein Governance-Modell](docs/diagrams/architecture.svg)
 
-- **9:16-Linie — 2D-Comic-Look (erzählt, ohne Lippensync).** Live und fertig: **60+ Folgen online
+- **9:16-Linie - 2D-Comic-Look (erzählt, ohne Lippensync).** Live und fertig: **60+ Folgen online
   und öffentlich**, geplant sind **170**. Mit Bildmodell + ffmpeg gebaut, erzählt mit dem **eigenen
   Stimmklon**.
-- **16:9-Linie — stilisierter 3D-CGI-Look (lippensynchron).** Noch **alpha**. Echte Blender-Szenen,
+- **16:9-Linie - stilisierter 3D-CGI-Look (lippensynchron).** Noch **alpha**. Echte Blender-Szenen,
   gerendert auf RunPod, dieselben Themen in neuem Look für eine andere Zielgruppe; ebenfalls **170**
   geplant. Die Render-Videos landen in der **16:9-Sparte** des Kanals.
 
 Beide teilen **dieselben Konzeptregeln, dieselben schreibgeschützten Referenzblätter und denselben
-Uploader** — so können die Leitplanken zwischen den Linien nicht auseinanderdriften, während die
+Uploader** - so können die Leitplanken zwischen den Linien nicht auseinanderdriften, während die
 Bauwege unabhängig bleiben. Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Pipeline & Gates
@@ -52,16 +52,16 @@ Bauwege unabhängig bleiben. Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.m
 ![Pipeline je Folge](docs/diagrams/pipeline.svg)
 
 Fünf Baustufen (Skript-JSON → Voiceover → Blender-Szene → RunPod-Render → Montage) mit **harten
-Gates dazwischen** und einer fortsetzbaren `state.json` je Folge — stürzt ein Lauf ab, setzt er an
+Gates dazwischen** und einer fortsetzbaren `state.json` je Folge - stürzt ein Lauf ab, setzt er an
 der fehlgeschlagenen Stufe wieder an, statt bereits fertige Arbeit erneut zu bezahlen. Retry-Limits
 und ein Budget-Circuit-Breaker stecken im Zustand. Details: [docs/PIPELINE.md](docs/PIPELINE.md).
 
-Die 3D-Linie baut die Szene als **echte Geometrie in Blender** — vier Phasen
+Die 3D-Linie baut die Szene als **echte Geometrie in Blender** - vier Phasen
 (Normalisieren → Layout → Posing → Licht), Phasen 1–3 und alle QA-Renders lokal zu null GPU-Kosten,
 nur der finale Render auf einem abgerechneten Pod. Details:
 [docs/BLENDER-RUNPOD.md](docs/BLENDER-RUNPOD.md).
 
-### Echtes Ergebnis — ein Beispiel je Linie
+### Echtes Ergebnis - ein Beispiel je Linie
 
 <table>
 <tr>
@@ -69,15 +69,15 @@ nur der finale Render auf einem abgerechneten Pod. Details:
 <td align="center" width="50%"><img src="assets/renders/blender-render.png" width="280" alt="3D-Blender-Render"></td>
 </tr>
 <tr>
-<td align="center"><b>2D-Comic-Linie — (final)</b></td>
-<td align="center"><b>3D-CGI-Linie — (alpha)</b></td>
+<td align="center"><b>2D-Comic-Linie - (final)</b></td>
+<td align="center"><b>3D-CGI-Linie - (alpha)</b></td>
 </tr>
 </table>
 
-*Links: echte 2D-Ausgabe — Comic-Panel aus der Panel-Pipeline (1080×1920).*
-*Rechts: echte 3D-Ausgabe — 720×1280-Blender-Render vom Pod-Runner (alpha).*
+*Links: echte 2D-Ausgabe - Comic-Panel aus der Panel-Pipeline (1080×1920).*
+*Rechts: echte 3D-Ausgabe (alpha) - 720×1280-Blender-Render vom Pod-Runner. Diese Alpha-Testrender sind noch 9:16; Zielformat der Sparte ist 16:9.*
 
-## Automatisierungsgrad — begrenzte Vollmacht
+## Automatisierungsgrad - begrenzte Vollmacht
 
 ![Automatisierung mit begrenzter Vollmacht](docs/diagrams/governance.svg)
 
@@ -90,21 +90,21 @@ nur der finale Render auf einem abgerechneten Pod. Details:
   markieren. **Nichts wird je automatisch veröffentlicht.** Details:
   [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
-## Upload-Automatisierung — Chrome-CDP, privat zuerst
+## Upload-Automatisierung - Chrome-CDP, privat zuerst
 
 ![Upload-Ablauf](docs/diagrams/upload-sequence.svg)
 
 `upload_one.py` steuert YouTube Studio **direkt über das Chrome DevTools Protocol** gegen den
 bereits eingeloggten Browser des Betreibers: nur Standardbibliothek, keine gespeicherten
 Zugangsdaten, ein Upload pro Auftrag, streng sequenziell und **durch Zurücklesen der Ergebniszeile
-verifiziert** — der Exit-Code ist nur dann 0, wenn Sichtbarkeit = privat *und* die KI-Kennzeichnung
+verifiziert** - der Exit-Code ist nur dann 0, wenn Sichtbarkeit = privat *und* die KI-Kennzeichnung
 bestätigt ist. Details: [docs/UPLOAD-AUTOMATION.md](docs/UPLOAD-AUTOMATION.md) · sanitisierter
 Auszug: [`examples/upload_one_excerpt.py`](examples/upload_one_excerpt.py).
 
 ## Voice-Clone-Governance
 
 Der Erzähler ist ein Klon der **eigenen Stimme des Kanalbetreibers**, genutzt in **beiden
-Produktionslinien** (Linie A Panel-Voiceover, Linie B lippensynchrones Voiceover) — keine fremde
+Produktionslinien** (Linie A Panel-Voiceover, Linie B lippensynchrones Voiceover) - keine fremde
 Stimme wird imitiert, die Einwilligung ist inhärent. **Keine Rohstimmdaten und keine
 Klon-Modellgewichte werden veröffentlicht:** ein Stimm-Embedding ist biometrisch sensibel und bleibt
 vollständig außerhalb dieses Repositories. Dokumentiert wird nur die *Methode*. Details:
@@ -115,20 +115,20 @@ vollständig außerhalb dieses Repositories. Dokumentiert wird nur die *Methode*
 - **Automatisierte QA:** Dauer, Lautheit (YouTube-Standard −14 LUFS), Untertitel, Fremd-Logo- /
   Text-Artefakt-Prüfung, Charakter-Drift-Prüfung, Themen-Gedächtnis gegen Wiederholung.
 - **EU AI Act Art. 50 Abs. 4/5:** synthetischer Inhalt wird gegenüber Zuschauern und Plattform als
-  KI-generiert gekennzeichnet. **Kein Hochrisiko** — keine Art.-6-Einstufung für diesen Use Case.
+  KI-generiert gekennzeichnet. **Kein Hochrisiko** - keine Art.-6-Einstufung für diesen Use Case.
 - **YouTube-Kennzeichnung synthetischer Inhalte** und **„nicht für Kinder gemacht"** werden je Folge
   gesetzt und vom Uploader verifiziert.
 
 ## Betrieb & Impact
 
-- **Zwei Sparten, je 170 Folgen geplant:** die **9:16-Shorts**-Linie (2D-Comic-Look — live,
-  **60+ Folgen online und öffentlich**) und die **16:9-Videos**-Linie (stilisierter 3D-CGI —
+- **Zwei Sparten, je 170 Folgen geplant:** die **9:16-Shorts**-Linie (2D-Comic-Look - live,
+  **60+ Folgen online und öffentlich**) und die **16:9-Videos**-Linie (stilisierter 3D-CGI -
   **alpha**, dieselben Themen, anderer Look, andere Zielgruppe).
 - **Privat-zuerst und menschlich freigegeben.** Jede Folge wird **privat** hochgeladen, mit
   KI-Kennzeichnung und „nicht für Kinder"; die Veröffentlichung ist ein ausdrücklicher
   Freigabeschritt. **Ein Upload pro Auftrag, streng sequenziell**, und der Auslieferungsschritt
   meldet erst **nach Verifikation** Erfolg (Sichtbarkeit *und* KI-Kennzeichnung bestätigt).
-- **Fail-safe by design:** eine fehlgeschlagene Prüfung oder ein Absturz lässt die Folge privat —
+- **Fail-safe by design:** eine fehlgeschlagene Prüfung oder ein Absturz lässt die Folge privat -
   nie halb veröffentlicht.
 
 ## Repo-Aufbau
@@ -158,7 +158,7 @@ Neben dem, was funktioniert, damit eine Fallstudie ihre Lücken nicht versteckt:
 - **Lippensync funktioniert noch nicht.** Der audiogetriebene Mund-Formschlüssel erzeugt weiter
   Artefakte (ein dunkler Fleck am Kinn); daher wird kein lippensynchroner Shot als fertiges Beispiel
   gezeigt. Ziel ist ein echtes Mund-Rig. Bis dahin bleiben die 3D-Shots erzählgetrieben.
-- Dieses Repo ist ein **sanitisierter Snapshot** — die ursprüngliche private Commit-Historie ist
+- Dieses Repo ist ein **sanitisierter Snapshot** - die ursprüngliche private Commit-Historie ist
   nicht enthalten.
 
 ## Entwicklung & Herkunft
@@ -169,9 +169,9 @@ Betreiber-Pfade, Kanal-IDs und jegliche Session-Daten wurden vor der Veröffentl
 Secrets und umgebungsspezifischen Daten sind entfernt; siehe [SECURITY.md](SECURITY.md). Die weitere
 Entwicklung findet inkrementell hier statt.
 
-**Belege statt Behauptungen:** was zählt, ist das, was tatsächlich läuft — die oben gezeigte
+**Belege statt Behauptungen:** was zählt, ist das, was tatsächlich läuft - die oben gezeigte
 Pipeline-Ausgabe ist echt, und die Grenzen sind daneben dokumentiert.
 
 ## Lizenz
 
-MIT — siehe [LICENSE](LICENSE). © 2026 Frank Scotti
+MIT - siehe [LICENSE](LICENSE). © 2026 Frank Scotti

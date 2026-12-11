@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 520" width="1180" height="520" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <rect width="1180" height="520" fill="#f6f8f9"/>
-  <text x="40" y="46" font-size="24" font-weight="700" fill="#0d3b4a">Per-episode pipeline (3D line) — topic to release</text>
-  <text x="40" y="70" font-size="14" fill="#5b6b73">Pipeline je Folge — 5 build stages, hard gates between them, resumable state.</text>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0d3b4a">Per-episode pipeline (3D line) - topic to release</text>
+  <text x="40" y="70" font-size="14" fill="#5b6b73">Pipeline je Folge - 5 build stages, hard gates between them, resumable state.</text>
 
   <!-- stage row -->
   <g text-anchor="middle" font-size="12">
@@ -49,12 +49,12 @@
 
   <!-- gates band -->
   <rect x="40" y="240" width="970" height="60" rx="10" fill="#f4eefb" stroke="#c9b4e0"/>
-  <text x="58" y="266" font-size="13" font-weight="700" fill="#4a2d6b">Gates run between stages — deterministic checks, hard retry limits, no silent pass-through</text>
+  <text x="58" y="266" font-size="13" font-weight="700" fill="#4a2d6b">Gates run between stages - deterministic checks, hard retry limits, no silent pass-through</text>
   <text x="58" y="288" font-size="12" fill="#3a2a52">text: second-opinion + fact + language  ·  audio: Whisper match + loudness  ·  pixels: vision-QA  ·  code: schema validator (validate_paket.py)</text>
 
   <!-- state machine -->
   <rect x="40" y="326" width="970" height="150" rx="10" fill="#ffffff" stroke="#d6dee2"/>
-  <text x="58" y="352" font-size="13" font-weight="700" fill="#0d3b4a">Resumable state machine — episodes/ep_XXX/state.json</text>
+  <text x="58" y="352" font-size="13" font-weight="700" fill="#0d3b4a">Resumable state machine - episodes/ep_XXX/state.json</text>
   <g font-size="12" text-anchor="middle">
     <rect x="58" y="368" width="110" height="34" rx="17" fill="#eef3f5" stroke="#bcd4db"/><text x="113" y="390" fill="#1b2a33">script</text>
     <rect x="188" y="368" width="110" height="34" rx="17" fill="#eef3f5" stroke="#bcd4db"/><text x="243" y="390" fill="#1b2a33">review</text>
@@ -69,8 +69,8 @@
     <line x1="428" y1="385" x2="446" y2="385"/><line x1="558" y1="385" x2="576" y2="385"/>
     <line x1="688" y1="385" x2="706" y2="385"/><line x1="818" y1="385" x2="836" y2="385"/>
   </g>
-  <text x="58" y="440" font-size="12" fill="#5b6b73">Crash at shot 3? The next run resumes at shot 3 — it does not re-pay for script, audio and shots 1–2.  ·  Ein Absturz bei Shot 3 setzt dort wieder an.</text>
-  <text x="58" y="462" font-size="12" fill="#b8860b">Per-episode budget cap in the state (episode_cap_usd) — a hard circuit-breaker, not a prompt wish.</text>
+  <text x="58" y="440" font-size="12" fill="#5b6b73">Crash at shot 3? The next run resumes at shot 3 - it does not re-pay for script, audio and shots 1–2.  ·  Ein Absturz bei Shot 3 setzt dort wieder an.</text>
+  <text x="58" y="462" font-size="12" fill="#b8860b">Per-episode budget cap in the state (episode_cap_usd) - a hard circuit-breaker, not a prompt wish.</text>
 
   <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0d3b4a"/></marker></defs>
 </svg>

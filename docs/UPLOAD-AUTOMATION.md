@@ -1,6 +1,6 @@
 🌐 [English](../README.md) · [Deutsch](../README.de.md)
 
-# Upload automation — Chrome-CDP, private-first
+# Upload automation - Chrome-CDP, private-first
 
 A deterministic YouTube-Studio upload runner: **one** Python file (standard library only) that
 talks directly to an already-running, already-logged-in Chrome/Edge over the Chrome DevTools
@@ -16,7 +16,7 @@ base64, no binary content in arguments.
   behaviour identical to what a human would set.
 - **One security posture.** The runner *reuses the operator's already-authenticated session*
   (the browser is already logged in). No credentials, tokens or cookies are stored, passed or
-  logged by the script — there is nothing to leak because the script holds no secret.
+  logged by the script - there is nothing to leak because the script holds no secret.
 - **Verifiable, not fire-and-forget.** Because it drives the real UI, it can read back the list
   row and confirm the result.
 
@@ -25,11 +25,11 @@ base64, no binary content in arguments.
 1. Open the Shorts studio page; recover from a stale `beforeunload` dialog if one blocks.
 2. Click **Create → Upload video** (the button lives in a closed shadow-DOM, so the helper walks
    `shadowRoot` recursively).
-3. Put the finished MP4 into the hidden file input `input[name=Filedata]` — no click required.
+3. Put the finished MP4 into the hidden file input `input[name=Filedata]` - no click required.
 4. Write title + description from the metadata JSON into the light-DOM `#textbox` contenteditable.
 5. Set the audience radio to **"not made for kids"**.
 6. **Set visibility = PRIVATE.** This step is the critical one: without selecting the private
-   radio, Studio saves only a *draft* — not a saved private video.
+   radio, Studio saves only a *draft* - not a saved private video.
 7. **Save** (never "Publish") and wait for "all changes saved".
 8. Set the **AI-disclosure** flag to "yes" on the edit page, then save.
 9. **Verify** against the studio list: the row must read `Visibility = Private`, `date = today`,
@@ -39,8 +39,8 @@ base64, no binary content in arguments.
 ## Properties of the runner
 
 - **Idempotent.** If the metadata DB already holds a video id for the episode, it is not
-  uploaded again — only the AI label and visibility are checked / corrected.
-- **Strictly sequential.** One upload per job, no parallel tabs, no tab hopping — Studio is a
+  uploaded again - only the AI label and visibility are checked / corrected.
+- **Strictly sequential.** One upload per job, no parallel tabs, no tab hopping - Studio is a
   SPA and parallel state is a race condition.
 - **Fail-safe.** Always private-first; nothing is ever auto-published. `--probe` shows state
   without writing; `--verify` only re-checks visibility and the AI flag.

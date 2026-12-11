@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 560" width="1180" height="560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <rect width="1180" height="560" fill="#f6f8f9"/>
   <text x="40" y="46" font-size="24" font-weight="700" fill="#0d3b4a">Automation with bounded authority</text>
-  <text x="40" y="70" font-size="14" fill="#5b6b73">Automatisierung mit begrenzter Vollmacht — where it is fully automatic, where it is deterministic, where a human decides.</text>
+  <text x="40" y="70" font-size="14" fill="#5b6b73">Automatisierung mit begrenzter Vollmacht - where it is fully automatic, where it is deterministic, where a human decides.</text>
 
   <!-- Column A: fully automatic -->
   <rect x="40" y="100" width="352" height="270" rx="12" fill="#ffffff" stroke="#1899b3"/>
@@ -53,6 +53,6 @@
   <!-- law strip -->
   <rect x="40" y="472" width="1100" height="72" rx="10" fill="#ffffff" stroke="#d6dee2"/>
   <text x="60" y="498" font-size="13" font-weight="700" fill="#0d3b4a">Regulatory anchor  ·  regulatorischer Anker</text>
-  <text x="60" y="520" font-size="12" fill="#5b6b73">EU AI Act Art. 50 (4)/(5): transparency for synthetic media — content is labelled as AI-generated to viewers, and disclosed to the platform.</text>
+  <text x="60" y="520" font-size="12" fill="#5b6b73">EU AI Act Art. 50 (4)/(5): transparency for synthetic media - content is labelled as AI-generated to viewers, and disclosed to the platform.</text>
   <text x="60" y="538" font-size="12" fill="#5b6b73">Kept as versioned policy, not a one-off setting. No high-risk classification applies to this use case.</text>
 </svg>

@@ -12,7 +12,7 @@ mechanics; it does not ship the live tooling or any production data.
 - **No session data**, no operator/absolute paths, no channel credentials. The channel is
   referenced only by its public URL.
 - **No raw voice data, no voice-clone model weights, no embeddings.** A voice embedding is
-  biometric-adjacent and is kept out of the repository entirely — only the method is documented
+  biometric-adjacent and is kept out of the repository entirely - only the method is documented
   (see `docs/COMPLIANCE.md`).
 - **Code excerpts are sanitized** (`examples/`): placeholders instead of real ids/paths, and only
   the mechanics needed to illustrate the design.

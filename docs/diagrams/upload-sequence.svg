@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 640" width="1180" height="640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <rect width="1180" height="640" fill="#f6f8f9"/>
-  <text x="40" y="46" font-size="24" font-weight="700" fill="#0d3b4a">Upload runner — Chrome-CDP, private-first</text>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0d3b4a">Upload runner - Chrome-CDP, private-first</text>
   <text x="40" y="70" font-size="14" fill="#5b6b73">upload_one.py speaks CDP directly to the already-running, logged-in browser. One upload per job, strictly sequential.</text>
 
   <!-- left: actor column -->
@@ -41,7 +41,7 @@
 
     <!-- s3 -->
     <circle cx="140" cy="304" r="7" fill="#0d3b4a"/>
-    <text x="158" y="300">3  Set the file into the hidden file input</text><text x="158" y="316" fill="#5b6b73">input[name=Filedata] — no click needed</text>
+    <text x="158" y="300">3  Set the file into the hidden file input</text><text x="158" y="316" fill="#5b6b73">input[name=Filedata] - no click needed</text>
     <line x1="140" y1="304" x2="720" y2="304" stroke="#1899b3" stroke-width="1.5" marker-end="url(#a)"/>
 
     <!-- s4 -->

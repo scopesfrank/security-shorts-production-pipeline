@@ -5,44 +5,44 @@
 [![docs-ci](https://github.com/scopesfrank/security-shorts-production-pipeline/actions/workflows/docs-ci.yml/badge.svg)](https://github.com/scopesfrank/security-shorts-production-pipeline/actions/workflows/docs-ci.yml)
 
 A technical case study of an **automated short-video production system** with built-in
-**governance and a human release gate**. Not a content channel — the pipeline behind one.
+**governance and a human release gate**. Not a content channel - the pipeline behind one.
 
 The channel itself is the proof of concept: [Frank Scopes on YouTube](https://www.youtube.com/channel/UCJNamCLkcXF6uTaJfUu63yA)
 (IT-security / fraud-prevention, *"security must never be boring"*). It runs **two segments**:
 
-- **9:16 Shorts** — the live line (2D comic look): **60+ episodes online and public**, planned
+- **9:16 Shorts** - the live line (2D comic look): **60+ episodes online and public**, planned
   to **170**.
-- **16:9 videos** — the stylized **3D-CGI** line (**alpha**): the same topics in a different look
+- **16:9 videos** - the stylized **3D-CGI** line (**alpha**): the same topics in a different look
   and for a different target audience, also planned to **170**.
 
 This repository documents and demonstrates the **system** that produces them.
 
 > **Focus of this repo is the engineering:** two parallel production lines (2D comic / 3D-CGI),
 > a Blender/RunPod render path, a Chrome-CDP upload runner, deterministic QA gates, and
-> EU-AI-Act transparency — operated with a deliberate human-in-the-loop.
+> EU-AI-Act transparency - operated with a deliberate human-in-the-loop.
 
 ## The problem
 
 Producing short security-education videos with max 45 s length at a steady cadence by hand
 does not scale, and
-fully automated generation without checks is worse than useless — a video model will happily
+fully automated generation without checks is worse than useless - a video model will happily
 render six fingers, a foreign logo, garbled text or a data-drifted character. The goal was a
 pipeline that is **fast and automatic where it is safe to be, deterministic where it checks, and
 human where it decides**.
 
-## Architecture — two production lines, one governance model
+## Architecture - two production lines, one governance model
 
 ![Two production lines, one governance model](docs/diagrams/architecture.svg)
 
-- **9:16 line — 2D comic look (narrated, no lip-sync).** Live and complete: **60+ episodes
+- **9:16 line - 2D comic look (narrated, no lip-sync).** Live and complete: **60+ episodes
   online and public**, planned to **170**. Built with an image model + ffmpeg, narrated by the
   owner's **own voice clone**.
-- **16:9 line — stylized 3D-CGI (lip-synced).** Still **alpha**. Real Blender scenes rendered on
+- **16:9 line - stylized 3D-CGI (lip-synced).** Still **alpha**. Real Blender scenes rendered on
   RunPod, the same topics in a new look for a different target audience; also planned to **170**.
   Its rendered videos will land in the channel's **16:9 segment**.
 
 Both share the **same concept rules, the same read-only reference sheets, and the same uploader**
-— so the guardrails cannot drift apart between lines, while the build paths stay independent.
+- so the guardrails cannot drift apart between lines, while the build paths stay independent.
 Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Pipeline & gates
@@ -54,11 +54,11 @@ Five build stages (script JSON → voice-over → Blender scene → RunPod rende
 failed stage instead of re-paying for finished work. Retry limits and a budget breaker are baked
 into the state. Details: [docs/PIPELINE.md](docs/PIPELINE.md).
 
-The 3D line builds the scene as **real geometry in Blender** — four phases
+The 3D line builds the scene as **real geometry in Blender** - four phases
 (normalize → layout → posing → light), phases 1–3 and all QA renders local at zero GPU cost,
 only the final render on a metered pod. Details: [docs/BLENDER-RUNPOD.md](docs/BLENDER-RUNPOD.md).
 
-### Real output — one example per line
+### Real output - one example per line
 
 <table>
 <tr>
@@ -66,15 +66,15 @@ only the final render on a metered pod. Details: [docs/BLENDER-RUNPOD.md](docs/B
 <td align="center" width="50%"><img src="assets/renders/blender-render.png" width="280" alt="3D Blender render"></td>
 </tr>
 <tr>
-<td align="center"><b>2D comic line — (final)</b></td>
-<td align="center"><b>3D-CGI line — (alpha)</b></td>
+<td align="center"><b>2D comic line - (final)</b></td>
+<td align="center"><b>3D-CGI line - (alpha)</b></td>
 </tr>
 </table>
 
-*Left: real 2D output — a comic panel from the panel pipeline (1080×1920).*
-*Right: real 3D output — a 720×1280 Blender render returned by the pod runner (alpha).*
+*Left: real 2D output - a comic panel from the panel pipeline (1080×1920).*
+*Right: real 3D output (alpha) - a 720×1280 Blender render returned by the pod runner. These alpha test renders are still 9:16; the segment's target format is 16:9.*
 
-## Automation level — bounded authority
+## Automation level - bounded authority
 
 ![Automation with bounded authority](docs/diagrams/governance.svg)
 
@@ -86,13 +86,13 @@ only the final render on a metered pod. Details: [docs/BLENDER-RUNPOD.md](docs/B
 - **Human decides:** release / go-public, final tone, flagging a take for re-render.
   **Nothing is ever auto-published.** Details: [docs/GOVERNANCE.md](docs/GOVERNANCE.md).
 
-## Upload automation — Chrome-CDP, private-first
+## Upload automation - Chrome-CDP, private-first
 
 ![Upload sequence](docs/diagrams/upload-sequence.svg)
 
 `upload_one.py` drives YouTube Studio **directly over the Chrome DevTools Protocol** against the
 operator's already-logged-in browser: standard library only, no credentials stored, one upload
-per job, strictly sequential, and **verified by reading the result row back** — it exits non-zero
+per job, strictly sequential, and **verified by reading the result row back** - it exits non-zero
 unless visibility = private *and* the AI label is confirmed. Details:
 [docs/UPLOAD-AUTOMATION.md](docs/UPLOAD-AUTOMATION.md) · sanitized excerpt:
 [`examples/upload_one_excerpt.py`](examples/upload_one_excerpt.py).
@@ -100,7 +100,7 @@ unless visibility = private *and* the AI label is confirmed. Details:
 ## Voice-clone governance
 
 The narrator is a clone of the **channel owner's own voice**, used in **both production lines**
-(Line A panel voice-over and Line B lip-synced voice-over) — no third party's voice is imitated,
+(Line A panel voice-over and Line B lip-synced voice-over) - no third party's voice is imitated,
 consent is inherent. **No raw voice data and no clone model weights are published**: a voice
 embedding is biometric-adjacent and is kept out of this repository entirely. Only the *method* is
 documented. Details: [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
@@ -110,14 +110,14 @@ documented. Details: [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
 - **Automated QA:** duration, loudness (YouTube −14 LUFS standard), subtitles, foreign-logo /
   text-artefact check, character-drift check, topic memory against repetition.
 - **EU AI Act Art. 50 (4)/(5):** synthetic content is disclosed as AI-generated to viewers and to
-  the platform. **Not high-risk** — no Art. 6 classification applies to this use case.
+  the platform. **Not high-risk** - no Art. 6 classification applies to this use case.
 - **YouTube synthetic-content disclosure** and **"not made for kids"** are set per episode and
   verified by the uploader.
 
 ## Operations & impact
 
-- **Two segments, 170 episodes planned for each:** the **9:16 Shorts** line (2D comic look —
-  live, **60+ episodes online and public**) and the **16:9 videos** line (stylized 3D-CGI —
+- **Two segments, 170 episodes planned for each:** the **9:16 Shorts** line (2D comic look -
+  live, **60+ episodes online and public**) and the **16:9 videos** line (stylized 3D-CGI -
   **alpha**, same topics, different look, different target audience).
 - **Private-first, human-gated delivery.** Every episode is uploaded **private**, with the
   AI-disclosure label set and "not made for kids"; going public is an explicit release step.
@@ -152,7 +152,7 @@ Stated next to what works, because a case study that hides its gaps is not evide
 - **Lip-sync does not work yet.** The audio-driven mouth shape key still produces artefacts (a
   dark spot on the chin), so no lip-synced shot is shown as a finished example; the target is a
   real mouth rig. The 3D shots stay narration-driven until then.
-- This repo is a **sanitized snapshot** — it does not contain the original private commit history.
+- This repo is a **sanitized snapshot** - it does not contain the original private commit history.
 
 ## Development & provenance
 
@@ -162,9 +162,9 @@ channel identifiers and any session data were removed before publication. All se
 environment-specific data are removed; see [SECURITY.md](SECURITY.md). Future development is done
 incrementally here.
 
-**Evidence over claims:** what counts is what actually runs — the pipeline output shown above is
+**Evidence over claims:** what counts is what actually runs - the pipeline output shown above is
 real, and the limits are documented alongside it.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). © 2026 Frank Scotti
+MIT - see [LICENSE](LICENSE). © 2026 Frank Scotti

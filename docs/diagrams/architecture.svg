@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 600" width="1180" height="600" font-family="Segoe UI, Helvetica, Arial, sans-serif">
   <rect width="1180" height="600" fill="#f6f8f9"/>
-  <text x="40" y="46" font-size="24" font-weight="700" fill="#0d3b4a">Two segments, two production lines — one governance model</text>
-  <text x="40" y="70" font-size="14" fill="#5b6b73">Zwei Sparten, zwei Produktionslinien, ein Governance-Modell — beide enden im selben menschlichen Freigabeschritt.</text>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#0d3b4a">Two segments, two production lines - one governance model</text>
+  <text x="40" y="70" font-size="14" fill="#5b6b73">Zwei Sparten, zwei Produktionslinien, ein Governance-Modell - beide enden im selben menschlichen Freigabeschritt.</text>
 
   <!-- Shared concept input -->
   <rect x="40" y="100" width="180" height="460" rx="12" fill="#0d3b4a"/>
@@ -18,13 +18,13 @@
   <text x="58" y="388" font-size="12" fill="#f2b200">Petrol/Cyan = danger</text>
   <text x="58" y="410" font-size="12" fill="#f2b200">Gold/Amber = protection</text>
   <text x="58" y="440" font-size="12" fill="#9fd0dc">Narrator = own-voice</text>
-  <text x="58" y="458" font-size="12" fill="#9fd0dc">clone — in BOTH lines</text>
+  <text x="58" y="458" font-size="12" fill="#9fd0dc">clone - in BOTH lines</text>
 
   <!-- Lane A: 2D comic (9:16, live) -->
   <rect x="250" y="100" width="890" height="150" rx="12" fill="#ffffff" stroke="#d6dee2"/>
   <rect x="250" y="100" width="890" height="34" rx="12" fill="#eef3f5"/>
   <rect x="250" y="122" width="890" height="12" fill="#eef3f5"/>
-  <text x="268" y="123" font-size="14" font-weight="700" fill="#0d3b4a">Line A — 2D comic look · 9:16 Shorts (live, final)  ·  60+ public</text>
+  <text x="268" y="123" font-size="14" font-weight="700" fill="#0d3b4a">Line A - 2D comic look · 9:16 Shorts (live, final)  ·  60+ public</text>
 
   <g font-size="12" fill="#1b2a33" text-anchor="middle">
     <rect x="268" y="150" width="130" height="66" rx="9" fill="#e7f0f3" stroke="#bcd4db"/>
@@ -57,7 +57,7 @@
   <rect x="250" y="262" width="890" height="150" rx="12" fill="#ffffff" stroke="#d6dee2"/>
   <rect x="250" y="262" width="890" height="34" rx="12" fill="#e6f5f8"/>
   <rect x="250" y="284" width="890" height="12" fill="#e6f5f8"/>
-  <text x="268" y="285" font-size="14" font-weight="700" fill="#0d3b4a">Line B — stylized 3D-CGI · 16:9 videos (alpha)  ·  Blender + RunPod</text>
+  <text x="268" y="285" font-size="14" font-weight="700" fill="#0d3b4a">Line B - stylized 3D-CGI · 16:9 videos (alpha)  ·  Blender + RunPod</text>
 
   <g font-size="12" fill="#1b2a33" text-anchor="middle">
     <rect x="268" y="312" width="130" height="66" rx="9" fill="#dff2f6" stroke="#a7d5df"/>
@@ -88,13 +88,13 @@
 
   <!-- gates: applies to both lines -->
   <rect x="250" y="428" width="890" height="56" rx="9" fill="#f4eefb" stroke="#c9b4e0"/>
-  <text x="266" y="452" font-size="12" font-weight="700" fill="#4a2d6b">Automated gates — in BOTH lines, before the human step</text>
+  <text x="266" y="452" font-size="12" font-weight="700" fill="#4a2d6b">Automated gates - in BOTH lines, before the human step</text>
   <text x="266" y="472" font-size="11.5" fill="#3a2a52">✔ vision-QA on keyframes/clips  ✔ Whisper re-check of voiceover  ✔ loudness −14 LUFS  ✔ AI-disclosure label  ✔ private-first  ✔ topic memory (anti-repetition)</text>
 
   <!-- shared human legend -->
   <rect x="40" y="504" width="1100" height="66" rx="9" fill="#fff9e6" stroke="#e6c26b"/>
-  <text x="58" y="530" font-size="13" font-weight="700" fill="#7a5c00">Human-in-the-loop — the same final step in BOTH lines (the gold boxes)</text>
-  <text x="58" y="552" font-size="12" fill="#8a6d2a">Nothing is published without an explicit release click by Frank — automation stops at the release gate: Freigabe-Gate vor jeder Veröffentlichung.</text>
+  <text x="58" y="530" font-size="13" font-weight="700" fill="#7a5c00">Human-in-the-loop - the same final step in BOTH lines (the gold boxes)</text>
+  <text x="58" y="552" font-size="12" fill="#8a6d2a">Nothing is published without an explicit release click by Frank - automation stops at the release gate: Freigabe-Gate vor jeder Veröffentlichung.</text>
 
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1899b3"/></marker>

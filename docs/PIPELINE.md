@@ -14,17 +14,17 @@ and a resumable state file per episode.
    **4 shots**. Structure is fixed by a JSON schema (`validate_paket.py`); an invalid package
    never reaches a render.
 2. **Voice-over first.** The narration is generated *before* any image, so the exact second
-   boundaries of every section are known and the video is cut to the audio — not the other way
+   boundaries of every section are known and the video is cut to the audio - not the other way
    round. Narrator voice = **own-voice clone** (see [COMPLIANCE.md](COMPLIANCE.md)).
 3. **Blender scene.** The scene is built in Blender, not generated as a flat image. Four
-   phases — normalize → layout → posing/camera → light/render (details in
+   phases - normalize → layout → posing/camera → light/render (details in
    [BLENDER-RUNPOD.md](BLENDER-RUNPOD.md)).
 4. **Render.** Frame rendering runs on a metered RunPod GPU; the runner uploads inputs, renders,
    pulls the MP4 back and **terminates the pod** as a mandatory last step.
 5. **Assembly.** `assemble_episode.py` concatenates the 4 clips to the voice-over timings,
    drops in the punchline (gold on black, lower safe zone) and normalizes to **−14 LUFS**.
 
-## Gates — code, not good intentions
+## Gates - code, not good intentions
 
 A perfect script does not protect against an image model rendering six fingers, a foreign logo
 or garbled text. So the checks are separate, isolated steps that return a hard `pass` or `fail`
@@ -51,7 +51,7 @@ script → review → audio → keyframes → video → cut → ready_for_approv
 
 Every stage records its status, the artefact path, the seed and the attempt count, plus a
 per-episode budget cap (`episode_cap_usd`). If a run dies at shot 3, the next run resumes at
-shot 3 — it does **not** re-pay for the script, the audio, or shots 1–2. The budget cap is a
+shot 3 - it does **not** re-pay for the script, the audio, or shots 1–2. The budget cap is a
 hard circuit-breaker in the state, not a wish in a prompt.
 
 ## Cost & runaway protection
