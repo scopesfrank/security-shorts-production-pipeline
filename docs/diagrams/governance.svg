@@ -40,7 +40,7 @@
     <text x="808" y="196">• final tone &amp; humor check</text>
     <text x="808" y="224">• voice-clone consent stays with owner</text>
     <text x="808" y="252">• flagging a bad take for re-render</text>
-    <text x="808" y="280">• nothing is ever auto-published</text>
+    <text x="808" y="280">• nothing is auto-published (manual release)</text>
   </g>
   <text x="808" y="322" font-size="12" fill="#7a5c00">Everything else runs unattended,</text>
   <text x="808" y="340" font-size="12" fill="#7a5c00">but the release key is human.</text>

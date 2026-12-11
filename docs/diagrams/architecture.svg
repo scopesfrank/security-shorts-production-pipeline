@@ -31,7 +31,7 @@
     <text x="333" y="178">Script package</text><text x="333" y="196">(LLM + fact check)</text>
 
     <rect x="412" y="150" width="130" height="66" rx="9" fill="#e7f0f3" stroke="#bcd4db"/>
-    <text x="477" y="178">4 comic panels</text><text x="477" y="196">(image model)</text>
+    <text x="477" y="178">6 comic panels</text><text x="477" y="196">+ end card</text>
 
     <rect x="556" y="150" width="130" height="66" rx="9" fill="#e7f0f3" stroke="#bcd4db"/>
     <text x="621" y="178">Voice-clone TTS</text><text x="621" y="196">(own voice)</text>

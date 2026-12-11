@@ -14,12 +14,13 @@ new 16:9 3D line is built from scratch.
 The live **9:16 segment**. Episodes are built in a comic / graphic-novel style with burnt-in
 subtitles and a narrator voice-over — the narrator is the **owner's own voice clone**, but there
 is no on-screen lip-sync (the characters do not visibly speak). **60+ episodes are online and
-public**, planned to **170**. It is a **finished, repeatable pipeline**:
+public**, planned to **170**. Recent episodes use **6 panels + an end card** (earlier ones used a
+7-beat format). It is a **finished, repeatable pipeline**:
 
 | Stage | Tooling | Output |
 |---|---|---|
 | Script package | LLM, de-duplicated against the topic memory | title, punchline, shot list |
-| Panels | image model from fixed reference sheets | 4 comic panels, 9:16 |
+| Panels | image model from fixed reference sheets | 6 panels + end card, 9:16 |
 | Voice-over | **own-voice clone** (Voicebox) + timing fit measured against the audio | narration per panel |
 | Assembly | ffmpeg — concat, subtitles, loudness | short video (< 1 min) |
 | Delivery | `upload_one.py` (private-first) | private short on YouTube |
