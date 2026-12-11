@@ -132,6 +132,8 @@ vollständig außerhalb dieses Repositories. Dokumentiert wird nur die *Methode*
 Alle Prüfungen laufen **vollautomatisch zwischen den Stufen, in beiden Linien** - deterministischer
 Code mit hartem Pass/Fail (ein Fehlschlag würfelt einmal neu, dann Abbruch oder Quarantäne):
 
+![Automatisierte QA & Compliance - die vier Prüf-Familien](docs/diagrams/qa-checks.svg)
+
 - **Stiltreue & Verfremdung:** Vision-LLM gegen Referenzblätter - Charakter-/Stil-Drift, Farbwelt
   (Petrol + Gold); stilisierter Look, keine Ähnlichkeit mit realen Personen oder Marken.
 - **Markenrechte & Text:** keine fremden Logos / Marken, keine echten Kartennummern, kein

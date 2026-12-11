@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" width="1400" height="500" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="1400" height="500" fill="#f6f8f9"/>
+  <text x="40" y="44" font-size="23" font-weight="700" fill="#0d3b4a">Automated QA &amp; compliance - the four check families</text>
+  <text x="40" y="68" font-size="13.5" fill="#5b6b73">Fully automatic, in BOTH lines, between the stages. Deterministic code with a hard pass/fail - a failure re-rolls once, then aborts or quarantines the shot.</text>
+
+  <!-- Card 1: Style & likeness -->
+  <rect x="40" y="100" width="321" height="272" rx="10" fill="#e7f0f3" stroke="#1899b3"/>
+  <rect x="40" y="100" width="321" height="34" rx="10" fill="#1899b3"/><rect x="40" y="120" width="321" height="14" fill="#1899b3"/>
+  <text x="58" y="123" font-size="13.5" font-weight="700" fill="#ffffff">Style &amp; likeness (Stiltreue)</text>
+  <g font-size="11.5" fill="#1b2a33">
+    <text x="58" y="160" font-weight="700" fill="#0d3b4a">Checks</text>
+    <text x="58" y="180">&#8226; vision-LLM vs. reference sheets</text>
+    <text x="58" y="198">&#8226; character &amp; style drift (hair, outfit)</text>
+    <text x="58" y="216">&#8226; palette = petrol + gold</text>
+    <line x1="58" y1="232" x2="343" y2="232" stroke="#bcd4db"/>
+    <text x="58" y="252" font-weight="700" fill="#0d3b4a">Typical defect</text>
+    <text x="58" y="270">character drifts between shots; photoreal</text>
+    <text x="58" y="288">look; resembles a real person or brand</text>
+    <text x="58" y="312" font-weight="700" fill="#0d3b4a">Automatic reaction</text>
+    <text x="58" y="330">re-roll only the affected keyframe,</text>
+    <text x="58" y="348">max 2&#215;; else quarantine the shot</text>
+  </g>
+
+  <!-- Card 2: Rights & text -->
+  <rect x="373" y="100" width="321" height="272" rx="10" fill="#fdf4e0" stroke="#b8860b"/>
+  <rect x="373" y="100" width="321" height="34" rx="10" fill="#b8860b"/><rect x="373" y="120" width="321" height="14" fill="#b8860b"/>
+  <text x="391" y="123" font-size="13.5" font-weight="700" fill="#ffffff">Rights &amp; text (Markenrechte)</text>
+  <g font-size="11.5" fill="#1b2a33">
+    <text x="391" y="160" font-weight="700" fill="#7a5c00">Checks</text>
+    <text x="391" y="180">&#8226; third-party logos / trademarks</text>
+    <text x="391" y="198">&#8226; real card numbers, garbled text</text>
+    <text x="391" y="216">&#8226; reserved example domains only</text>
+    <line x1="391" y1="232" x2="676" y2="232" stroke="#e6d3a3"/>
+    <text x="391" y="252" font-weight="700" fill="#7a5c00">Typical defect</text>
+    <text x="391" y="270">a foreign logo or a real number</text>
+    <text x="391" y="288">renders into the frame</text>
+    <text x="391" y="312" font-weight="700" fill="#7a5c00">Automatic reaction</text>
+    <text x="391" y="330">re-roll the keyframe; never ship</text>
+    <text x="391" y="348">the defective frame</text>
+  </g>
+
+  <!-- Card 3: Media QA -->
+  <rect x="706" y="100" width="321" height="272" rx="10" fill="#eef3f5" stroke="#5b6b73"/>
+  <rect x="706" y="100" width="321" height="34" rx="10" fill="#5b6b73"/><rect x="706" y="120" width="321" height="14" fill="#5b6b73"/>
+  <text x="724" y="123" font-size="13.5" font-weight="700" fill="#ffffff">Media QA</text>
+  <g font-size="11.5" fill="#1b2a33">
+    <text x="724" y="160" font-weight="700" fill="#0d3b4a">Checks</text>
+    <text x="724" y="180">&#8226; word count &amp; timing (24-32 s)</text>
+    <text x="724" y="198">&#8226; Whisper transcript vs. script</text>
+    <text x="724" y="216">&#8226; loudness -14 LUFS + ducking; safe zones</text>
+    <line x1="724" y1="232" x2="1009" y2="232" stroke="#bcd4db"/>
+    <text x="724" y="252" font-weight="700" fill="#0d3b4a">Typical defect</text>
+    <text x="724" y="270">mispronounced anglicism; loudness off;</text>
+    <text x="724" y="288">text in the overlay safe zone</text>
+    <text x="724" y="312" font-weight="700" fill="#0d3b4a">Automatic reaction</text>
+    <text x="724" y="330">apply pronunciation dict., regenerate</text>
+    <text x="724" y="348">once; re-trim the cut to the audio</text>
+  </g>
+
+  <!-- Card 4: Compliance -->
+  <rect x="1039" y="100" width="321" height="272" rx="10" fill="#f4eefb" stroke="#4a2d6b"/>
+  <rect x="1039" y="100" width="321" height="34" rx="10" fill="#4a2d6b"/><rect x="1039" y="120" width="321" height="14" fill="#4a2d6b"/>
+  <text x="1057" y="123" font-size="13.5" font-weight="700" fill="#ffffff">Compliance (EU AI Act)</text>
+  <g font-size="11.5" fill="#1b2a33">
+    <text x="1057" y="160" font-weight="700" fill="#4a2d6b">Checks</text>
+    <text x="1057" y="180">&#8226; Art. 50 synthetic-content disclosure</text>
+    <text x="1057" y="198">&#8226; YouTube "altered/synthetic" flag</text>
+    <text x="1057" y="216">&#8226; "not for kids" + disclaimer; private-first</text>
+    <line x1="1057" y1="232" x2="1342" y2="232" stroke="#c9b4e0"/>
+    <text x="1057" y="252" font-weight="700" fill="#4a2d6b">Typical defect</text>
+    <text x="1057" y="270">AI-disclosure not set, or not confirmed</text>
+    <text x="1057" y="288">after the upload</text>
+    <text x="1057" y="312" font-weight="700" fill="#4a2d6b">Automatic reaction</text>
+    <text x="1057" y="330">uploader reads the label back;</text>
+    <text x="1057" y="348">non-zero exit if it is missing</text>
+  </g>
+
+  <!-- footer -->
+  <rect x="40" y="392" width="1320" height="76" rx="9" fill="#ffffff" stroke="#d6dee2"/>
+  <text x="58" y="418" font-size="12" font-weight="700" fill="#0d3b4a">Script &amp; facts gate (before production):</text>
+  <text x="58" y="438" font-size="11.5" fill="#3a2a52">second-opinion + fact + language (BSI), max 2 correction loops, then abort.  &#183;  Then the human script-approval checkpoint.</text>
+  <text x="58" y="458" font-size="11.5" fill="#3a2a52">Process guards: schema validation (validate_paket.py) &#183; retry limits (2&#215; keyframe / 1&#215; clip) &#183; budget circuit-breaker &#183; topic memory (anti-repetition) &#183; deterministic logging.</text>
+</svg>

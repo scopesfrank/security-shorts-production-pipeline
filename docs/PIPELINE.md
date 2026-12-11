@@ -30,6 +30,8 @@ A perfect script does not protect against an image model rendering six fingers, 
 or garbled text. So the checks are separate, isolated steps that return a hard `pass` or `fail`
 plus concrete correction instructions:
 
+![Automated QA & compliance - the four check families](diagrams/qa-checks.svg)
+
 | Stage | Gate | Typical defect | Automatic reaction |
 |---|---|---|---|
 | Script & facts | second-opinion + fact + language review | outdated tip, panic tone, >65 words, topic seen before | up to 2 correction loops, then abort |

@@ -127,6 +127,8 @@ All checks below are **fully automatic** and run **between the stages, in both l
 deterministic code with a hard pass/fail (a failure re-rolls once, then aborts or quarantines the
 shot):
 
+![Automated QA & compliance - the four check families](docs/diagrams/qa-checks.svg)
+
 - **Style & likeness (Stiltreue):** vision-LLM vs. reference sheets - character / style drift,
   palette (petrol + gold); stylized look, no real-person or brand likeness.
 - **Rights & text (Markenrechte):** no third-party logos / trademarks, no real card numbers, no
