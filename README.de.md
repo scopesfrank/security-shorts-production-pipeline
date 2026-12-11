@@ -102,10 +102,19 @@ vollständig außerhalb dieses Repositories. Dokumentiert wird nur die *Methode*
 
 ## Betrieb & Impact
 
-- **51 private Shorts** bislang von der Pipeline erzeugt (KI-gekennzeichnet, privat zuerst).
-- Neue Folgen in derselben Pipeline (F61–F63) und ein **3D-Rebuild von ep01–ep62** laufen.
-- **Fail-safe-Auslieferung:** immer privat zuerst; die Veröffentlichung ist eine menschliche
-  Aktion; der Auslieferungsschritt meldet erst nach Verifikation Erfolg.
+Das Repo dokumentiert das **System**; seine Ausgabe landet auf dem Kanal. Was das System garantiert:
+
+- **Privat-zuerst und menschlich freigegeben.** Jeder Short wird **privat** hochgeladen, mit
+  KI-Kennzeichnung und „nicht für Kinder". Nichts wird ohne ausdrückliche Freigabe veröffentlicht —
+  öffentlich sind nur die zwei 16:9-Sonderfolgen.
+- **Ein Upload pro Auftrag, streng sequenziell.** Der Auslieferungsschritt meldet erst **nach
+  Verifikation** Erfolg (Sichtbarkeit = privat *und* KI-Kennzeichnung bestätigt).
+- **Fail-safe by design:** eine fehlgeschlagene Prüfung oder ein Absturz lässt die Folge privat —
+  nie halb veröffentlicht.
+
+Folgenzahlen und die aktuelle Öffentlich/privat-Verteilung stehen im Projektstand und auf dem
+[Kanal](https://www.youtube.com/channel/UCJNamCLkcXF6uTaJfUu63yA) — bewusst nicht als Zahl hier
+festgeschrieben, damit die Fallstudie nicht veraltet.
 
 ## Repo-Aufbau
 

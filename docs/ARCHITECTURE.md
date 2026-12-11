@@ -23,8 +23,8 @@ repeatable pipeline**:
 | Assembly | ffmpeg — concat, subtitles, loudness | 20–30 s short |
 | Delivery | `upload_one.py` (private-first) | private short on YouTube |
 
-This line produced the **51 private Shorts** currently online, plus reworked early episodes
-(F01–F05) and two public 16:9 specials.
+This line built the short series currently on the channel — delivered **private-first** (reworked
+early episodes included) — plus the two public 16:9 specials.
 
 ## Line B — stylized 3D-CGI (lip-synced)
 

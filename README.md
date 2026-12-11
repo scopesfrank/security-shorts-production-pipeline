@@ -98,10 +98,19 @@ documented. Details: [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
 
 ## Operations & impact
 
-- **51 private Shorts** currently produced by the pipeline (AI-labelled, private-first).
-- New episodes in the same pipeline (F61–F63) and a **3D rebuild of ep01–ep62** ongoing.
-- **Fail-safe delivery:** always private-first; release is a human action; the delivery step
-  reports success only after read-back verification.
+The repo documents the **system**; its output lands on the channel. What the system guarantees:
+
+- **Private-first, human-gated delivery.** Every short is uploaded **private**, with the
+  AI-disclosure label set and "not made for kids". Nothing is published without an explicit
+  release — the only public videos are the two 16:9 specials.
+- **One upload per job, strictly sequential.** The delivery step reports success **only after
+  read-back verification** (visibility = private *and* the AI label confirmed).
+- **Fail-safe by design:** a failed check or a crash leaves the episode private, never
+  half-published.
+
+Episode counts and the current public/private split live in the project state and on the
+[channel](https://www.youtube.com/channel/UCJNamCLkcXF6uTaJfUu63yA) — deliberately not pinned as a
+number here, so the case study cannot drift out of date.
 
 ## Repository layout
 
