@@ -28,7 +28,8 @@ the **platform** (YouTube synthetic-content disclosure). This repository treats 
 
 ## 3. Voice-clone governance
 
-The narrator is a **clone of the channel owner's own voice**. This is the ethically clean choice:
+The narrator is a **clone of the channel owner's own voice**, used in **both production lines**
+(Line A panel voice-over, Line B lip-synced voice-over). This is the ethically clean choice:
 no third party's voice is imitated, and consent is inherent — the owner *is* the voice.
 
 Rules that the system enforces:

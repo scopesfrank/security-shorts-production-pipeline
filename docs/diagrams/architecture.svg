@@ -12,17 +12,19 @@
   <text x="58" y="258" font-size="12" fill="#cfe6ec">• victim has no name</text>
   <text x="58" y="280" font-size="12" fill="#cfe6ec">• "never boring"</text>
   <text x="58" y="302" font-size="12" fill="#cfe6ec">• topic catalog 63–189</text>
-  <text x="58" y="324" font-size="12" fill="#cfe6ec">• pronounciation dict.</text>
+  <text x="58" y="324" font-size="12" fill="#cfe6ec">• pronounce. dict.</text>
   <text x="58" y="346" font-size="12" fill="#cfe6ec">• reference sheets</text>
   <text x="58" y="368" font-size="12" fill="#cfe6ec">  (cast, props, palette)</text>
   <text x="58" y="398" font-size="12" fill="#f2b200">Petrol/Cyan = danger</text>
   <text x="58" y="420" font-size="12" fill="#f2b200">Gold/Amber = protection</text>
+  <text x="58" y="450" font-size="12" fill="#9fd0dc">Narrator = own-voice</text>
+  <text x="58" y="468" font-size="12" fill="#9fd0dc">clone — in BOTH lines</text>
 
   <!-- Lane 1: 2D comic -->
   <rect x="250" y="110" width="830" height="150" rx="12" fill="#ffffff" stroke="#d6dee2"/>
   <rect x="250" y="110" width="830" height="34" rx="12" fill="#eef3f5"/>
   <rect x="250" y="132" width="830" height="12" fill="#eef3f5"/>
-  <text x="268" y="133" font-size="14" font-weight="700" fill="#0d3b4a">Line A — 2D comic look (silent)  ·  Folgen F01–F62+</text>
+  <text x="268" y="133" font-size="14" font-weight="700" fill="#0d3b4a">Line A — 2D comic look (narrated, no lip-sync)  ·  Folgen F01–F62+</text>
 
   <g font-size="12" fill="#1b2a33" text-anchor="middle">
     <rect x="270" y="168" width="130" height="70" rx="9" fill="#e7f0f3" stroke="#bcd4db"/>
@@ -32,7 +34,7 @@
     <text x="485" y="196">4 comic panels</text><text x="485" y="214">(image model)</text>
 
     <rect x="570" y="168" width="130" height="70" rx="9" fill="#e7f0f3" stroke="#bcd4db"/>
-    <text x="635" y="196">TTS voiceover</text><text x="635" y="214">+ timing fit</text>
+    <text x="635" y="196">Voice-clone TTS</text><text x="635" y="214">(own voice) + timing</text>
 
     <rect x="720" y="168" width="140" height="70" rx="9" fill="#e7f0f3" stroke="#bcd4db"/>
     <text x="790" y="196">ffmpeg assembly</text><text x="790" y="214">burnt-in subtitles</text>

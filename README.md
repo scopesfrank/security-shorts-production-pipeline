@@ -25,8 +25,9 @@ human where it decides**.
 
 ![Two production lines, one governance model](docs/diagrams/architecture.svg)
 
-- **Line A — 2D comic look (silent).** Episodes F01–F62+ built with an image model + ffmpeg;
-  this line is complete and repeatable and produced the shorts currently online.
+- **Line A — 2D comic look (narrated, no lip-sync).** Episodes F01–F62+ built with an image
+  model + ffmpeg, narrated by the owner's **own voice clone**; this line is complete and
+  repeatable and produced the shorts currently online.
 - **Line B — stylized 3D-CGI (lip-synced).** Real Blender scenes rendered on RunPod, rebuilding
   the same topics in a new look. This is the line under active construction.
 
@@ -80,7 +81,8 @@ unless visibility = private *and* the AI label is confirmed. Details:
 
 ## Voice-clone governance
 
-The narrator is a clone of the **channel owner's own voice** — no third party's voice is imitated,
+The narrator is a clone of the **channel owner's own voice**, used in **both production lines**
+(Line A panel voice-over and Line B lip-synced voice-over) — no third party's voice is imitated,
 consent is inherent. **No raw voice data and no clone model weights are published**: a voice
 embedding is biometric-adjacent and is kept out of this repository entirely. Only the *method* is
 documented. Details: [docs/COMPLIANCE.md](docs/COMPLIANCE.md).

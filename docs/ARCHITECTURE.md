@@ -8,17 +8,18 @@ comic library keep growing while the new 3D line is built from scratch.
 
 ![Two production lines, one governance model](diagrams/architecture.svg)
 
-## Line A — 2D comic look (silent)
+## Line A — 2D comic look (narrated, no lip-sync)
 
 The original format. Episodes **F01–F62+** are built in a comic / graphic-novel style with
-burnt-in subtitles and a narrator voice-over (no lip-sync). It is a **finished, repeatable
-pipeline**:
+burnt-in subtitles and a narrator voice-over — the narrator is the **owner's own voice clone**,
+but there is no on-screen lip-sync (the characters do not visibly speak). It is a **finished,
+repeatable pipeline**:
 
 | Stage | Tooling | Output |
 |---|---|---|
 | Script package | LLM, de-duplicated against the topic memory | title, punchline, shot list |
 | Panels | image model from fixed reference sheets | 4 comic panels, 9:16 |
-| Voice-over | TTS + timing fit measured against the audio | narration per panel |
+| Voice-over | **own-voice clone** (Voicebox) + timing fit measured against the audio | narration per panel |
 | Assembly | ffmpeg — concat, subtitles, loudness | 20–30 s short |
 | Delivery | `upload_one.py` (private-first) | private short on YouTube |
 
@@ -45,6 +46,8 @@ See [PIPELINE.md](PIPELINE.md) and [BLENDER-RUNPOD.md](BLENDER-RUNPOD.md) for th
 
 - **Concept & rules:** vertical 9:16, 20–30 s, the villain is always "Hacker", the victim has
   no name (the viewer *is* the victim), message *"security must never be boring"*.
+- **The narrator is the owner's own voice clone — in both lines.** Line A uses it for the panel
+  voice-over, Line B for the lip-synced voice-over. No third party's voice is used.
 - **Palette:** petrol/cyan = danger, gold/amber = protection — fixed, not per-episode choice.
 - **Read-only references:** character bible, prop catalogue, BSI fact base, legal disclaimer
   and the master production prompt are read by the agent, never written to.

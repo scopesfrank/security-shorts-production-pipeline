@@ -26,8 +26,9 @@ prüft, und den Menschen entscheiden lässt**.
 
 ![Zwei Produktionslinien, ein Governance-Modell](docs/diagrams/architecture.svg)
 
-- **Linie A — 2D-Comic-Look (stumm).** Folgen F01–F62+ mit Bildmodell + ffmpeg gebaut; diese Linie
-  ist fertig und wiederholbar und hat die aktuell online stehenden Shorts erzeugt.
+- **Linie A — 2D-Comic-Look (erzählt, ohne Lippensync).** Folgen F01–F62+ mit Bildmodell + ffmpeg
+  gebaut, erzählt mit dem **eigenen Stimmklon**; diese Linie ist fertig und wiederholbar und hat die
+  aktuell online stehenden Shorts erzeugt.
 - **Linie B — stilisierter 3D-CGI-Look (lippensynchron).** Echte Blender-Szenen, gerendert auf
   RunPod, baut dieselben Themen in neuem Look nach. Diese Linie ist in aktiver Entwicklung.
 
@@ -83,10 +84,11 @@ Auszug: [`examples/upload_one_excerpt.py`](examples/upload_one_excerpt.py).
 
 ## Voice-Clone-Governance
 
-Der Erzähler ist ein Klon der **eigenen Stimme des Kanalbetreibers** — keine fremde Stimme wird
-imitiert, die Einwilligung ist inhärent. **Keine Rohstimmdaten und keine Klon-Modellgewichte werden
-veröffentlicht:** ein Stimm-Embedding ist biometrisch sensibel und bleibt vollständig außerhalb
-dieses Repositories. Dokumentiert wird nur die *Methode*. Details:
+Der Erzähler ist ein Klon der **eigenen Stimme des Kanalbetreibers**, genutzt in **beiden
+Produktionslinien** (Linie A Panel-Voiceover, Linie B lippensynchrones Voiceover) — keine fremde
+Stimme wird imitiert, die Einwilligung ist inhärent. **Keine Rohstimmdaten und keine
+Klon-Modellgewichte werden veröffentlicht:** ein Stimm-Embedding ist biometrisch sensibel und bleibt
+vollständig außerhalb dieses Repositories. Dokumentiert wird nur die *Methode*. Details:
 [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
 
 ## QA & Compliance
