@@ -116,12 +116,21 @@ vollständig außerhalb dieses Repositories. Dokumentiert wird nur die *Methode*
 
 ## QA & Compliance
 
-- **Automatisierte QA:** Dauer, Lautheit (YouTube-Standard −14 LUFS), Untertitel, Fremd-Logo- /
-  Text-Artefakt-Prüfung, Charakter-Drift-Prüfung, Themen-Gedächtnis gegen Wiederholung.
-- **EU AI Act Art. 50 Abs. 4/5:** synthetischer Inhalt wird gegenüber Zuschauern und Plattform als
-  KI-generiert gekennzeichnet. **Kein Hochrisiko** - keine Art.-6-Einstufung für diesen Use Case.
-- **YouTube-Kennzeichnung synthetischer Inhalte** und **„nicht für Kinder gemacht"** werden je Folge
-  gesetzt und vom Uploader verifiziert.
+Alle Prüfungen laufen **vollautomatisch zwischen den Stufen, in beiden Linien** - deterministischer
+Code mit hartem Pass/Fail (ein Fehlschlag würfelt einmal neu, dann Abbruch oder Quarantäne):
+
+- **Stiltreue & Verfremdung:** Vision-LLM gegen Referenzblätter - Charakter-/Stil-Drift, Farbwelt
+  (Petrol + Gold); stilisierter Look, keine Ähnlichkeit mit realen Personen oder Marken.
+- **Markenrechte & Text:** keine fremden Logos / Marken, keine echten Kartennummern, kein
+  Buchstabensalat; nur reservierte Beispiel-Domains (`.example`, `.test`).
+- **Medien-QA:** Wortzahl & Timing, Whisper-Transkript gegen Skript (Anglizismen), Lautheit
+  −14 LUFS + Ducking, Safe Zones.
+- **Compliance (EU AI Act Art. 50 Abs. 4/5):** synthetischer Inhalt wird gegenüber Zuschauern und
+  Plattform als KI-generiert gekennzeichnet; YouTube-Flag „verändert/synthetisch" und „nicht für
+  Kinder" werden je Folge gesetzt und vom Uploader verifiziert. **Kein Hochrisiko** - keine
+  Art.-6-Einstufung.
+- **Prozess-Leitplanken:** Schema-Validierung (`validate_paket.py`), Retry-Limits (2× Keyframe /
+  1× Clip), Budget-Circuit-Breaker, Themen-Gedächtnis (Anti-Wiederholung), deterministisches Logging.
 
 ## Betrieb & Impact
 

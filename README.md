@@ -111,12 +111,21 @@ documented. Details: [docs/COMPLIANCE.md](docs/COMPLIANCE.md).
 
 ## QA & compliance
 
-- **Automated QA:** duration, loudness (YouTube −14 LUFS standard), subtitles, foreign-logo /
-  text-artefact check, character-drift check, topic memory against repetition.
-- **EU AI Act Art. 50 (4)/(5):** synthetic content is disclosed as AI-generated to viewers and to
-  the platform. **Not high-risk** - no Art. 6 classification applies to this use case.
-- **YouTube synthetic-content disclosure** and **"not made for kids"** are set per episode and
-  verified by the uploader.
+All checks below are **fully automatic** and run **between the stages, in both lines** -
+deterministic code with a hard pass/fail (a failure re-rolls once, then aborts or quarantines the
+shot):
+
+- **Style & likeness (Stiltreue):** vision-LLM vs. reference sheets - character / style drift,
+  palette (petrol + gold); stylized look, no real-person or brand likeness.
+- **Rights & text (Markenrechte):** no third-party logos / trademarks, no real card numbers, no
+  garbled text; reserved example domains only (`.example`, `.test`).
+- **Media QA:** word count & timing, Whisper transcript vs. script (anglicisms), loudness −14 LUFS
+  + ducking, safe zones.
+- **Compliance (EU AI Act Art. 50 (4)/(5)):** synthetic content is disclosed as AI-generated to
+  viewers and to the platform; YouTube "altered/synthetic" flag and "not made for kids" are set per
+  episode and verified by the uploader. **Not high-risk** - no Art. 6 classification applies.
+- **Process guards:** schema validation (`validate_paket.py`), retry limits (2× keyframe / 1×
+  clip), budget circuit-breaker, topic memory (anti-repetition), deterministic logging.
 
 ## Operations & impact
 
