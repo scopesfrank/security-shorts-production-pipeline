@@ -3,13 +3,16 @@
 
 This is a CONDENSED ILLUSTRATION of the mechanics, not the live tooling.
 - Uses the official YouTube Data API v3 (google-api-python-client) with OAuth 2.0.
-- Holds NO credentials: the OAuth client secret and the refresh token live OUTSIDE the repo,
-  the token is read from a local file the operator authorizes once.
+- Holds NO credentials: the OAuth client secret and the refresh token live OUTSIDE the repo.
+  The token is read from a local file the operator authorizes once (first run: the consent flow).
 - All safety settings are set EXPLICITLY, never left to API defaults.
 - Operator paths / channel id / client credentials are placeholders here.
 """
 
 from __future__ import annotations
+
+import os
+import sys
 
 # youtube.upload = write; youtube.readonly = the read-back verification.
 SCOPES = [
@@ -29,9 +32,11 @@ def service():
     from google_auth_oauthlib.flow import InstalledAppFlow
     from googleapiclient.discovery import build
 
-    creds = Credentials.from_authorized_user_file(TOKEN, SCOPES)
-    if not creds.valid:
-        if creds.expired and creds.refresh_token:
+    creds = None
+    if os.path.exists(TOKEN):                     # first run: no token file yet
+        creds = Credentials.from_authorized_user_file(TOKEN, SCOPES)
+    if creds is None or not creds.valid:
+        if creds is not None and creds.expired and creds.refresh_token:
             creds.refresh(Request())              # silent refresh
         else:
             flow = InstalledAppFlow.from_client_secrets_file(CLIENT_SECRET, SCOPES)
@@ -80,8 +85,11 @@ def run_upload(mp4_path: str, title: str, description: str) -> str:
     # VERIFY (not optional): a successful call is not a successful upload - read it back.
     row = yt.videos().list(part="status", id=video_id).execute()["items"][0]
     status = row["status"]
-    assert status["privacyStatus"] == "private", "visibility is not PRIVATE"
-    assert status.get("containsSyntheticMedia") is not False, "AI disclosure not confirmed"
+    # Explicit non-zero exits, not `assert` - `assert` is stripped under `python -O`.
+    if status.get("privacyStatus") != "private":
+        sys.exit("verify failed: visibility is not PRIVATE")
+    if status.get("containsSyntheticMedia") is not True:
+        sys.exit("verify failed: AI disclosure not confirmed")
     return video_id
 
 
