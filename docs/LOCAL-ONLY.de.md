@@ -146,3 +146,23 @@ TTS und Whisper sind bereits lokal - kein Umstieg nötig.
 - Qwen3-30B-A3B VRAM - <https://localmodel.run/model/qwen3-30b-a3b>
 - faster-whisper large-v3 VRAM - <https://nexgpu.net/en/models/faster-whisper>
 - LatentSync 1.5/1.6 VRAM - <https://cnaps.ai/blog/latentsync-1-6>
+
+## English (short version)
+
+The setup is **hybrid** today: Blender scene building (phases 1-3), the in-house voice clone (TTS)
+and the Whisper cross-check run **locally**; only the billed render (phase 4), image generation and
+vision QA run externally. **Fully local** therefore covers four stages.
+
+- **LLM (script + QA):** Qwen3-30B-A3B (MoE) Q4_K_M, ~19-21 GB VRAM → one 24 GB card.
+- **TTS:** Qwen3-TTS 1.7B, ~4 GB (already local).
+- **Image:** FLUX.1-dev - FP8 ~12 GB / FP16 ~24 GB; (FLUX.1-**schnell** Apache-2.0).
+- **Vision QA:** Qwen2.5-VL 7B, Q4 ~6 GB / Q8 ~9 GB.
+- **Whisper:** faster-whisper large-v3, int8 ~3 GB (already local).
+- **3D video (optional):** Wan 2.2 TI2V-5B, Q8 5.4 GB / Q4 3.4 GB, ~9 min per 5 s @720p (4090).
+- **Lip sync:** LatentSync 1.5 ~8 GB / 1.6 ~18 GB.
+
+**Minimum requirement:** a single **12-16 GB NVIDIA GPU (CUDA), 32 GB RAM, ~1 TB NVMe** - all
+stages, but sequentially. **Comfortable at 24 GB**; beyond that it is throughput only.
+
+**Path (stepwise, fallback stays until verified):** LLM → vision QA → image → local render →
+optional video/lip sync. TTS and Whisper are already local.
