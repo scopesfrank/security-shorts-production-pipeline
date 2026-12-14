@@ -69,7 +69,8 @@ abandoned (colour drift, composition shift) - see the note above.
 ## Proven
 
 The pod runner has been executed end to end (setup ≈ 31–87 s, render, MP4 returned, pod
-terminated, account empty afterwards). The frame below is that first clean pod output.
+terminated, account empty afterwards). The frame below is that first clean pod output; the run
+logs are not part of this snapshot.
 
 ![Blender pod render](<../assets/renders/blender-render.png>)
 

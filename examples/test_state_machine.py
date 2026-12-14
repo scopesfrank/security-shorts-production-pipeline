@@ -29,6 +29,7 @@ from state_machine import (  # noqa: E402
     phase_violations,
     release_allowed,
     retry_violations,
+    script_approval_violations,
     validate,
 )
 
@@ -78,6 +79,21 @@ class PhaseOrderTests(unittest.TestCase):
         state = load(SAMPLE)
         state["phases"]["bogus"] = "open"
         self.assertTrue(any("unknown phase" in v for v in phase_violations(state)))
+
+
+class ScriptApprovalTests(unittest.TestCase):
+    def test_production_before_review_is_flagged(self) -> None:
+        state = load(SAMPLE)
+        state["phases"]["review"] = "open"
+        state["phases"]["audio"] = "done"
+        self.assertTrue(any("script review" in v for v in script_approval_violations(state)))
+        self.assertTrue(any("script review" in v for v in validate(state)))
+
+    def test_production_after_review_is_ok(self) -> None:
+        state = load(SAMPLE)
+        state["phases"]["review"] = "done"
+        state["phases"]["audio"] = "done"
+        self.assertEqual(script_approval_violations(state), [])
 
 
 class ReleaseGovernanceTests(unittest.TestCase):

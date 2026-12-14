@@ -14,7 +14,7 @@ new 16:9 3D line is built from scratch.
 The live **9:16 segment**. Episodes are built in a comic / graphic-novel style with burnt-in
 subtitles and a narrator voice-over - the narrator is the **owner's own voice clone**, but there
 is no on-screen lip-sync (the characters do not visibly speak). **60+ episodes are online and
-public**, planned to **170**. Recent episodes use **6 panels + an end card** (earlier ones used a
+public** (as of December 2026), planned to **170**. Recent episodes use **6 panels + an end card** (earlier ones used a
 7-beat format). It is a **finished, repeatable pipeline**:
 
 | Stage | Tooling | Output |
@@ -25,7 +25,7 @@ public**, planned to **170**. Recent episodes use **6 panels + an end card** (ea
 | Assembly | ffmpeg - concat, subtitles, loudness | short video (< 1 min) |
 | Delivery | `api_upload_one.py` (private-first) | private short on YouTube |
 
-This is the **live 9:16 segment**: **60+ episodes online and public**, planned to **170**.
+This is the **live 9:16 segment**: **60+ episodes online and public** (as of December 2026), planned to **170**.
 Delivery is private-first (upload), and the public release is a second, explicit human checkpoint.
 
 ## Line B - stylized 3D-CGI, 16:9 (lip-sync planned) - alpha

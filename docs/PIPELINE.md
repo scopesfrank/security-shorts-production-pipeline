@@ -40,7 +40,7 @@ plus concrete correction instructions:
 | Renders (panels / scene QA) | vision-QA vs. reference sheets | brand logo, text artefacts, character drift; objects not resting, limbs clipping, wrong proportions | re-roll only the affected render, max 2× |
 | Release (after upload) | **human** (Frank) | tone slip, restless timing, bad thumbnail | private-first upload + approval click |
 
-**Architecture principle:** automate ~98% of the work, but never blind auto-publish. There are
+**Architecture principle:** automate the work end to end, but never blind auto-publish. There are
 **two human checkpoints**: the script is approved **before** production, and the finished short is
 uploaded **private** and released by a deliberate human action **after** the upload.
 

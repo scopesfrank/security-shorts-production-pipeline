@@ -14,8 +14,8 @@ A technical case study of an **automated short-video production system** with bu
 The channel itself is the proof of concept: [Frank Scopes on YouTube](https://www.youtube.com/channel/UCJNamCLkcXF6uTaJfUu63yA)
 (IT-security / fraud-prevention, *"security must never be boring"*). It runs **two segments**:
 
-- **9:16 Shorts** - the live line (2D comic look): **60+ episodes online and public**, planned
-  to **170**.
+- **9:16 Shorts** - the live line (2D comic look): **60+ episodes online and public**
+  (as of December 2026; see the channel linked above), planned to **170**.
 - **16:9 videos** - the stylized **3D-CGI** line (**alpha**): the same topics in a different look
   and for a different target audience, also planned to **170**.
 
@@ -39,7 +39,7 @@ human where it decides**.
 ![Two production lines, one governance model](docs/diagrams/architecture.svg)
 
 - **9:16 line - 2D comic look (narrated, no lip-sync).** Live and complete: **60+ episodes
-  online and public**, planned to **170**. Built with an image model + ffmpeg, narrated by the
+  online and public** (as of December 2026), planned to **170**. Built with an image model + ffmpeg, narrated by the
   owner's **own voice clone**.
 - **16:9 line - stylized 3D-CGI (lip-sync planned).** Still **alpha**. Real Blender scenes rendered on
   RunPod, the same topics in a new look for a different target audience; also planned to **170**.
@@ -112,7 +112,7 @@ vision-QA); the own-voice TTS, the Blender build and the Whisper re-check alread
 
 ![Upload sequence](docs/diagrams/upload-sequence.svg)
 
-`api_upload_one.py` delivers each episode over the **official YouTube Data API v3** (OAuth 2.0,
+`api_upload_one.py` (the production runner - not part of this snapshot) delivers each episode over the **official YouTube Data API v3** (OAuth 2.0,
 `videos.insert`): one upload per job, strictly sequential, and **verified by reading the row back**
 - it exits non-zero unless visibility = private *and* the AI-disclosure is set. All safety flags
 are written explicitly (`privacyStatus=private`, `selfDeclaredMadeForKids=false`,
@@ -157,8 +157,8 @@ behind a fixed threshold, not a hard rule; the gate around it stays deterministi
 ## Operations & impact
 
 - **Two segments, 170 episodes planned for each:** the **9:16 Shorts** line (2D comic look -
-  live, **60+ episodes online and public**) and the **16:9 videos** line (stylized 3D-CGI -
-  **alpha**, same topics, different look, different target audience).
+  live, **60+ episodes online and public** as of December 2026) and the **16:9 videos** line
+  (stylized 3D-CGI - **alpha**, same topics, different look, different target audience).
 - **Private-first, human-gated delivery.** Every episode is uploaded **private**, with the
   AI-disclosure label set and "not made for kids"; going public is an explicit release step.
   **One upload per job, strictly sequential**, and the delivery step reports success **only after
@@ -198,9 +198,9 @@ Stated next to what works, because a case study that hides its gaps is not evide
 ## Development & provenance
 
 This system was initially developed in an isolated local environment for security reasons. This
-public repository starts with a sanitized snapshot: environment-specific data, operator paths,
-channel identifiers and any session data were removed before publication. All secrets and
-environment-specific data are removed; see [SECURITY.md](SECURITY.md). Future development is done
+public repository starts with a sanitized snapshot: environment-specific data, operator paths and
+session data were removed before publication (the public channel is linked intentionally - it is
+the proof of concept). All secrets and credentials are removed; see [SECURITY.md](SECURITY.md). Future development is done
 incrementally here.
 
 **Evidence over claims:** what counts is what actually runs - the pipeline output shown above is

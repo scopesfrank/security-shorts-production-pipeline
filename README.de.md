@@ -17,8 +17,8 @@ Der Kanal selbst ist der Proof of Concept: [Frank Scopes auf YouTube](https://ww
 (IT-Sicherheits- und Betrugsprävention, *„Sicherheit darf nie langweilig sein."*). Er läuft in
 **zwei Sparten**:
 
-- **9:16-Shorts** - die Live-Linie (2D-Comic-Look): **60+ Folgen online und öffentlich**, geplant
-  sind **170**.
+- **9:16-Shorts** - die Live-Linie (2D-Comic-Look): **60+ Folgen online und öffentlich**
+  (Stand: Dezember 2026; siehe den oben verlinkten Kanal), geplant sind **170**.
 - **16:9-Videos** - die stilisierte **3D-CGI**-Linie (**alpha**): dieselben Themen in anderem Look
   und für eine andere Zielgruppe, ebenfalls **170** geplant.
 
@@ -42,7 +42,7 @@ prüft, und den Menschen entscheiden lässt**.
 ![Zwei Produktionslinien, ein Governance-Modell](docs/diagrams/architecture.svg)
 
 - **9:16-Linie - 2D-Comic-Look (erzählt, ohne Lippensync).** Live und fertig: **60+ Folgen online
-  und öffentlich**, geplant sind **170**. Mit Bildmodell + ffmpeg gebaut, erzählt mit dem **eigenen
+  und öffentlich** (Stand: Dezember 2026), geplant sind **170**. Mit Bildmodell + ffmpeg gebaut, erzählt mit dem **eigenen
   Stimmklon**.
 - **16:9-Linie - stilisierter 3D-CGI-Look (Lip-Sync geplant).** Noch **alpha**. Echte Blender-Szenen,
   gerendert auf RunPod, dieselben Themen in neuem Look für eine andere Zielgruppe; ebenfalls **170**
@@ -118,7 +118,7 @@ laufen schon lokal.
 
 ![Upload-Ablauf](docs/diagrams/upload-sequence.svg)
 
-`api_upload_one.py` liefert jede Folge über die **offizielle YouTube Data API v3** (OAuth 2.0,
+`api_upload_one.py` (der Produktions-Runner - nicht Teil dieses Snapshots) liefert jede Folge über die **offizielle YouTube Data API v3** (OAuth 2.0,
 `videos.insert`) aus: ein Upload pro Auftrag, streng sequenziell und **durch Zurücklesen der
 Ergebniszeile verifiziert** - der Exit-Code ist nur dann 0, wenn Sichtbarkeit = privat *und* die
 KI-Kennzeichnung gesetzt ist. Alle Sicherheits-Flags werden explizit geschrieben
@@ -168,7 +168,7 @@ deterministisch:
 ## Betrieb & Impact
 
 - **Zwei Sparten, je 170 Folgen geplant:** die **9:16-Shorts**-Linie (2D-Comic-Look - live,
-  **60+ Folgen online und öffentlich**) und die **16:9-Videos**-Linie (stilisierter 3D-CGI -
+  **60+ Folgen online und öffentlich**, Stand: Dezember 2026) und die **16:9-Videos**-Linie (stilisierter 3D-CGI -
   **alpha**, dieselben Themen, anderer Look, andere Zielgruppe).
 - **Privat-zuerst und menschlich freigegeben.** Zwei Freigabeschritte je Folge: **Skript-Freigabe
   vor** der Produktion und **Veröffentlichungs-Freigabe nach** dem Upload. Jede Folge wird **privat**
@@ -212,8 +212,9 @@ Neben dem, was funktioniert, damit eine Fallstudie ihre Lücken nicht versteckt:
 
 Dieses System wurde aus Sicherheitsgründen zunächst in einer isolierten lokalen Umgebung entwickelt.
 Dieses öffentliche Repository startet mit einem sanitisierten Snapshot: umgebungsspezifische Daten,
-Betreiber-Pfade, Kanal-IDs und jegliche Session-Daten wurden vor der Veröffentlichung entfernt. Alle
-Secrets und umgebungsspezifischen Daten sind entfernt; siehe [SECURITY.md](SECURITY.md). Die weitere
+Betreiber-Pfade und Session-Daten wurden vor der Veröffentlichung entfernt (der öffentliche Kanal ist
+absichtlich verlinkt - er ist der Proof of Concept). Alle Secrets und Zugangsdaten sind entfernt;
+siehe [SECURITY.md](SECURITY.md). Die weitere
 Entwicklung findet inkrementell hier statt.
 
 **Belege statt Behauptungen:** was zählt, ist das, was tatsächlich läuft - die oben gezeigte

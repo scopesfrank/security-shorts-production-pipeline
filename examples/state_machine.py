@@ -6,6 +6,7 @@ governance *contract* the pipeline enforces in code into something you can actua
 and test - so the repo "demonstrates", not just "documents":
 
   * canonical phase order - a later phase may not be `done` while an earlier one is not,
+  * script approval - no production phase runs before the `review` phase is `done`,
   * budget circuit-breaker - `spent_usd` must not exceed the per-episode cap,
   * retry limits - per-stage `attempts` must not exceed the stage maximum,
   * "nothing is ever auto-published" - a *public* video requires explicit human approval.
@@ -71,6 +72,18 @@ def phase_violations(state: dict[str, Any]) -> list[str]:
     return out
 
 
+def script_approval_violations(state: dict[str, Any]) -> list[str]:
+    """Production phases require the earlier `review` phase (script approval) to be done."""
+    out: list[str] = []
+    phases = state.get("phases", {})
+    production = PHASE_ORDER[PHASE_ORDER.index("review") + 1:]
+    for name in production:
+        st = phases.get(name)
+        if st in {"running", "done", "blocked", "quarantined"} and phases.get("review") != "done":
+            out.append(f"phase {name!r} active while script review is not done")
+    return out
+
+
 def budget_violations(state: dict[str, Any]) -> list[str]:
     budget = state.get("budget", {})
     spent = budget.get("spent_usd", 0.0)
@@ -110,6 +123,7 @@ def validate(state: dict[str, Any]) -> list[str]:
     """Return every violation of the state machine's safety contract (empty = valid)."""
     return (
         phase_violations(state)
+        + script_approval_violations(state)
         + budget_violations(state)
         + retry_violations(state)
         + delivery_violations(state)
@@ -136,7 +150,7 @@ def main(argv: list[str]) -> int:
         for problem in problems:
             print(f"  - {problem}")
         return 1
-    print("state machine valid: phases ordered, budget ok, retries ok, delivery governance ok")
+    print("state machine valid: phases ordered, script approval ok, budget ok, retries ok, delivery governance ok")
     return 0
 
 
